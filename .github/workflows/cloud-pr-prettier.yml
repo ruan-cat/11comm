@@ -83,6 +83,7 @@ jobs:
           # 只提交上面精确暂存的 PR 文件；禁止使用 git add . 吞入无关改动。
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "style: 自动格式化 PR 改动"
+          # 机器人提交跳过仓库 pre-commit。否则 lint-staged 会在没有新改动时把空提交当成失败。
+          git commit --no-verify -m "style: 自动格式化 PR 改动"
           # checkout 使用 head SHA（detached HEAD），因此明确将 HEAD 推送回 PR 的 head 分支。
           git push origin "HEAD:${{ github.event.pull_request.head.ref }}"
