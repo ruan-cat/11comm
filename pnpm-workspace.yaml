@@ -16,7 +16,7 @@ allowBuilds:
   esbuild: true
   less: true
   protobufjs: true
-  simple-git-hooks: true
+  simple-git-hooks: false
   typeit: true
   vue-demi: true
 
@@ -45,7 +45,6 @@ onlyBuiltDependencies:
   - esbuild
   - less
   - protobufjs
-  - simple-git-hooks
   - typeit
   - vue-demi
   - vue3-danmaku

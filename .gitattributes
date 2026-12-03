@@ -19,3 +19,8 @@
 *.tar binary
 *.7z binary
 *.pdf binary
+*.bmp binary
+*.mp3 binary
+*.mp4 binary
+*.mov binary
+*.wasm binary
