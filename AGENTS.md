@@ -88,30 +88,7 @@
   - 触发时机：处理微信小程序、CloudBase、miniprogram-ci、预览、上传、合法域名和云开发环境关联相关任务时使用。
   - 参考作用：约束 miniprogram-ci 预览/上传操作和小程序部署链路。
   - 约束：预览、上传等敏感操作需用户授权，不擅自执行大型构建。
-- `openspec-new-change`
-  - 路径：`.agents/skills/openspec-new-change/SKILL.md`
-  - 用途：创建新的 OpenSpec change。
-  - 触发时机：用户要新增功能、修复或结构化变更，并希望按 OpenSpec 管理时使用。
-  - 参考作用：建立 proposal、spec、design、tasks 的变更骨架。
-  - 约束：change 命名和能力边界必须清晰。
-- `openspec-ff-change`
-  - 路径：`.agents/skills/openspec-ff-change/SKILL.md`
-  - 用途：快速创建实现前所需的 OpenSpec artifacts。
-  - 触发时机：用户希望快速生成完整变更材料而不逐步确认时使用。
-  - 参考作用：提高规范准备效率。
-  - 约束：仍需保证 artifacts 之间一致并通过 OpenSpec 校验。
-- `openspec-apply-change`
-  - 路径：`.agents/skills/openspec-apply-change/SKILL.md`
-  - 用途：实施 OpenSpec 变更中的 tasks。
-  - 触发时机：用户要求开始或继续实现某个 OpenSpec change 时使用。
-  - 参考作用：把 proposal/design/tasks 转成实际代码变更和验证。
-  - 约束：必须按 tasks.md 推进并及时更新任务进度。
-- `openspec-archive-change`
-  - 路径：`.agents/skills/openspec-archive-change/SKILL.md`
-  - 用途：归档已完成的 OpenSpec change。
-  - 触发时机：实现完成、验证通过且用户要求归档时使用。
-  - 参考作用：同步规范并收尾变更目录。
-  - 约束：未完成或未验证的变更不得归档。
+    OpenSpec 工作流使用本机全局技能 `openspec`（Codex 为 `$openspec`，其他代理为 `/openspec`）。不要在 `.agents/skills/` 再放 `openspec-*`。
 - `record-bug-fix-memory` — `.agents/skills/record-bug-fix-memory/SKILL.md` — bug 修复后的经验与事故记录沉淀（非调试流程本身）。
   - **存储架构**：双层存储。SKILL.md 只放流程指导和摘要索引，详细案例存储在同目录下的独立 `YYYY-MM-DD-{slug}.md` 文件中。
   - **阅读方式**：使用此技能前，先读 SKILL.md 了解流程，再根据「案例索引」章节按需读取相关的独立案例文件。
@@ -392,12 +369,7 @@
 
 ### 12.3. OpenSpec 工作流技能 （OpenSpec Workflow Skills）
 
-OpenSpec 是本项目用于管理大型任务和变更的工作流系统。以下技能用于支持 OpenSpec 工作流：
-
-- `openspec-new-change` ：创建新的 OpenSpec 变更任务
-- `openspec-ff-change` ：快速通过创建所有 artifacts
-- `openspec-apply-change` ：实施 OpenSpec 变更中的 tasks
-- `openspec-archive-change` ：归档已完成的变更
+OpenSpec 工作流使用本机全局技能 `openspec`（Codex 为 `$openspec`，其他代理为 `/openspec`）。不要在 `.agents/skills/` 再放 `openspec-*`。
 
 ### 12.4. 项目术语 （Project Terminology）
 
