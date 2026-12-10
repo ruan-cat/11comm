@@ -1,5 +1,17 @@
 # 2026-04-15 Nitro + Neon + Cloudflare R2 大文件分片上传、断点续传设计与面试材料
 
+> **已同步到 resume 项目（2026-12-10）**
+>
+> 本文件是 11comm 断点续传面试原稿之一。三份原稿已全文同步到 resume 仓库，各保留为一个文件，没有再往下拆：
+>
+> `D:\code\ruan-cat\resume\简历\场景题,常见面试题\2026-9-14-前端大文件断点续传\`
+>
+> - `01-开口背诵.md`
+> - `02-面试材料.md`
+> - `03-设计规格.md`
+>
+> 11comm 继续保留原稿，不删除。背诵学习以 resume 那份为准。之后如果改口述口径，请同时改 resume 逐字稿，避免两份分叉。
+
 ## 文档定位
 
 这份文档同时服务两件事：
@@ -125,7 +137,7 @@ https://01s-11comm-files.ruan-cat.com/<object-key>
 
 保留现有 `ct_attachments`，新增两张上传控制表。
 
-### 1. `ct_upload_sessions`
+### 1、`ct_upload_sessions`
 
 作用：表示一次大文件上传会话，对应一个 R2 multipart upload。
 
@@ -158,7 +170,7 @@ https://01s-11comm-files.ruan-cat.com/<object-key>
 - `status`
 - `bizType`
 
-### 2. `ct_upload_session_parts`
+### 2、`ct_upload_session_parts`
 
 作用：记录每个已上传 part 的结果，用于断点恢复。
 
@@ -203,7 +215,7 @@ https://01s-11comm-files.ruan-cat.com/<object-key>
 
 ### 上传控制接口
 
-#### 1. `upload/init.post`
+#### 1、`upload/init.post`
 
 作用：
 
@@ -227,7 +239,7 @@ https://01s-11comm-files.ruan-cat.com/<object-key>
 - `objectKey`
 - `status`
 
-#### 2. `upload/status.post`
+#### 2、`upload/status.post`
 
 作用：
 
@@ -242,7 +254,7 @@ https://01s-11comm-files.ruan-cat.com/<object-key>
 - `uploadedParts: { partNumber, etag }[]`
 - `status`
 
-#### 3. `upload/sign-part.post`
+#### 3、`upload/sign-part.post`
 
 作用：
 
@@ -258,7 +270,7 @@ https://01s-11comm-files.ruan-cat.com/<object-key>
 - `signedUrl`
 - `expiresIn`
 
-#### 4. `upload/complete.post`
+#### 4、`upload/complete.post`
 
 作用：
 
@@ -279,7 +291,7 @@ https://01s-11comm-files.ruan-cat.com/<object-key>
 - `fileUrl`
 - `objectKey`
 
-#### 5. `upload/abort.post`
+#### 5、`upload/abort.post`
 
 作用：
 
