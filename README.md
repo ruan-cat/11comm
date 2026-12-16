@@ -107,7 +107,7 @@
 
 ## 环境要求
 
-- **Node.js**：`>=22.14.0`（见根 [package.json](./package.json) 的 `engines`）
+- **Node.js**：`>=24.24.0`（见根 [package.json](./package.json) 的 `engines`）
 - **pnpm**：`10.32.1`（见 `packageManager`）
 - **系统**：推荐 Windows PowerShell / macOS / Linux
 

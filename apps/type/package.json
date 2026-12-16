@@ -6,7 +6,7 @@
 	"type": "module",
 	"packageManager": "pnpm@12.4.1",
 	"engines": {
-		"node": ">=22.14.0"
+		"node": ">=24.24.0"
 	},
 	"main": "./src/index.ts",
 	"types": "./src/index.ts",

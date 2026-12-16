@@ -1,6 +1,6 @@
 # 11comm 智慧社区
 
-本仓用 pnpm workspace 和 Turbo。Node.js 要求 `>=22.14.0`，pnpm 版本以根 [package.json](package.json) 为准。禁止 `npm install -g`、`pnpm add -g` 等全局工具安装，优先用仓内依赖及 `pnpm exec`。
+本仓用 pnpm workspace 和 Turbo。Node.js 要求 `>=24.24.0`，pnpm 版本以根 [package.json](package.json) 为准。禁止 `npm install -g`、`pnpm add -g` 等全局工具安装，优先用仓内依赖及 `pnpm exec`。
 
 - **后台项目**是 [apps/admin](apps/admin/)，其 `src/` 是客户端，`server/` 是旧服务端迁移来源。**业务路径**以 [rank-route-keys.ts](apps/admin/src/router/rank/rank-route-keys.ts) 的三级路由为准，类型、前后端代码均沿用该结构。新增业务路径时同步维护路由清单。
 - **类型项目**是 [apps/type](apps/type/)，共享 Zod Schema、Drizzle 表与 TypeScript 类型。**统一服务端**是 [apps/api](apps/api/)，承接由后台及移动端迁出的 Nitro 接口。

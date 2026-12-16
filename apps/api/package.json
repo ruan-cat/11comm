@@ -6,7 +6,7 @@
 	"homepage": "https://01s-11-server.ruan-cat.com",
 	"packageManager": "pnpm@12.4.1",
 	"engines": {
-		"node": ">=22.14.0"
+		"node": ">=24.24.0"
 	},
 	"scripts": {
 		"dev": "nitro dev",
