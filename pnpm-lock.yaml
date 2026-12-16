@@ -219,8 +219,8 @@ importers:
         specifier: ^0.11.0
         version: 0.11.0
       "@ruan-cat/commitlint-config":
-        specifier: 5.2.0
-        version: 5.2.0(async-validator@4.2.5)(change-case@5.4.4)(commitizen@4.3.2(@types/node@24.13.2)(typescript@5.9.3))(cz-git@1.13.1)(debug@4.4.3(supports-color@10.2.2))(focus-trap@7.8.0)(magicast@0.3.5)(nprogress@0.2.0)(qrcode@1.5.4)(sortablejs@1.15.7)(supports-color@10.2.2)(typescript@5.9.3)(vite-plugin-autogeneration-import-file@3.0.1(vite@7.1.12(@types/node@24.13.2)(jiti@2.7.0)(less@4.6.7)(lightningcss@1.32.0)(sass@1.101.0)(terser@5.48.0)(tsx@4.23.0)(yaml@2.9.0)))(vue@3.5.39(typescript@5.9.3))
+        specifier: 5.2.1
+        version: 5.2.1(async-validator@4.2.5)(change-case@5.4.4)(commitizen@4.3.2(@types/node@24.13.2)(typescript@5.9.3))(cz-git@1.13.1)(debug@4.4.3(supports-color@10.2.2))(focus-trap@7.8.0)(magicast@0.3.5)(nprogress@0.2.0)(qrcode@1.5.4)(sortablejs@1.15.7)(supports-color@10.2.2)(typescript@5.9.3)(vite-plugin-autogeneration-import-file@3.0.1(vite@7.1.12(@types/node@24.13.2)(jiti@2.7.0)(less@4.6.7)(lightningcss@1.32.0)(sass@1.101.0)(terser@5.48.0)(tsx@4.23.0)(yaml@2.9.0)))(vue@3.5.39(typescript@5.9.3))
       "@ruan-cat/domains":
         specifier: ^2.5.0
         version: 2.6.0
@@ -1029,8 +1029,8 @@ importers:
         specifier: ^4.60.3
         version: 4.62.2
       "@ruan-cat/commitlint-config":
-        specifier: 5.2.0
-        version: 5.2.0(async-validator@4.2.5)(change-case@5.4.4)(commitizen@4.3.2(@types/node@20.19.43)(typescript@5.8.3))(cz-git@1.13.1)(debug@4.4.3(supports-color@10.2.2))(focus-trap@7.8.0)(magicast@0.3.5)(nprogress@0.2.0)(qrcode@1.5.4)(sortablejs@1.15.7)(supports-color@10.2.2)(typescript@5.8.3)(vite-plugin-autogeneration-import-file@3.0.1(vite@6.4.1(@types/node@20.19.43)(jiti@2.7.0)(less@4.6.7)(lightningcss@1.32.0)(sass@1.77.8)(terser@5.48.0)(tsx@4.23.0)(yaml@2.9.0)))(vue@3.5.39(typescript@5.8.3))
+        specifier: 5.2.1
+        version: 5.2.1(async-validator@4.2.5)(change-case@5.4.4)(commitizen@4.3.2(@types/node@20.19.43)(typescript@5.8.3))(cz-git@1.13.1)(debug@4.4.3(supports-color@10.2.2))(focus-trap@7.8.0)(magicast@0.3.5)(nprogress@0.2.0)(qrcode@1.5.4)(sortablejs@1.15.7)(supports-color@10.2.2)(typescript@5.8.3)(vite-plugin-autogeneration-import-file@3.0.1(vite@6.4.1(@types/node@20.19.43)(jiti@2.7.0)(less@4.6.7)(lightningcss@1.32.0)(sass@1.77.8)(terser@5.48.0)(tsx@4.23.0)(yaml@2.9.0)))(vue@3.5.39(typescript@5.8.3))
       "@ruan-cat/taze-config":
         specifier: ^1.1.1
         version: 1.1.1(async-validator@4.2.5)(change-case@5.4.4)(debug@4.4.3(supports-color@10.2.2))(focus-trap@7.8.0)(js-yaml@4.3.0)(nprogress@0.2.0)(qrcode@1.5.4)(sortablejs@1.15.7)(supports-color@10.2.2)(taze@19.14.1)(typescript@5.8.3)(vite-plugin-autogeneration-import-file@3.0.1(vite@6.4.1(@types/node@20.19.43)(jiti@2.7.0)(less@4.6.7)(lightningcss@1.32.0)(sass@1.77.8)(terser@5.48.0)(tsx@4.23.0)(yaml@2.9.0)))(vue@3.5.39(typescript@5.8.3))
@@ -8761,9 +8761,9 @@ packages:
       { integrity: sha512-oImeRGEsklMsFkb+HkZb2t+cofNCX9jQNZ9cQzkCOe53L/3ErRo5MjV4Pz3Q9dLIkh4t8WDTQ+hgn1MZ7qtWMw== }
     hasBin: true
 
-  "@ruan-cat/commitlint-config@5.2.0":
+  "@ruan-cat/commitlint-config@5.2.1":
     resolution:
-      { integrity: sha512-Z3XmGszo1hWdtWWrkf2PG8u/tPExZkvmd4z2L3h7/LiT0WX0q7DSY9NzPCIKdHad6HzMYyR+8DErDvj6PQB3gQ== }
+      { integrity: sha512-eI5Wfz4pa3S3DEY3Eo+vh3BDpQpKkjborIKOXQlfBLb2/dDT3amUCWIe4Bp17U4Ep132ExVXSv2MjzTWyqwgdA== }
     engines: { node: ">=24.24.0" }
     hasBin: true
     peerDependencies:
@@ -30838,7 +30838,7 @@ snapshots:
       dayjs: 1.11.21
       node-notifier: 10.0.1
 
-  "@ruan-cat/commitlint-config@5.2.0(async-validator@4.2.5)(change-case@5.4.4)(commitizen@4.3.2(@types/node@20.19.43)(typescript@5.8.3))(cz-git@1.13.1)(debug@4.4.3(supports-color@10.2.2))(focus-trap@7.8.0)(magicast@0.3.5)(nprogress@0.2.0)(qrcode@1.5.4)(sortablejs@1.15.7)(supports-color@10.2.2)(typescript@5.8.3)(vite-plugin-autogeneration-import-file@3.0.1(vite@6.4.1(@types/node@20.19.43)(jiti@2.7.0)(less@4.6.7)(lightningcss@1.32.0)(sass@1.77.8)(terser@5.48.0)(tsx@4.23.0)(yaml@2.9.0)))(vue@3.5.39(typescript@5.8.3))":
+  "@ruan-cat/commitlint-config@5.2.1(async-validator@4.2.5)(change-case@5.4.4)(commitizen@4.3.2(@types/node@20.19.43)(typescript@5.8.3))(cz-git@1.13.1)(debug@4.4.3(supports-color@10.2.2))(focus-trap@7.8.0)(magicast@0.3.5)(nprogress@0.2.0)(qrcode@1.5.4)(sortablejs@1.15.7)(supports-color@10.2.2)(typescript@5.8.3)(vite-plugin-autogeneration-import-file@3.0.1(vite@6.4.1(@types/node@20.19.43)(jiti@2.7.0)(less@4.6.7)(lightningcss@1.32.0)(sass@1.77.8)(terser@5.48.0)(tsx@4.23.0)(yaml@2.9.0)))(vue@3.5.39(typescript@5.8.3))":
     dependencies:
       "@ruan-cat/utils": 4.26.0(async-validator@4.2.5)(change-case@5.4.4)(debug@4.4.3(supports-color@10.2.2))(focus-trap@7.8.0)(js-yaml@4.3.0)(nprogress@0.2.0)(qrcode@1.5.4)(sortablejs@1.15.7)(supports-color@10.2.2)(typescript@5.8.3)(vite-plugin-autogeneration-import-file@3.0.1(vite@6.4.1(@types/node@20.19.43)(jiti@2.7.0)(less@4.6.7)(lightningcss@1.32.0)(sass@1.77.8)(terser@5.48.0)(tsx@4.23.0)(yaml@2.9.0)))(vue@3.5.39(typescript@5.8.3))
       changelogen: 0.6.2(magicast@0.3.5)
@@ -30870,7 +30870,7 @@ snapshots:
       - vite-plugin-autogeneration-import-file
       - vue
 
-  "@ruan-cat/commitlint-config@5.2.0(async-validator@4.2.5)(change-case@5.4.4)(commitizen@4.3.2(@types/node@24.13.2)(typescript@5.9.3))(cz-git@1.13.1)(debug@4.4.3(supports-color@10.2.2))(focus-trap@7.8.0)(magicast@0.3.5)(nprogress@0.2.0)(qrcode@1.5.4)(sortablejs@1.15.7)(supports-color@10.2.2)(typescript@5.9.3)(vite-plugin-autogeneration-import-file@3.0.1(vite@7.1.12(@types/node@24.13.2)(jiti@2.7.0)(less@4.6.7)(lightningcss@1.32.0)(sass@1.101.0)(terser@5.48.0)(tsx@4.23.0)(yaml@2.9.0)))(vue@3.5.39(typescript@5.9.3))":
+  "@ruan-cat/commitlint-config@5.2.1(async-validator@4.2.5)(change-case@5.4.4)(commitizen@4.3.2(@types/node@24.13.2)(typescript@5.9.3))(cz-git@1.13.1)(debug@4.4.3(supports-color@10.2.2))(focus-trap@7.8.0)(magicast@0.3.5)(nprogress@0.2.0)(qrcode@1.5.4)(sortablejs@1.15.7)(supports-color@10.2.2)(typescript@5.9.3)(vite-plugin-autogeneration-import-file@3.0.1(vite@7.1.12(@types/node@24.13.2)(jiti@2.7.0)(less@4.6.7)(lightningcss@1.32.0)(sass@1.101.0)(terser@5.48.0)(tsx@4.23.0)(yaml@2.9.0)))(vue@3.5.39(typescript@5.9.3))":
     dependencies:
       "@ruan-cat/utils": 4.26.0(async-validator@4.2.5)(change-case@5.4.4)(debug@4.4.3(supports-color@10.2.2))(focus-trap@7.8.0)(js-yaml@4.3.0)(nprogress@0.2.0)(qrcode@1.5.4)(sortablejs@1.15.7)(supports-color@10.2.2)(typescript@5.9.3)(vite-plugin-autogeneration-import-file@3.0.1(vite@7.1.12(@types/node@24.13.2)(jiti@2.7.0)(less@4.6.7)(lightningcss@1.32.0)(sass@1.101.0)(terser@5.48.0)(tsx@4.23.0)(yaml@2.9.0)))(vue@3.5.39(typescript@5.9.3))
       changelogen: 0.6.2(magicast@0.3.5)

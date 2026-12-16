@@ -60,7 +60,7 @@
 		"@plus-pro-components/resolver": "^0.0.3",
 		"@prettier/plugin-oxc": "^0.1.4",
 		"@ruan-cat/claude-notifier": "^0.11.0",
-		"@ruan-cat/commitlint-config": "5.2.0",
+		"@ruan-cat/commitlint-config": "5.2.1",
 		"@ruan-cat/domains": "^2.5.0",
 		"@ruan-cat/generate-code-workspace": "^0.8.1",
 		"@ruan-cat/taze-config": "^1.1.1",
