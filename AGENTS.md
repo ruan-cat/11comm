@@ -23,4 +23,5 @@
 
 - 开发按 [.agents/skills](.agents/skills/) 中的代码风格、前端、Nitro、类型和迁移技能执行。OpenSpec 使用全局 `openspec`，规范变更后运行 `openspec validate <变更名> --strict` 并同步 `tasks.md`。
 - Windows 行尾统一 LF，核对 `.gitattributes`、`.editorconfig`、`prettier.config.mjs` 和 `.vscode/settings.json`。受命输出的仓库报告放 `docs/reports/`，文件名为 `YYYY-MM-DD-英文短横线名.md`，开头标记日期、Agent、模型，日志代码块标记 `log`。
+- 已解决的问题见 [事故索引](docs/incidents/README.md)。新增案例使用全局 `record-bug-fix-memory` 技能，独立存档并更新索引。
 - Memorix 先只读检索，`store`、`resolve`、会话开始或结束、handoff 须先确认目标与摘要。重要修改后和交接时按已确认的授权记录。归档须有候选或明确替代记录并做快照或预演。跟踪 `.memorix/hooks.json` 及黄金集 `README.md`、`cases.json`，忽略黄金集 `.local/`。不要把 `MEMORIX_DATA_DIR` 指向项目 `.memorix/`。common 联邦入口使用 GitHub 的 `owner/repository`。
