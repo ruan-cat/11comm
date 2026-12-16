@@ -349,7 +349,7 @@ AuditOnlyCount: 66
 
 本轮新增的事故经验已写入：
 
-- `.agents/skills/record-bug-fix-memory/2026-07-14-app-mp-weixin-build-loader-vue-shared-hoist.md`
+- [小程序构建时的 vue/shared 提升问题](../../../../docs/incidents/2026-07-14-app-mp-weixin-build-loader-vue-shared-hoist.md)
 
 ## 2026-07-14 继续执行：Nitro 微信登录与 App 对接
 

@@ -136,7 +136,7 @@
 
 - `D:/code/ruan-cat/01s-11comm/apps/app/.claude/skills/api-migration/`
 - `D:/code/ruan-cat/01s-11comm/apps/app/.claude/skills/backend-nitro-drizzle/`
-- `D:/code/ruan-cat/01s-11comm/apps/app/.agents/skills/record-bug-fix-memory/2026-03-30-h5-dev-mock-nitro-runtime-verification-gotchas.md`
+- [移动端 H5 双模式验证旧案例](../../../../app/docs/incidents/2026-03-30-h5-dev-mock-nitro-runtime-verification-gotchas.md)
 
 ---
 
