@@ -1,13 +1,13 @@
 import path from "node:path";
 
-const ignoredPrefixes = ["examples/gitee-example-app/"];
+const ignoredPrefixes = ["examples/gitee-example-app/", "apps/app/src/uni_modules/", "apps/app/src/service/app/"];
 const appLintFilePattern = /^apps\/app\/.*\.(?:js|mjs|cjs|jsx|ts|mts|cts|tsx|vue|json|css|scss|html|ya?ml)$/;
 /**
  * App 的 ESLint 配置可以接管 JSON、样式和 HTML 等文件，但 oxlint 只处理
  * JS/TS/Vue 代码文件。这里单独收敛 oxlint 输入，避免把非代码文件传给 oxlint。
  */
 const appOxlintFilePattern = /\.(?:js|mjs|cjs|jsx|ts|mts|cts|tsx|vue)$/;
-const appMarkdownPattern = /^apps\/app\/.*\.md$/;
+const markdownFilePattern = /\.(?:md|markdown)$/i;
 const binaryFilePattern = /\.(?:bmp|gif|ico|jpe?g|mp4|mov|png|pdf|ttf|otf|webm|webp|woff2?)$/i;
 
 const toPosixRelativePath = (file) => {
@@ -20,7 +20,7 @@ const toAppRelativePath = (file) => file.replace(/^apps\/app\//, "");
 
 const quotePath = (file) => `"${file.replaceAll("\\", "\\\\").replaceAll('"', '\\"')}"`;
 
-const toPrettierCommand = (command, files) => (files.length > 0 ? `${command} ${files.map(quotePath).join(" ")}` : []);
+const toFormatCommand = (command, files) => (files.length > 0 ? `${command} ${files.map(quotePath).join(" ")}` : []);
 
 /**
  * 为 App 子项目生成文件级 lint-staged 命令。
@@ -61,21 +61,24 @@ const toAppLintCommands = (files) => {
 /** @type {import('lint-staged').Configuration} */
 export default (files) => {
 	const stagedFiles = files.map(toPosixRelativePath);
-	const includedFiles = stagedFiles.filter((file) => !ignoredPrefixes.some((prefix) => file.startsWith(prefix)));
-	const appLintFiles = includedFiles.filter((file) => appLintFilePattern.test(file));
-	const appMarkdownFiles = includedFiles.filter((file) => appMarkdownPattern.test(file));
-	const rootPrettierFiles = includedFiles.filter(
-		(file) => !appLintFilePattern.test(file) && !appMarkdownPattern.test(file) && !binaryFilePattern.test(file),
+	const includedFiles = stagedFiles.filter(
+		(file) =>
+			!ignoredPrefixes.some((prefix) => file.startsWith(prefix)) && !/^apps\/app\/src\/service\/[^/]+\.ts$/.test(file),
 	);
+	const appLintFiles = includedFiles.filter(
+		(file) =>
+			appLintFilePattern.test(file) &&
+			!/^apps\/app\/src\/(?:pages\.json|manifest\.json|utils\/systemInfo\.ts|types\/.*\.d\.ts)$/.test(file),
+	);
+	const markdownFiles = includedFiles.filter((file) => markdownFilePattern.test(file) && !binaryFilePattern.test(file));
+	const codeFiles = includedFiles.filter((file) => !markdownFilePattern.test(file) && !binaryFilePattern.test(file));
 	const commands = [];
 
 	commands.push(...toAppLintCommands(appLintFiles));
 
-	const appMarkdownCommand = toPrettierCommand(
-		"prettier --ignore-unknown --experimental-cli --write --no-parallel",
-		appMarkdownFiles,
-	);
-	const rootPrettierCommand = toPrettierCommand("prettier --experimental-cli --write --no-parallel", rootPrettierFiles);
+	const rumdlCommand = toFormatCommand("rumdl fmt --no-cache", markdownFiles);
+	const markdownOxfmtCommand = toFormatCommand("oxfmt --write --no-error-on-unmatched-pattern", markdownFiles);
+	const codeOxfmtCommand = toFormatCommand("oxfmt --write --no-error-on-unmatched-pattern", codeFiles);
 
-	return commands.concat(appMarkdownCommand, rootPrettierCommand);
+	return commands.concat(rumdlCommand, markdownOxfmtCommand, codeOxfmtCommand);
 };

@@ -1,0 +1,26 @@
+# 仅修复 Markdown 中英文和数字间距，随后由 Oxfmt 负责排版。
+[global]
+enable = ["MD089"]
+include = ["**/*.md", "**/*.markdown"]
+exclude = [
+	"**/node_modules/**",
+	"**/dist/**",
+	"**/dist-ssr/**",
+	"**/.output/**",
+	"**/.nuxt/**",
+	"**/.vite/**",
+	"**/.vitepress/dist/**",
+	"**/.vitepress/cache/**",
+	"**/.vuepress/dist/**",
+	"**/.vuepress/cache/**",
+	"**/.turbo/**",
+	"**/.vercel/**",
+	"**/.cache/**",
+	"**/.temp/**",
+	"**/.tmp/**",
+	"**/coverage/**",
+	"examples/gitee-example-app/**",
+	"apps/app/src/uni_modules/**",
+	"apps/api/drizzle/**",
+]
+force-exclude = true

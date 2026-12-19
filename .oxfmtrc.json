@@ -1,0 +1,55 @@
+{
+	"printWidth": 120,
+	"useTabs": true,
+	"tabWidth": 2,
+	"jsxSingleQuote": true,
+	"semi": true,
+	"proseWrap": "preserve",
+	"sortPackageJson": { "sortScripts": false },
+	"endOfLine": "lf",
+	"ignorePatterns": [
+		"pnpm-lock.yaml",
+		"**/node_modules/**",
+		"**/dist/**",
+		"**/dist-ssr/**",
+		"**/.output/**",
+		"**/.nuxt/**",
+		"**/.vite/**",
+		"**/.vitepress/dist/**",
+		"**/.vitepress/cache/**",
+		"**/.vuepress/dist/**",
+		"**/.vuepress/cache/**",
+		"**/.turbo/**",
+		"**/.vercel/**",
+		"**/.cache/**",
+		"**/.temp/**",
+		"**/.tmp/**",
+		"**/coverage/**",
+		"examples/gitee-example-app/**",
+		"apps/app/src/uni_modules/**",
+		"apps/app/src/pages.json",
+		"apps/app/src/manifest.json",
+		"apps/app/src/service/app/**",
+		"apps/app/src/service/*.ts",
+		"apps/app/src/utils/systemInfo.ts",
+		"apps/app/src/types/*.d.ts",
+		"apps/api/drizzle/**",
+		"apps/admin/drizzle/**",
+		"apps/admin/public/wasm/**"
+	],
+	"insertFinalNewline": true,
+	"overrides": [
+		{
+			"files": ["**/*.md", "**/*.markdown"],
+			"options": {
+				"embeddedLanguageFormatting": "off"
+			}
+		},
+		{
+			"files": [".vscode/*.json", "**/.vscode/*.json"],
+			"options": {
+				"trailingComma": "none"
+			}
+		}
+	]
+}

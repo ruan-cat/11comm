@@ -15,7 +15,7 @@
 		// 折叠 vite配置文件
 		"vite.config.*": "jsconfig*, vitest.config.*, cypress.config.*, playwright.config.*",
 		// 折叠 前端工程化配置文件
-		"package.json": "package-lock.json, pnpm*, .yarnrc*, yarn*, .eslint*, eslint*, .prettier*, prettier*, .editorconfig, commitlint.config.*, turbo.json, postcss.config.*, taze.config.*",
+		"package.json": "package-lock.json, pnpm*, .yarnrc*, yarn*, .eslint*, eslint*, .oxfmtrc.json, .rumdl.toml, .editorconfig, commitlint.config.*, turbo.json, postcss.config.*, taze.config.*",
 		// 折叠 环境变量
 		".env": ".env*",
 		// 折叠 vercel 部署配置
@@ -129,54 +129,63 @@
 	// (remove this if your ESLint extension above v3.0.5)
 	"eslint.experimental.useFlatConfig": true,
 	"[vue]": {
-		"editor.defaultFormatter": "esbenp.prettier-vscode"
+		"editor.defaultFormatter": "oxc.oxc-vscode"
 	},
 	"[scss]": {
-		"editor.defaultFormatter": "esbenp.prettier-vscode"
+		"editor.defaultFormatter": "oxc.oxc-vscode"
 	},
 	"[markdown]": {
-		"editor.defaultFormatter": "esbenp.prettier-vscode"
+		"editor.defaultFormatter": "oxc.oxc-vscode"
+	},
+	"[skill]": {
+		"editor.defaultFormatter": "oxc.oxc-vscode"
 	},
 	"[html]": {
-		"editor.defaultFormatter": "esbenp.prettier-vscode"
+		"editor.defaultFormatter": "oxc.oxc-vscode"
 	},
 	"[json]": {
-		"editor.defaultFormatter": "vscode.json-language-features"
+		"editor.defaultFormatter": "oxc.oxc-vscode"
+	},
+	"[jsonc]": {
+		"editor.defaultFormatter": "oxc.oxc-vscode"
 	},
 	"[typescript]": {
-		"editor.defaultFormatter": "esbenp.prettier-vscode"
+		"editor.defaultFormatter": "oxc.oxc-vscode"
 	},
 	"[javascript]": {
-		"editor.defaultFormatter": "esbenp.prettier-vscode",
+		"editor.defaultFormatter": "oxc.oxc-vscode",
 		"editor.quickSuggestions": {
 			"other": "on",
 			"comments": "on",
 			"strings": "on"
 		}
 	},
-	// 在项目内，我们指定格式化工具默认为 prettier
-	"editor.defaultFormatter": "esbenp.prettier-vscode",
-	// Disable the default formatter, use eslint instead
-	// 与antfu不同的是，我们使用prettier作为格式化工具。
-	"prettier.enable": true,
+	// 工作区默认用 Oxfmt 做全文件排版，Markdown 间距由 rumdl MD089 处理
+	"editor.defaultFormatter": "oxc.oxc-vscode",
+	"editor.formatOnSaveMode": "file",
+	"oxc.enable.oxfmt": true,
+	"oxc.enable.oxlint": false,
+	"prettier.enable": false,
+	"rumdl.enable": true,
+	"rumdl.lint.run": "onSave",
+	"rumdl.fixOnSave": false,
 	// 不考虑立刻格式化 避免出现冲突
 	"editor.formatOnType": false,
 	// 复制粘贴进来的内容 有时候需要维持其本身的格式 故不考虑立刻格式化
 	"editor.formatOnPaste": false,
 	// 保存时 格式化
 	"editor.formatOnSave": true,
-	// 不提供自动保存的功能 避免出现操作误导 必须清晰指出当前文件被修改了
-	"files.autoSave": "off",
 	// "editor.defaultFormatter": "dbaeumer.vscode-eslint",
 	// Auto fix
 	"editor.codeActionsOnSave": {
 		"source.fixAll.eslint": "explicit",
+		"source.fixAll.rumdl": "explicit",
 		"source.organizeImports": "never"
 	},
-	/** 
+	/**
     - https://www.cnblogs.com/sq800/p/17484485.html
   */
-	"eslint.format.enable": true,
+	"eslint.format.enable": false,
 	"eslint.workingDirectories": [
 		{
 			"mode": "auto"

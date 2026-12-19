@@ -1,7 +1,6 @@
 // @ts-check
 import antfu from "@antfu/eslint-config";
 import eslintConfigPrettier from "eslint-config-prettier";
-import eslintPluginPrettierRecommended from "eslint-plugin-prettier/recommended";
 
 export default antfu(
 	{
@@ -32,11 +31,11 @@ export default antfu(
 		// 忽略文件
 		ignores: ["**/fixtures", "dist", "node_modules", "public"],
 
-		// 格式化工具配置
+		// 排版交给 Oxfmt，避免 ESLint formatter 再走 Prettier
 		formatters: {
-			css: true,
-			html: true,
-			markdown: "prettier",
+			css: false,
+			html: false,
+			markdown: false,
 		},
 	},
 
@@ -52,30 +51,6 @@ export default antfu(
 		},
 	},
 
-	// Prettier 配置
-	{
-		rules: {
-			"prettier/prettier": [
-				"error",
-				{
-					usePrettierrc: true,
-					singleQuote: false,
-					printWidth: 120,
-					semi: true,
-					jsxSingleQuote: true,
-					useTabs: true,
-					tabWidth: 2,
-					endOfLine: "lf",
-					"space-around-alphabet": true,
-					"space-around-number": true,
-					"no-empty-code-lang": false,
-					"no-empty-code": false,
-				},
-			],
-		},
-	},
-
-	// 合并 Prettier
+	// 关闭与 Oxfmt 冲突的格式规则
 	eslintConfigPrettier,
-	eslintPluginPrettierRecommended,
 );

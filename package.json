@@ -1,20 +1,16 @@
 {
 	"name": "@01s-11comm/root",
-	"private": true,
 	"version": "1.3.0",
+	"private": true,
+	"description": "01s-11comm智慧社区 monorepo根目录",
+	"license": "ISC",
 	"author": {
 		"name": "ruan-cat",
 		"email": "1219043956@qq.com",
 		"url": "https://github.com/ruan-cat"
 	},
-	"license": "ISC",
-	"description": "01s-11comm智慧社区 monorepo根目录",
-	"main": "index.js",
 	"type": "module",
-	"packageManager": "pnpm@12.4.1",
-	"engines": {
-		"node": ">=24.24.0"
-	},
+	"main": "index.js",
 	"scripts": {
 		"build": "turbo build",
 		"release:bumpp": "bumpp --push",
@@ -32,8 +28,8 @@
 		"build:prod": "cross-env NODE_OPTIONS=\"--max-old-space-size=8192\" pnpm --filter @01s-11comm/admin run vite:build:prod",
 		"build:docs": "turbo build:docs",
 		"test": "vitest --ui --watch --api.port=4000",
-		"format": "prettier --experimental-cli --write --no-parallel '**/*.{js,jsx,ts,tsx,mts,json,css,scss,md,yml,yaml,html}'",
-		"format:changelog": "pnpm exec prettier --experimental-cli --write --no-parallel CHANGELOG.md \"apps/*/CHANGELOG.md\"",
+		"format": "rumdl fmt --no-cache . && oxfmt --write .",
+		"format:changelog": "rumdl fmt --no-cache CHANGELOG.md apps/admin/CHANGELOG.md apps/type/CHANGELOG.md apps/app/docs/changelog/CHANGELOG.md && oxfmt --write CHANGELOG.md apps/admin/CHANGELOG.md apps/type/CHANGELOG.md apps/app/docs/changelog/CHANGELOG.md",
 		"deploy:turbo": "turbo deploy",
 		"deploy": "dotenvx run -f apps/admin/.env.production -f .env -- vdt deploy",
 		"not-use-in-cloudflare-worker-preinstall": "npm run corepack:pnpm && npx only-allow pnpm",
@@ -48,17 +44,22 @@
 		"build:vercel:admin": "pnpm -F=@01s-11comm/admin build:vercel",
 		"build:vercel:app": "pnpm -F=@01s-11comm/app build:vercel",
 		"build:vercel:api": "pnpm -F=@01s-11comm/api build:vercel",
-		"format:*": "prettier --experimental-cli --write --no-parallel . --ignore-path ./.config/.prettierignore --ignore-path .gitignore",
+		"format:*": "pnpm run format",
 		"ci": "pnpm run build",
 		"repro:relizy-path": "node docs/issues/relizy/repro-relizy-body-path-includes.mjs",
 		"prepare": "simple-git-hooks"
+	},
+	"dependencies": {
+		"@01s-11comm/admin": "workspace:^",
+		"@01s-11comm/api": "workspace:^",
+		"@01s-11comm/app": "workspace:^",
+		"@01s-11comm/type": "workspace:^"
 	},
 	"devDependencies": {
 		"@antfu/eslint-config": "^5.4.1",
 		"@changesets/cli": "^2.31.0",
 		"@dotenvx/dotenvx": "^1.65.0",
 		"@plus-pro-components/resolver": "^0.0.3",
-		"@prettier/plugin-oxc": "^0.1.4",
 		"@ruan-cat/claude-notifier": "^0.11.0",
 		"@ruan-cat/commitlint-config": "5.2.1",
 		"@ruan-cat/domains": "^2.5.0",
@@ -86,18 +87,17 @@
 		"eslint": "^9.39.4",
 		"eslint-config-prettier": "^10.1.8",
 		"eslint-config-turbo": "^2.9.10",
-		"eslint-plugin-prettier": "^5.5.5",
 		"js-yaml": "^4.1.1",
 		"lint-staged": "^16.4.0",
 		"lodash-es": "^4.18.1",
 		"nitro": "3.0.260610-beta",
 		"only-allow": "^1.2.2",
+		"oxfmt": "0.82.0",
 		"pkg-types": "^2.3.1",
 		"pnpm-workspace-yaml": "^1.6.0",
-		"prettier": "^3.8.3",
-		"prettier-plugin-lint-md": "1.0.1",
 		"relizy": "1.2.2-beta.0",
 		"rimraf": "^6.1.3",
+		"rumdl": "0.4.1",
 		"shx": "^0.4.0",
 		"simple-git-hooks": "^2.13.1",
 		"taze": "^19.11.0",
@@ -111,10 +111,8 @@
 		"vue-tsc": "^3.2.8",
 		"vuepress": "2.0.0-rc.18"
 	},
-	"dependencies": {
-		"@01s-11comm/admin": "workspace:^",
-		"@01s-11comm/app": "workspace:^",
-		"@01s-11comm/api": "workspace:^",
-		"@01s-11comm/type": "workspace:^"
-	}
+	"engines": {
+		"node": ">=24.24.0"
+	},
+	"packageManager": "pnpm@12.4.1"
 }

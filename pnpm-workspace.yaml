@@ -5,6 +5,9 @@ packages:
 
 shamefullyHoist: true
 
+publicHoistPattern:
+  - "@rumdl/cli-*"
+
 allowBuilds:
   "@logicflow/core": true
   "@parcel/watcher": true

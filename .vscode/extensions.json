@@ -4,8 +4,10 @@
 		"Vue.volar",
 		// TypeScript 语言服务增强（Nightly 版本，支持最新特性）
 		"ms-vscode.vscode-typescript-next",
-		// 使用 prettier 实现格式化
-		"esbenp.prettier-vscode",
+		// 使用 Oxfmt 实现格式化
+		"oxc.oxc-vscode",
+		// Markdown 中英文与数字间距
+		"rvben.rumdl",
 		// 使用 eslint 实现代码检查
 		"dbaeumer.vscode-eslint",
 		// 行内展示错误与警告信息，提升错误可见性

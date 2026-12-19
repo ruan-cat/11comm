@@ -1,7 +1,13 @@
 {
+	"prettier.enable": false,
+	"editor.defaultFormatter": "oxc.oxc-vscode",
+	"editor.formatOnSaveMode": "file",
+	"oxc.enable.oxfmt": true,
+	"rumdl.enable": true,
+	"rumdl.fixOnSave": false,
 	"editor.formatOnSave": true,
 	"[vue]": {
-		"editor.defaultFormatter": "esbenp.prettier-vscode"
+		"editor.defaultFormatter": "oxc.oxc-vscode"
 	},
 	"editor.tabSize": 2,
 	"editor.guides.bracketPairs": "active",
@@ -19,9 +25,10 @@
 		"editor.snippetSuggestions": "top"
 	},
 	"[css]": {
-		"editor.defaultFormatter": "esbenp.prettier-vscode"
+		"editor.defaultFormatter": "oxc.oxc-vscode"
 	},
 	"editor.codeActionsOnSave": {
+		"source.fixAll.rumdl": "explicit",
 		"source.fixAll.eslint": "explicit"
 	},
 	"iconify.excludes": ["el"],
