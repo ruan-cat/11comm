@@ -125,8 +125,9 @@ pnpm --filter @01s-11comm/admin dev
 
 - `pnpm build`：Turbo 构建工作区
 - `pnpm test`：Vitest（默认带 UI，见脚本）
-- `pnpm format`：Prettier 写入
-- `pnpm format:changelog`：格式化根目录与各工作区包的 `CHANGELOG.md`
+- `pnpm format`：先用 rumdl 处理 Markdown 间距，再用 Oxfmt 写入
+- 移动端代码检查只处理暂存文件，完成后再排版。旧版迁移对照、第三方组件、WASM 分发文件、Drizzle 迁移快照和 OpenAPI 生成代码保留原样。
+- `pnpm format:changelog`：格式化根目录与已跟踪的子包 `CHANGELOG.md`
 - `pnpm clear` / `pnpm clear:deps` / `pnpm clear:cache`：清理依赖或构建缓存
 - `pnpm ci`：等价于 `pnpm run build`
 - `pnpm release`：通过 `relizy-runner` 执行正式发版
@@ -150,7 +151,7 @@ pnpm --filter @01s-11comm/admin dev
 pnpm run release:sub && pnpm run release:root && pnpm run git:push
 ```
 
-### 子包入口`relizy-runner`
+### 子包入口 `relizy-runner`
 
 子包发版入口统一走 **`relizy-runner`**，该命令由 `@ruan-cat/utils@4.25.0+` 提供。它是 relizy 前面的**兼容与安全层**，不改变 relizy 的版本计算语义，只负责两件事：
 
@@ -159,7 +160,7 @@ pnpm run release:sub && pnpm run release:root && pnpm run git:push
 
 因此，**不要绕过 runner 直接在当前仓库里调用裸 `relizy release ...`** 作为日常发版入口。
 
-### 根包入口`bumpp + changelogen`
+### 根包入口 `bumpp + changelogen`
 
 根包不再通过 `conventional-changelog-cli` 生成 changelog，而是使用：
 
@@ -220,7 +221,7 @@ pnpm exec changelogen --output CHANGELOG.md
 pnpm exec relizy-runner release --no-publish --no-provider-release --no-yes
 ```
 
-### 已知上游差异`changelog --dry-run --yes`
+### 已知上游差异 `changelog --dry-run --yes`
 
 为了与全局 `init-release-base-relizy-and-bumpp` 技能文档保持一致，仓库文档保留以下技能原文验证命令：
 

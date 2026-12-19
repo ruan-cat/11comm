@@ -19,7 +19,7 @@
 
 ### 3.1 代码风格
 
-- ESLint + Prettier + Stylelint；遵循仓库现有 lint 规则
+- ESLint + Oxfmt + rumdl + Stylelint；遵循仓库现有 lint 规则
 - 自定义组件以 `Re*` 前缀
 - API/接口分模块建子目录，不集中放单一 `index.ts`（参考 @/change/@/draft/@/expire）
 - JS/TS 注释使用 JSDoc 形式
@@ -37,7 +37,7 @@
 ### 3.3 测试策略
 
 - 单元/UI：`pnpm test` 或 `pnpm -F @01s-11comm/admin test`
-- Lint：`pnpm -F @01s-11comm/admin lint`（或 `lint:eslint` / `lint:prettier`）
+- Lint：`pnpm -F @01s-11comm/admin lint`（或 `lint:eslint` / `lint:format`）
 - 类型检查：**`pnpm typecheck`**（提交前必跑，对整个项目进行类型检查）
   - 管理应用：`pnpm -F @01s-11comm/admin typecheck`
   - 类型库：`pnpm -F @01s-11comm/type typecheck`

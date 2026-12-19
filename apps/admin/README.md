@@ -258,13 +258,13 @@ ls .vercel/output  # ✓ 应存在
 
 ### 4. 代码质量命令
 
-|         命令         |                说明                |
-| :------------------: | :--------------------------------: |
-|     `pnpm lint`      |      运行 ESLint 和 Prettier       |
-|  `pnpm lint:eslint`  |       运行 ESLint 检查并修复       |
-| `pnpm lint:prettier` |      运行 Prettier 格式化代码      |
-|    `pnpm format`     | 格式化代码（等同于 lint:prettier） |
-|   `pnpm typecheck`   |      运行 TypeScript 类型检查      |
+|        命令        |               说明               |
+| :----------------: | :------------------------------: |
+|    `pnpm lint`     |       运行 ESLint 和 Oxfmt       |
+| `pnpm lint:eslint` |      运行 ESLint 检查并修复      |
+| `pnpm lint:format` |  运行 rumdl 与 Oxfmt 格式化代码  |
+|   `pnpm format`    | 格式化代码（等同于 lint:format） |
+|  `pnpm typecheck`  |     运行 TypeScript 类型检查     |
 
 ### 5. Drizzle ORM 数据库命令（通过 apps/api 访问）
 
