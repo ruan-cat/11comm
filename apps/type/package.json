@@ -1,13 +1,20 @@
 {
 	"name": "@01s-11comm/type",
-	"description": "业务类型库，用于存放项目中共享的业务类型定义。",
 	"version": "1.1.6",
 	"private": false,
-	"type": "module",
-	"packageManager": "pnpm@12.4.1",
-	"engines": {
-		"node": ">=24.24.0"
+	"description": "业务类型库，用于存放项目中共享的业务类型定义。",
+	"keywords": [
+		"business-types",
+		"types",
+		"typescript"
+	],
+	"license": "MIT",
+	"author": {
+		"name": "ruan-cat",
+		"email": "1219043956@qq.com",
+		"url": "https://github.com/ruan-cat"
 	},
+	"type": "module",
 	"main": "./src/index.ts",
 	"types": "./src/index.ts",
 	"exports": {
@@ -24,12 +31,6 @@
 		"build": "tsc --noEmit",
 		"typecheck": "tsc --noEmit"
 	},
-	"keywords": [
-		"types",
-		"typescript",
-		"business-types"
-	],
-	"license": "MIT",
 	"dependencies": {
 		"@ruan-cat/utils": "^4.25.1",
 		"drizzle-orm": "^0.42.0",
@@ -39,9 +40,8 @@
 	"devDependencies": {
 		"typescript": "^5.9.3"
 	},
-	"author": {
-		"name": "ruan-cat",
-		"email": "1219043956@qq.com",
-		"url": "https://github.com/ruan-cat"
-	}
+	"engines": {
+		"node": ">=24.24.0"
+	},
+	"packageManager": "pnpm@12.4.1"
 }

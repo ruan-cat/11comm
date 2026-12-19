@@ -5,22 +5,22 @@
  * 旧代码：gitee-example/api/complaint/complaint.js
  */
 
-import type { PaginationResponse } from '@/types/api'
+import type { PaginationResponse } from "@/types/api";
 import type {
-  AuditComplaintParams,
-  ComplaintAppraise,
-  ComplaintEvent,
-  ComplaintHistoryListResponse,
-  ComplaintListResponse,
-  ComplaintOperationResponse,
-  HandleComplaintParams,
-  QueryComplaintAppraiseParams,
-  QueryComplaintEventParams,
-  QueryComplaintListParams,
-  ReplyComplaintAppraiseParams,
-  SaveComplaintParams,
-} from '@/types/complaint'
-import { http } from '@/http/alova'
+	AuditComplaintParams,
+	ComplaintAppraise,
+	ComplaintEvent,
+	ComplaintHistoryListResponse,
+	ComplaintListResponse,
+	ComplaintOperationResponse,
+	HandleComplaintParams,
+	QueryComplaintAppraiseParams,
+	QueryComplaintEventParams,
+	QueryComplaintListParams,
+	ReplyComplaintAppraiseParams,
+	SaveComplaintParams,
+} from "@/types/complaint";
+import { http } from "@/http/alova";
 
 /** ==================== 查询接口 ==================== */
 
@@ -30,7 +30,7 @@ import { http } from '@/http/alova'
  * @example getTodoComplaintList({ page: 1, row: 15, userId: 'xxx', communityId: 'xxx' })
  */
 export function getTodoComplaintList(params: QueryComplaintListParams) {
-  return http.Get<ComplaintListResponse>('/app/auditUser.listAuditComplaints', { params })
+	return http.Get<ComplaintListResponse>("/app/auditUser.listAuditComplaints", { params });
 }
 
 /**
@@ -39,7 +39,7 @@ export function getTodoComplaintList(params: QueryComplaintListParams) {
  * @example getFinishComplaintList({ page: 1, row: 15, userId: 'xxx', communityId: 'xxx' })
  */
 export function getFinishComplaintList(params: QueryComplaintListParams) {
-  return http.Get<ComplaintListResponse>('/app/auditUser.listAuditHistoryComplaints', { params })
+	return http.Get<ComplaintListResponse>("/app/auditUser.listAuditHistoryComplaints", { params });
 }
 
 /**
@@ -48,7 +48,7 @@ export function getFinishComplaintList(params: QueryComplaintListParams) {
  * @example getUserComplaintHistory({ page: 1, row: 15, userId: 'xxx', communityId: 'xxx', process: 'START' })
  */
 export function getUserComplaintHistory(params: QueryComplaintListParams) {
-  return http.Get<ComplaintHistoryListResponse>('/app/auditUser.listAuditHistoryComplaints', { params })
+	return http.Get<ComplaintHistoryListResponse>("/app/auditUser.listAuditHistoryComplaints", { params });
 }
 
 /**
@@ -57,7 +57,7 @@ export function getUserComplaintHistory(params: QueryComplaintListParams) {
  * @example getComplaintEvents({ complaintId: 'xxx', communityId: 'xxx', page: 1, row: 100 })
  */
 export function getComplaintEvents(params: QueryComplaintEventParams) {
-  return http.Get<PaginationResponse<ComplaintEvent>>('/app/complaint.listComplaintEvent', { params })
+	return http.Get<PaginationResponse<ComplaintEvent>>("/app/complaint.listComplaintEvent", { params });
 }
 
 /**
@@ -66,7 +66,7 @@ export function getComplaintEvents(params: QueryComplaintEventParams) {
  * @example getComplaintAppraises({ complaintId: 'xxx', communityId: 'xxx', page: 1, row: 100 })
  */
 export function getComplaintAppraises(params: QueryComplaintAppraiseParams) {
-  return http.Get<PaginationResponse<ComplaintAppraise>>('/app/complaintAppraise.listComplaintAppraise', { params })
+	return http.Get<PaginationResponse<ComplaintAppraise>>("/app/complaintAppraise.listComplaintAppraise", { params });
 }
 
 /** ==================== 创建和更新接口 ==================== */
@@ -77,7 +77,7 @@ export function getComplaintAppraises(params: QueryComplaintAppraiseParams) {
  * @example saveComplaint({ typeCd: '809001', complaintName: '张三', tel: '13800138000', roomId: 'xxx', context: '投诉内容', photos: [], userId: 'xxx', storeId: 'xxx', communityId: 'xxx' })
  */
 export function saveComplaint(data: SaveComplaintParams) {
-  return http.Post<ComplaintOperationResponse>('/app/complaint', data)
+	return http.Post<ComplaintOperationResponse>("/app/complaint", data);
 }
 
 /** ==================== 工单处理接口 ==================== */
@@ -88,7 +88,7 @@ export function saveComplaint(data: SaveComplaintParams) {
  * @example handleComplaint({ context: '处理意见', communityId: 'xxx', complaintId: 'xxx' })
  */
 export function handleComplaint(data: HandleComplaintParams) {
-  return http.Post<ComplaintOperationResponse>('/app/complaint.auditComplaint', data)
+	return http.Post<ComplaintOperationResponse>("/app/complaint.auditComplaint", data);
 }
 
 /**
@@ -97,7 +97,7 @@ export function handleComplaint(data: HandleComplaintParams) {
  * @example auditComplaint({ state: '1100', remark: '处理意见', taskId: 'xxx', complaintId: 'xxx', communityId: 'xxx', storeId: 'xxx', userId: 'xxx' })
  */
 export function auditComplaint(data: AuditComplaintParams) {
-  return http.Post<ComplaintOperationResponse>('/app/complaint.auditComplaint', data)
+	return http.Post<ComplaintOperationResponse>("/app/complaint.auditComplaint", data);
 }
 
 /**
@@ -106,5 +106,5 @@ export function auditComplaint(data: AuditComplaintParams) {
  * @example replyComplaintAppraise({ appraiseId: 'xxx', communityId: 'xxx', replyContext: '回复内容' })
  */
 export function replyComplaintAppraise(data: ReplyComplaintAppraiseParams) {
-  return http.Post<ComplaintOperationResponse>('/app/complaintAppraise.replyComplaintAppraise', data)
+	return http.Post<ComplaintOperationResponse>("/app/complaintAppraise.replyComplaintAppraise", data);
 }

@@ -134,7 +134,7 @@ toast.close();
 | 参数      | 类型    | 默认值   | 说明                                    |
 | --------- | ------- | -------- | --------------------------------------- |
 | msg       | string  | -        | 提示内容                                |
-| duration  | number  | 2000     | 持续时间(ms)，0 表示不自动关闭          |
+| duration  | number  | 2000     | 持续时间 (ms)，0 表示不自动关闭         |
 | position  | string  | 'middle' | 显示位置：'top' \| 'middle' \| 'bottom' |
 | iconName  | string  | -        | 图标名称                                |
 | direction | string  | -        | 布局方向：'horizontal' \| 'vertical'    |

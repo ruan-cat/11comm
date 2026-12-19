@@ -50,11 +50,7 @@ const guardedResourceEndpoints = [
 		{ resourceStores: [{ resName: "Office Desk" }], description: "compat out" },
 		"/app/collection/resourceOut",
 	],
-	[
-		"/app/purchase/resourceEnter",
-		{ applyOrderId: "PA_20240301_001" },
-		"/app/purchase/resourceEnter",
-	],
+	["/app/purchase/resourceEnter", { applyOrderId: "PA_20240301_001" }, "/app/purchase/resourceEnter"],
 	[
 		"/app/purchaseApply.deletePurchaseApply",
 		{ applyOrderId: "PA_20240301_001" },
@@ -75,16 +71,8 @@ const guardedResourceEndpoints = [
 		{ fromShId: "SH_001", toShId: "SH_002", resourceStores: [{ resName: "Office Desk" }] },
 		"/app/resourceStore.saveAllocationUserStorehouse",
 	],
-	[
-		"/app/resourceStore.saveResourceReturn",
-		{ resId: "RES_001" },
-		"/app/resourceStore.saveResourceReturn",
-	],
-	[
-		"/app/resourceStore.saveResourceScrap",
-		{ resId: "RES_001" },
-		"/app/resourceStore.saveResourceScrap",
-	],
+	["/app/resourceStore.saveResourceReturn", { resId: "RES_001" }, "/app/resourceStore.saveResourceReturn"],
+	["/app/resourceStore.saveResourceScrap", { resId: "RES_001" }, "/app/resourceStore.saveResourceScrap"],
 ] as const;
 
 describe("resource app legacy exact endpoints", () => {
@@ -149,9 +137,7 @@ describe("resource app legacy exact endpoints", () => {
 			code: "0",
 			message: expect.any(String),
 			data: {
-				resources: expect.arrayContaining([
-					expect.objectContaining({ resId: "RES_001", resName: "Office Desk" }),
-				]),
+				resources: expect.arrayContaining([expect.objectContaining({ resId: "RES_001", resName: "Office Desk" })]),
 				total: expect.any(Number),
 			},
 			timestamp: expect.any(Number),
@@ -172,9 +158,7 @@ describe("resource app legacy exact endpoints", () => {
 			success: true,
 			code: "0",
 			message: expect.any(String),
-			data: expect.arrayContaining([
-				expect.objectContaining({ rstId: "RST_001", rstName: "Office Furniture" }),
-			]),
+			data: expect.arrayContaining([expect.objectContaining({ rstId: "RST_001", rstName: "Office Furniture" })]),
 			timestamp: expect.any(Number),
 		});
 		expect(response).not.toHaveProperty("msg");

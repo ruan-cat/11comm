@@ -118,14 +118,14 @@
 - 错误的 url： `/api/app/activities.updateStatus` 。
 - 正确的 url： `/app/activities.updateStatus` 。
 
-1. 在 `.claude\agents\api-migration.md` 文件内，增加该规则。确保以后使用该代理时，生成的 mock 文件的 url，不会多出额外的`/api`前缀。
-2. 请你更新 `.claude\agents\api-migration.md` 文件，确保本文件内设计到的 mock 示例的 url，不包含额外的`/api`前缀。
+1. 在 `.claude\agents\api-migration.md` 文件内，增加该规则。确保以后使用该代理时，生成的 mock 文件的 url，不会多出额外的 `/api` 前缀。
+2. 请你更新 `.claude\agents\api-migration.md` 文件，确保本文件内设计到的 mock 示例的 url，不包含额外的 `/api` 前缀。
 
 ## 013 应用 `api-migration` 子代理
 
 请你使用 `api-migration` 子代理，对 `src\api\mock` 目录下的 `*.mock.ts` 规则的文件，使用该代理，应用该代理的规则。
 
-1. 确保 mock 文件的 url 没有出现额外的`/api`前缀。
+1. 确保 mock 文件的 url 没有出现额外的 `/api` 前缀。
 2. 确保 mock 文件导入了业务类型，并使用业务类型。
 
 ## 014 自定义 mock 转换器
@@ -155,7 +155,7 @@
 1. 简单的，粗略的阅读 `.claude\agents\style-migration.md` 文件，明确子代理的写法格式。
 2. 全面的阅读 `gitee-example/components/**/*.vue` 和 `gitee-example/pages/**/*.vue` 的 vue 组件，只针对性的阅读 vue 组件的使用情况。搞清楚 `旧项目` 使用了那些旧组件。
 3. 全面的阅读 https://wot-ui.cn/ 所提供的组件库列表。搞清楚有哪些组件可以使用，那些组合式 api 可以使用，可以用于替换旧组件。
-4. 在 `component-migration` 子代理内，请绘制一个 markdown 格式的 table 表格，罗列出预期被迁移改造的`旧组件`，和改造替换后的`新组件`。制作一个总览性质的表格，便于我整体性的阅读。
+4. 在 `component-migration` 子代理内，请绘制一个 markdown 格式的 table 表格，罗列出预期被迁移改造的 `旧组件`，和改造替换后的 `新组件`。制作一个总览性质的表格，便于我整体性的阅读。
 5. `component-migration` 子代理是具体实现组件迁移的子代理，不应该包含任何迁移进度的报告。
 6. 预期新建一个 `.claude\agents\component-migration.md` 文件。和其他子代理保持相同的文件目录。
 7. 在 `docs\prompts\migrate-plan\README.md` 内同步补充说明 `component-migration` 代理的相关信息。
@@ -300,7 +300,7 @@
 
 请深度思考。
 
-请修改 `api-migration` 子代理，在`基础格式要求`一栏，增加要求。要求以后生成 mock 接口时，其返回值格式必须用统一的 `successResponse` 和 `errorResponse` 函数来约束。
+请修改 `api-migration` 子代理，在 `基础格式要求` 一栏，增加要求。要求以后生成 mock 接口时，其返回值格式必须用统一的 `successResponse` 和 `errorResponse` 函数来约束。
 
 ## 031 修改 `api-migration` api 迁移子代理，正确使用统一的 mock 日志输出工具函数
 
@@ -328,7 +328,7 @@
 
 ## 032 修改子代理使用 icon 的核心准则
 
-请深度思考。请你认真阅读以下`icon迁移的方针思想`，以及实现方式。
+请深度思考。请你认真阅读以下 `icon迁移的方针思想`，以及实现方式。
 
 各类迁移子代理实现 icon 标签的迁移时，是从 `cuIcon` ColorUI 图标，迁移到基于 `<wd-icon>` 组件的 `custom-class` 自定义样式实现的。
 
@@ -342,18 +342,18 @@
 <wd-icon name="" custom-class="i-carbon-notification" />
 ```
 
-在使用`<wd-icon>`组件实现 icon 迁移时，请注意满足以下要求：
+在使用 `<wd-icon>` 组件实现 icon 迁移时，请注意满足以下要求：
 
 1. 使用 `<wd-icon>` 组件。
 2. `<wd-icon>` 组件的要求是 name 属性必填。这里你固定填写为空字符串即可。
 3. `i-carbon-*` 图标类在 custom-class 内就可以生效了。请你用 custom-class 来解决 `i-carbon-*` 图标类不生效的故障。
 4. 按钮大小调整等样式修改需求，请主动使用 `custom-class` 加上 unocss 原子式样式的方式实现。
 
-以上就是`icon迁移的方针思想`了。现在请你深度思考，并完成以下任务：
+以上就是 `icon迁移的方针思想` 了。现在请你深度思考，并完成以下任务：
 
 1. 针对性的阅读 `component-migration` 子代理的 `图标映射` 和 `style-migration` 子代理的 `图标系统映射` 部分。这两个部分都在讲 icon 图标映射表。
 2. 以后全部的 icon 迁移任务，都交给 `component-migration` 子代理完成，而不是 `style-migration` 子代理。所以请你将 `style-migration` 子代理的 icon 映射图标表格，都迁移剪切到 `component-migration` 子代理的 `图标映射` 部分。
-3. 将我上面表述的`icon迁移的方针思想`，整理并写入到 `component-migration` 子代理内，我希望 `component-migration` 子代理未来能够严格遵守该方针，实现 icon 迁移。
+3. 将我上面表述的 `icon迁移的方针思想`，整理并写入到 `component-migration` 子代理内，我希望 `component-migration` 子代理未来能够严格遵守该方针，实现 icon 迁移。
 
 ## 033 子代理明确 `useRequest` 组合式 api 的使用方式
 
@@ -384,7 +384,7 @@
 
 1. 阅读 `route-migration` 子代理。
 2. 阅读 `src\router` 目录内全部的文件。
-3. 现在 `route-migration` 子代理和`src\router` 目录内全部的文件，是对不上的。现在我希望你以 `src\router` 目录的现存文件为引导，告诉 `route-migration` 子代理，要在什么时候正确使用这些类型化的路由跳转工具。细化子代理的指导文件，细化清楚如何使用这些类型化的配置。
+3. 现在 `route-migration` 子代理和 `src\router` 目录内全部的文件，是对不上的。现在我希望你以 `src\router` 目录的现存文件为引导，告诉 `route-migration` 子代理，要在什么时候正确使用这些类型化的路由跳转工具。细化子代理的指导文件，细化清楚如何使用这些类型化的配置。
 4. 细化清楚何时新增类型化的跳转函数。
 
 ## 036 细化 `component-migration` 子代理对 `<wd-status-tip>` 组件的使用
@@ -440,7 +440,7 @@
 ## 1 回答问题
 
 1. shortcuts 的处理边界：
-   - 需要完全删除 cu-card、cu-bar、cu-btn、cu-list、cu-item 这些`cu-*` shortcuts。
+   - 需要完全删除 cu-card、cu-bar、cu-btn、cu-list、cu-item 这些 `cu-*` shortcuts。
    - 非 `cu-*` 的 shortcuts（如 address-search、letter-header、staff-item），不做保留，删除掉。
    - 所有 shortcuts 全部删除，只保留纯映射表。
 
@@ -456,7 +456,7 @@
 
 4. 复合样式类的映射粒度： 只处理满足 `cu-*` 规则的样式。其他复合的细节不看。舍弃掉。
 
-5. 自定义业务样式类的识别标准： 我也讲不清楚具体的`业务性质样式类`是什么，我给不出你具体的标准。但是有一点很清楚，遇到这种类，你也别去区分`框架类` 还是 `业务类` ，你都应该变成 unocss 原子样式。既然你没有明确的原子样式映射表，那就直接忽略掉。
+5. 自定义业务样式类的识别标准： 我也讲不清楚具体的 `业务性质样式类` 是什么，我给不出你具体的标准。但是有一点很清楚，遇到这种类，你也别去区分 `框架类` 还是 `业务类` ，你都应该变成 unocss 原子样式。既然你没有明确的原子样式映射表，那就直接忽略掉。
 
 6. uno.config.ts 配置的保留程度： 其他配置你都不用删减，你就删除掉全部的 shortcuts 定义。我要求你精简的是子代理的文件长度，至于 `uno.config.ts` 配置，不在讨论范围内。
 
@@ -464,7 +464,7 @@
 
 8. 对于子代理文件。精简代码示例，用紧凑的表格格式代替冗长对比。
 
-9. 善后处置： 因为我要求你删除掉全部的 shortcuts ，但是仍旧有部分页面保留，使用了这些 shortcuts 。请你阅读下面这些`本项目`的业务热点组件，同步按照你刚刚修改的 `style-migration` 子代理的要求，做出替换修改。
+9. 善后处置： 因为我要求你删除掉全部的 shortcuts ，但是仍旧有部分页面保留，使用了这些 shortcuts 。请你阅读下面这些 `本项目` 的业务热点组件，同步按照你刚刚修改的 `style-migration` 子代理的要求，做出替换修改。
    - `活动操作按钮组件` ： `src\components\activity\activity-actions.vue`
    - `活动信息组件` ： `src\components\activity\activity-info.vue`
    - `活动详情页` ： `src\pages\activity\detail.vue`
@@ -494,7 +494,7 @@
 4. 冲突映射的处理： 都保留。`cuIcon-delete` 和 `cuIcon-deletefill` 都映射成新的 `i-carbon-trash-can` ，分别列出两条映射。
 5. 内容组织结构： C: 保持现有结构,只更新映射表,不新增章节
 6. 迁移示例的补充：
-   - **需要补充**到子代理的"Icon 迁移的核心方针"章节。
+   - **需要补充**到子代理的 "Icon 迁移的核心方针"章节。
 
 ## 039 优化 `api-migration` 子代理对 mock 的处理方式
 
@@ -506,7 +506,7 @@
 ## 01 回答 AI 的问题
 
 1. ResultEnum.Success 的值是什么？你不用管 `ResultEnum.Success` 的具体值，你只需要遵守要求，使用该 `ResultEnum.Success` 枚举值即可。错的是现在的 `api-migration` 子代理文档。不一致修改的是 `api-migration` 子代理。
-2. 错误码规范： 一律用 `ResultEnum` 提供的错误码。不需要定义一个标准的错误码枚举。直接复用 `ResultEnum` 枚举的值。文档的实例，恰当的补充到 `ResultEnum` 枚举内。注意去补充`ResultEnum` 枚举，而不是覆盖删减 `ResultEnum` 枚举的值。另外把 `api-migration` 子代理文档对这些返回值例子删除，让子代理一律以 `ResultEnum` 枚举为准。
+2. 错误码规范： 一律用 `ResultEnum` 提供的错误码。不需要定义一个标准的错误码枚举。直接复用 `ResultEnum` 枚举的值。文档的实例，恰当的补充到 `ResultEnum` 枚举内。注意去补充 `ResultEnum` 枚举，而不是覆盖删减 `ResultEnum` 枚举的值。另外把 `api-migration` 子代理文档对这些返回值例子删除，让子代理一律以 `ResultEnum` 枚举为准。
 3. timestamp 字段的必需性 ：以 `src\types\api.ts` 类型定义的为准。timestamp 应该是必需字段。修正 `api-migration` 子代理。
 4. 如何检测是否在使用浏览器 MCP？检查是否有运行中的 pnpm dev 进程即可。你自己想办法重启谷歌浏览器 MCP，重启正在运行的本地 H5 项目。
 5. 你期望的重启方式是什么？选项 A：自动重启。
@@ -534,8 +534,8 @@
 ## 01 回答问题
 
 1. 章节标题： 不用改标题，我希望你直接提取出具体的实施标准，和验证步骤。反正我不想看到什么计划。
-2. 删除关于计划阶段的设计： 我不想看到什么计划和阶段。这不是`api-migration` 子代理应该关注的内容。
-3. 删除任务清单： 我不想看到`api-migration` 子代理做出什么任务部署，任务清单。`api-migration` 子代理只负责罗列具体的迁移实施标准和细则。不应该体现任何任务部署。
+2. 删除关于计划阶段的设计： 我不想看到什么计划和阶段。这不是 `api-migration` 子代理应该关注的内容。
+3. 删除任务清单： 我不想看到 `api-migration` 子代理做出什么任务部署，任务清单。`api-migration` 子代理只负责罗列具体的迁移实施标准和细则。不应该体现任何任务部署。
 4. 配置示例保留： 保留，并作为"配置标准"的一部分。
 5. 质量检查清单： 目前的"质量检查清单" 保留。可以直接提升为主要内容。
 6. "实施标准"格式： 按类别组织。
@@ -619,8 +619,8 @@
 
 1. 请你阅读 `docs\reports\2025-11-28-api-error-handling-research.md` 报告，我们将重点迭代本报告。
 2. 阅读 `.claude\agents\api-migration.md` 子代理文件。了解清楚本项目是如何使用 Alova 提供的 `useRequest` 工具，并在 onSuccess onError onComplete 这三个钩子内完成接口数据回调的。
-3. 请你认真思考，在使用 Alova 的 `useRequest` 工具并使用三个回调函数的情况下，该如何与`接口错误提示能力`所提供的工具结合起来，实现在 `useRequest` 回调内实现统一的错误提示处理。
-4. 请你迭代更新`接口错误提示能力`报告，使得里面的实例代码，能够完美的符合 `api-migration` 子代理所述的接口请求写法。
+3. 请你认真思考，在使用 Alova 的 `useRequest` 工具并使用三个回调函数的情况下，该如何与 `接口错误提示能力` 所提供的工具结合起来，实现在 `useRequest` 回调内实现统一的错误提示处理。
+4. 请你迭代更新 `接口错误提示能力` 报告，使得里面的实例代码，能够完美的符合 `api-migration` 子代理所述的接口请求写法。
 
 阅读文档： `docs\reports\2025-11-28-api-error-handling-research.md` ，考虑让接口请求内部整合好接口报错提示方案。
 
@@ -650,7 +650,7 @@
 
 但是本项目使用的 uniapp 分页组件 `<z-paging>` ，有着特定的接口分页函数写法。
 
-请你适当的使用 `gitmcp__uni-z-paging__SmileZXLee` 这款 mcp，阅读相关的代码，并思考一下我们项目在使用接口请求时，如何适当地改写，在基于并满足`api-migration` 子代理要求的前提下，怎么去适配，并使用 `<z-paging>` 所要求的代码写法格式？
+请你适当的使用 `gitmcp__uni-z-paging__SmileZXLee` 这款 mcp，阅读相关的代码，并思考一下我们项目在使用接口请求时，如何适当地改写，在基于并满足 `api-migration` 子代理要求的前提下，怎么去适配，并使用 `<z-paging>` 所要求的代码写法格式？
 
 在你使用 `gitmcp__uni-z-paging__SmileZXLee` 这款 mcp 时，很容易出现上下文超限的情况，请你酌情使用，或者是变通地访问 `SmileZXLee/uni-z-paging` github 仓库，阅读相关的 demo 案例代码。
 
@@ -690,7 +690,7 @@
 步骤 2： 更新各类子代理和规范文件
 
 1. 在步骤 1 内，展现了很多不同于 `api-migration` 子代理文件的做法。这些做法属于新的迁移规范，对于全部的 `*.mock.ts` 而言，出现了新的规范，请及时更新其规范。
-2. 请你将数据字典常量的代码写法，以及注意事项，都写到 `code-migration` 子代理文件内，为`code-migration` 子代理增加新的代码编写规范。为旧项目代码做数据字典常量迁移时，提供明确的迁移规范标准。
+2. 请你将数据字典常量的代码写法，以及注意事项，都写到 `code-migration` 子代理文件内，为 `code-migration` 子代理增加新的代码编写规范。为旧项目代码做数据字典常量迁移时，提供明确的迁移规范标准。
 3. 步骤 1 说明了明确的类型报错解决方案与注意事项，请你更新 `code-migration` 子代理文件，说明清楚类型约束写法和注意事项。
 
 ## 01 回答 AI 问题
@@ -708,7 +708,7 @@
 1. 阅读 src\api\mock 文件夹内全部的 `*.mock.ts` 文件，将涉及到日期格式化的写法，全部用 dayjs 来重构代码。
 2. 重构完成后，请对 `api-migration` 子代理增加新的 mock 文件编写规范，要求其在格式化日期时，必须使用 dayjs 来完成格式化。
 
-## 052 为 vue 组件代码的文件注释，增加普遍的`旧代码`文件地址
+## 052 为 vue 组件代码的文件注释，增加普遍的 `旧代码` 文件地址
 
 以文件 `src\pages-sub\repair\order-list.vue` 为例子。
 
@@ -846,7 +846,7 @@
 ```
 
 3. 正确做法如下：
-   - 直接不使用 `wd-cell` 组件，在`wd-cell`组件内写嵌套写法，会导致很不美观的情况。
+   - 直接不使用 `wd-cell` 组件，在 `wd-cell` 组件内写嵌套写法，会导致很不美观的情况。
    - 在 `wd-cell-group` 组件内使用各种表单组件时，就直接使用组件即可。不需要额外多包装一个东西。
 
 ```vue
@@ -945,7 +945,7 @@
    - 最佳实践： https://platform.claude.com/docs/zh-CN/agents-and-tools/agent-skills/best-practices
 2. **阅读全部被迁移的子代理文件**： 阅读全部的 `.claude\agents` 迁移子代理文件。这些文件就是被迁移的对象。
 3. **保留重要的知识资产**： 这些迁移规则非常详实，详细。他们都经历过多次迭代，是重要的知识资产。所以你在迁移成 skill 时，不能轻易地删减那么多关键知识。
-4. **说明清楚技能被触发的前提和条件**： 未来不再是用户主动调用子代理了，而是大模型`渐进式揭露`地的使用技能。所以你要认真学习，认真理解好子代理的触发前提，编写好完整的技能触发前提。确保以后完成迁移任务时，能够主动的，精确的使用这几款迁移技能。
+4. **说明清楚技能被触发的前提和条件**： 未来不再是用户主动调用子代理了，而是大模型 `渐进式揭露` 地的使用技能。所以你要认真学习，认真理解好子代理的触发前提，编写好完整的技能触发前提。确保以后完成迁移任务时，能够主动的，精确的使用这几款迁移技能。
 5. **技能名称和子代理名称保持相同**： 比如这款 `api-migration` 子代理，应该新建成 `api-migration` 技能。保留命名风格。
 6. **及时更新用语说明**： 及时更新 `CLAUDE.md` 对子代理的说明，改换成技能说明。以后没有子代理，而是技能文件。
 
@@ -1136,7 +1136,7 @@ pagingRef.value?.complete(response?.ownerRepairs || [], response?.total || 0);
 pagingRef.value?.complete(response?.ownerRepairs || []);
 ```
 
-## 069 严格应用`z-paging-integration` 技能，改写并修复代码写法
+## 069 严格应用 `z-paging-integration` 技能，改写并修复代码写法
 
 `z-paging-integration` 技能有更新，需要更新以下几个列表页的代码写法：
 
@@ -1287,7 +1287,7 @@ pagingRef.value?.complete(response?.ownerRepairs || []);
 ## 078 首页/工作台的提供的全部页面入口
 
 1. 阅读 `docs\vue2-route-navigation-map.md` 文档。
-2. 阅读`旧项目`的首页和工作台相关的代码。
+2. 阅读 `旧项目` 的首页和工作台相关的代码。
 3. 告诉我首页和工作台，应该补全那些入口文件？那些路由是需要能够从首页进入的？
 
 ## 079 检查 `api-migration` 技能是否清楚如何使用旧代码的 url 常量文件

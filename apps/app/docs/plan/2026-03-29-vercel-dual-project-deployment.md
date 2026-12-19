@@ -66,15 +66,15 @@
 
 ## 4. Vercel 项目映射
 
-|      维度       |        H5 生产项目        |                    Nitro 生产项目                     |
-| :-------------: | :-----------------------: | :---------------------------------------------------: |
-|    项目名称     |      `11comm-app-h5`      |               `11comm-app-nitro-server`               |
-|    Git 仓库     |   `ruan-cat/11comm-app`   |                 `ruan-cat/11comm-app`                 |
-| Production 分支 |           `dev`           |                         `dev`                         |
-|    构建命令     |   `pnpm build:h5:prod`    |               `pnpm build:nitro:vercel`               |
-|    输出目录     |      `dist/build/h5`      | 使用 Nitro `vercel` preset 自动生成的 Vercel 构建输出 |
+|      维度       |                H5 生产项目                 |                        Nitro 生产项目                        |
+| :-------------: | :----------------------------------------: | :----------------------------------------------------------: |
+|    项目名称     |              `11comm-app-h5`               |                  `11comm-app-nitro-server`                   |
+|    Git 仓库     |           `ruan-cat/11comm-app`            |                    `ruan-cat/11comm-app`                     |
+| Production 分支 |                   `dev`                    |                            `dev`                             |
+|    构建命令     |            `pnpm build:h5:prod`            |                  `pnpm build:nitro:vercel`                   |
+|    输出目录     |              `dist/build/h5`               |    使用 Nitro `vercel` preset 自动生成的 Vercel 构建输出     |
 |    生产域名     | `resolve11CommH5BaseUrl()` / `11commAppH5` | `resolve11CommNitroServerBaseUrl()` / `11commAppNitroServer` |
-|    部署职责     |  只部署前端 H5 静态站点   |               只部署独立 Nitro API 服务               |
+|    部署职责     |           只部署前端 H5 静态站点           |                  只部署独立 Nitro API 服务                   |
 
 ## 5. 仓库内实施拆分
 

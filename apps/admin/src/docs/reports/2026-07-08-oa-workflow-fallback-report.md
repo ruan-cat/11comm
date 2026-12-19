@@ -21,15 +21,15 @@
 
 在 `apps/api/server/modules/oa-workflow/` 下创建以下文件：
 
-| 文件 | 职责 |
-| :--- | :--- |
-| `types.ts` | 工作流、表单、记录、评论、下一任务、审核请求等类型定义 |
-| `repository.ts` | 确定性内存 seed 仓储，提供流程、表单、记录、任务、评论、流程图等数据 |
-| `service.ts` | 薄 service 层，直接透传 repository 能力 |
-| `runtime.ts` | 运行时工厂函数 `createOaWorkflowRuntime` / `getOaWorkflowRuntime` |
-| `legacy-adapter.ts` | legacy 适配器，只读接口使用 `legacySuccess` 返回 `{ code, msg, data }`；写入口统一 `409 PHASE7_MUTATION_GUARDED` |
-| `legacy-endpoints.ts` | 注册 13 个端点：9 个 GET/POST 只读 + 4 个 POST-only guarded |
-| `index.ts` | 统一导出模块 API |
+| 文件                  | 职责                                                                                                             |
+| :-------------------- | :--------------------------------------------------------------------------------------------------------------- |
+| `types.ts`            | 工作流、表单、记录、评论、下一任务、审核请求等类型定义                                                           |
+| `repository.ts`       | 确定性内存 seed 仓储，提供流程、表单、记录、任务、评论、流程图等数据                                             |
+| `service.ts`          | 薄 service 层，直接透传 repository 能力                                                                          |
+| `runtime.ts`          | 运行时工厂函数 `createOaWorkflowRuntime` / `getOaWorkflowRuntime`                                                |
+| `legacy-adapter.ts`   | legacy 适配器，只读接口使用 `legacySuccess` 返回 `{ code, msg, data }`；写入口统一 `409 PHASE7_MUTATION_GUARDED` |
+| `legacy-endpoints.ts` | 注册 13 个端点：9 个 GET/POST 只读 + 4 个 POST-only guarded                                                      |
+| `index.ts`            | 统一导出模块 API                                                                                                 |
 
 ### 2.2 新增测试
 
@@ -44,21 +44,21 @@
 
 ### 2.3 收口端点清单
 
-| URL | 方法 | 分类 | 状态 |
-| :--- | :--- | :--- | :--- |
-| `/app/oa/workflow/query` | GET/POST | 只读 exact | 已实现 |
-| `/app/oa/workflow/form/query` | GET/POST | 只读 exact | 已实现 |
-| `/app/oa/workflow/form/data/query` | GET/POST | 只读 exact | 已实现 |
-| `/app/oa/workflow/task/undo/query` | GET/POST | 只读 exact | 已实现 |
-| `/app/oa/workflow/task/his/query` | GET/POST | 只读 exact | 已实现 |
-| `/app/oa/workflow/user/query` | GET/POST | 只读 exact | 已实现 |
-| `/app/oa/workflow/image/run` | GET/POST | 只读 exact | 已实现 |
-| `/app/oa/workflow/task/next` | GET/POST | 只读 exact | 已实现 |
-| `/app/oa/workflow/undo/next-deal-user` | GET/POST | 只读 exact | 已实现 |
-| `/app/oa/workflow/form/save` | POST | POST-only guarded | 已实现 |
-| `/app/oa/workflow/form/update` | POST | POST-only guarded | 已实现 |
-| `/app/oa/workflow/audit` | POST | POST-only guarded | 已实现 |
-| `/app/oa/workflow/undo/audit` | POST | POST-only guarded | 已实现 |
+| URL                                    | 方法     | 分类              | 状态   |
+| :------------------------------------- | :------- | :---------------- | :----- |
+| `/app/oa/workflow/query`               | GET/POST | 只读 exact        | 已实现 |
+| `/app/oa/workflow/form/query`          | GET/POST | 只读 exact        | 已实现 |
+| `/app/oa/workflow/form/data/query`     | GET/POST | 只读 exact        | 已实现 |
+| `/app/oa/workflow/task/undo/query`     | GET/POST | 只读 exact        | 已实现 |
+| `/app/oa/workflow/task/his/query`      | GET/POST | 只读 exact        | 已实现 |
+| `/app/oa/workflow/user/query`          | GET/POST | 只读 exact        | 已实现 |
+| `/app/oa/workflow/image/run`           | GET/POST | 只读 exact        | 已实现 |
+| `/app/oa/workflow/task/next`           | GET/POST | 只读 exact        | 已实现 |
+| `/app/oa/workflow/undo/next-deal-user` | GET/POST | 只读 exact        | 已实现 |
+| `/app/oa/workflow/form/save`           | POST     | POST-only guarded | 已实现 |
+| `/app/oa/workflow/form/update`         | POST     | POST-only guarded | 已实现 |
+| `/app/oa/workflow/audit`               | POST     | POST-only guarded | 已实现 |
+| `/app/oa/workflow/undo/audit`          | POST     | POST-only guarded | 已实现 |
 
 ## 3. 验证结果
 

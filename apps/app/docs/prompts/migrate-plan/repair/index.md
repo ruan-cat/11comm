@@ -46,7 +46,7 @@
 针对 `src\pages-sub\repair\order-detail.vue` 的 `wd-image-preview` 组件，这个组件是不存在的。
 
 1. 请阅读 `https://github.com/Moonofweisheng/wot-design-uni/blob/master/docs/component/img.md` 文档。学会使用 `<wd-img>` 的预览功能写法。
-2. 阅读`旧项目`代码 `gitee-example/pages/repairDetail/repairDetail.vue` 。think hard 了解清楚旧项目如何使用图片预览的。
+2. 阅读 `旧项目` 代码 `gitee-example/pages/repairDetail/repairDetail.vue` 。think hard 了解清楚旧项目如何使用图片预览的。
 3. 按照 `component-migration` 子代理的要求，修复 `src\pages-sub\repair\order-detail.vue` 组件错误使用不存在组件 `wd-image-preview` 的故障。
 
 ### 05 迁移样式
@@ -432,7 +432,7 @@ src\pages-sub\repair\handle.vue
    - `route-migration`： 路由迁移子代理。位于 `.claude\agents` 目录内。
    - `style-migration`： 样式迁移子代理。位于 `.claude\agents` 目录内。
 4. 优化的时候，确保你已经充分阅读了全部的 `.claude\skills` 目录内的 claude code 技能文件。
-5. 这是一个`表单页面`，请你务必按照`表单的方式`来优化该页面。使用 `.claude\skills\use-wd-form` 来改造，改写该页面的代码组织形式。
+5. 这是一个 `表单页面`，请你务必按照 `表单的方式` 来优化该页面。使用 `.claude\skills\use-wd-form` 来改造，改写该页面的代码组织形式。
 
 ### 01 处理 `处理维修工单` 页出现的类型故障
 
@@ -447,7 +447,7 @@ src\pages-sub\repair\handle.vue
 
 ![2025-12-25-23-53-27](https://s2.loli.net/2025/12/25/RgwCLXxajNH7q82.png)
 
-我在从 `维修工单池` 的`src\pages-sub\repair\order-list.vue`文件内，选择一个待派单的工单进入`处理维修工单`页面，访问 `http://localhost:3000/#/pages-sub/repair/handle?action=DISPATCH&repairId=REP_022&repairType=1004&preStaffId=undefined&preStaffName=undefined&repairObjType=undefined` 地址，结果发现无法选择任何有效的师傅。
+我在从 `维修工单池` 的 `src\pages-sub\repair\order-list.vue` 文件内，选择一个待派单的工单进入 `处理维修工单` 页面，访问 `http://localhost:3000/#/pages-sub/repair/handle?action=DISPATCH&repairId=REP_022&repairType=1004&preStaffId=undefined&preStaffName=undefined&repairObjType=undefined` 地址，结果发现无法选择任何有效的师傅。
 
 在我会直接访问这个地址时，`http://localhost:3000/#/pages-sub/repair/handle?action=DISPATCH&repairId=REP_001&repairType=%E6%B0%B4%E7%94%B5%E7%BB%B4%E4%BF%AE&repairObjType=001` ，如下图所示，我又可以选择有效的师傅了。
 
@@ -526,7 +526,7 @@ src\pages-sub\repair\handle.vue
 
 2. 针对 `src\pages-sub\repair\dispatch.vue` 的搜索栏，请补全关键的订单状态筛选能力。
 
-### 04 回访按钮理解与`维修工单评价页`之间的关系
+### 04 回访按钮理解与 `维修工单评价页` 之间的关系
 
 我很疑惑 `src\pages-sub\repair\dispatch.vue` 的回访按钮所体现出来的业务设计。
 
@@ -546,7 +546,7 @@ src\pages-sub\repair\handle.vue
 ### 01 处理错误使用 `wd-stepper` 组件的故障
 
 1. 针对 `src\pages-sub\repair\select-resource.vue` 页面。
-2. 不存在 `wd-stepper` 组件，请替换，用`InputNumber`组件来代替。
+2. 不存在 `wd-stepper` 组件，请替换，用 `InputNumber` 组件来代替。
 3. 阅读 `https://github.com/Moonofweisheng/wot-design-uni/blob/master/docs/component/input-number.md` 文档，使用 `wd-input-number` 组件代替。
 4. 注意遵循 claude code 技能，和子代理的要求。
 
@@ -642,7 +642,7 @@ invoker	@	vue.runtime.esm.js:10209
 
 ![2025-12-28-03-04-49](https://s2.loli.net/2025/12/28/GNMYWmvIcbLH7Ej.png)
 
-3. 价格范围的显示效果很不好看，和其他页面看起来很不统一。请你让`价格范围`的显示效果，和`规格`的显示效果相同。使用相同的组件来渲染。
+3. 价格范围的显示效果很不好看，和其他页面看起来很不统一。请你让 `价格范围` 的显示效果，和 `规格` 的显示效果相同。使用相同的组件来渲染。
 
 ### 08 整合重复的 onLoad 生命周期函数
 
@@ -672,9 +672,9 @@ invoker	@	vue.runtime.esm.js:10209
    - 模仿 `src\components\common\z-paging-loading` 组件的组织方式，这款标题组件也使用相同的组织方式。在 `src\components\common` 目录下编写组件。
    - 在 `src\pages\test-use` 目录内，也新建单独的组件演示页面，演示你新建的标题组件。
 6. 设计好美观的标题组件后，对上述的 3 个表单页面，应用该组件。
-7. 主动使用谷歌浏览器 MCP，逐项访问上述页面提供的`完整示例`url 地址，主动观察视觉效果，确保标题的视觉效果在你设计的组件的加持下，实现较好的美观度。
+7. 主动使用谷歌浏览器 MCP，逐项访问上述页面提供的 `完整示例`url 地址，主动观察视觉效果，确保标题的视觉效果在你设计的组件的加持下，实现较好的美观度。
 8. 更新文档：
-   - `.claude\agents\component-migration.md` 在组件迁移文档内，在`旧项目`内，凡是遇到类似的标题组件写法，都是用你提供的标题组件实现。
+   - `.claude\agents\component-migration.md` 在组件迁移文档内，在 `旧项目` 内，凡是遇到类似的标题组件写法，都是用你提供的标题组件实现。
    - `.claude\skills\beautiful-component-design` 这款技能，请增加一个单独的文档来说明在实现美观的情况下，如何恰当的使用这款组件。请精简的表述即可。
 
 ## 041 优化 `处理维修工单` 页面的动态标题切换功能
@@ -723,7 +723,7 @@ invoker	@	vue.runtime.esm.js:10209
 4. `维修状态标签组件` 是和业务类型高度绑定关联的组件，应该大胆的，直接的使用来自 `src\types\repair.ts` 提供的业务类型。
 5. 请阅读以下 url 图片：
    - ![2026-01-01-03-18-52](https://s2.loli.net/2026/01/01/GPWXZlSqNCpOVRj.png)
-   - 如图，我希望`处理中`的状态下，其状态按钮的背景显示有动态的呼吸动效，从左到右的波浪丝绸动效。
+   - 如图，我希望 `处理中` 的状态下，其状态按钮的背景显示有动态的呼吸动效，从左到右的波浪丝绸动效。
    - 丝绸动效的颜色和按钮的主题色相似。允许你出现一部分的主题色差异。务必发挥 UI 设计能力，确保动态波浪动效的颜色和效果不会喧宾夺主。
    - 请积极主动的调用 gemini 的能力，主动使用 gemini MCP，实现美观的 UI 动效设计。
    - 设计动效时，请务必使用 unocss 原子类来实现样式编写。
@@ -831,4 +831,4 @@ invoker	@	vue.runtime.esm.js:10209
 1. 阅读 docs\vue2-route-navigation-map.md `维修工单流程模块` .
 2. 维修工单池 维修待办单 维修已办 这三个列表页，在旧项目内，是否有明确的上级页面？他们在工作台或首页入口内，是否有集成？请阅读旧代码并检索其逻辑。
 3. 首页或者是工作台内，没有专门针对维修报修工单模块的入口么？
-4. 请增加专门的`维修报修工单模块`模块的列表页入口。合理设计入口。
+4. 请增加专门的 `维修报修工单模块` 模块的列表页入口。合理设计入口。

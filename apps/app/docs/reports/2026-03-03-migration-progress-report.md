@@ -445,7 +445,7 @@
 1. resource_modules (资源采购) - 29 个页面
 2. fee_modules (费用管理) - 14 个页面
 
-**中优先级**（业务流程，24 个页面）：3. oa_modules (OA 工作流) - 8 个页面4. property_modules (房屋管理) - 11 个页面（剩余）5. parking_modules (车辆管理) - 5 个页面
+**中优先级**（业务流程，24 个页面）：3. oa_modules (OA 工作流) - 8 个页面 4. property_modules (房屋管理) - 11 个页面（剩余）5. parking_modules (车辆管理) - 5 个页面
 
 **低优先级**（辅助功能，13 个页面）：6. notice_modules (公告管理) - 2 个页面（剩余）7. other_modules (其他功能) - 11 个页面
 

@@ -27,7 +27,7 @@
 1. 修复所有列表页,使其正确调用 API Hook 并传递初始参数
 2. 删除所有手动定义的分页相关代码
 3. 统一搜索函数写法,使用 `structuredClone` 替代 `cloneDeep`
-4. 删除所有旧数据方案残留代码(`test-data.ts`、`loadTableData`)
+4. 删除所有旧数据方案残留代码 (`test-data.ts`、`loadTableData`)
 5. 确保类型检查通过: `pnpm typecheck` 无报错
 6. 验证所有列表页功能正常
 
@@ -195,7 +195,7 @@
 - ✅ 精确控制修改内容
 - ✅ 保留现有代码结构和注释
 - ✅ 易于验证和调试
-- ✅ 符合项目要求(CLAUDE.md 禁止编写批处理脚本)
+- ✅ 符合项目要求 (CLAUDE.md 禁止编写批处理脚本)
 
 **备选方案**:
 
@@ -235,7 +235,7 @@ pnpm -F @01s-11comm/admin typecheck | grep "Property 'initialParams' is required
 **缓解措施**:
 
 1. 每个文件修复前仔细阅读代码
-2. 只删除明确的冗余代码(pagination、pureTableProps、分页函数等)
+2. 只删除明确的冗余代码 (pagination、pureTableProps、分页函数等)
 3. 保留所有业务逻辑(表单验证、数据处理、操作按钮等)
 4. 每个模块修复后立即功能测试
 5. 使用 Git 版本控制,便于回滚

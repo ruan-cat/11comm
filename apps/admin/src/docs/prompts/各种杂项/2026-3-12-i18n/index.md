@@ -114,7 +114,7 @@ pure-admin 后台框架模板：
 
 ---
 
-注意主动使用谷歌浏览器 MCP，在`apps\admin\package.json`内运行 dev 命令来实现自我测试。
+注意主动使用谷歌浏览器 MCP，在 `apps\admin\package.json` 内运行 dev 命令来实现自我测试。
 
 ## 03 为 `<PlusSearch>` 组件增加按钮文本的 i18n 设计变量
 

@@ -3,7 +3,9 @@
 ## Purpose
 
 TBD - created by archiving change complete-vue2-to-vue3-migration. Update Purpose after archive.
+
 ## Requirements
+
 ### Requirement: 系统必须支持按模块批量迁移页面
 
 系统 SHALL 支持按照业务模块批量迁移 Vue2 页面到 Vue3，每个模块的迁移必须包含代码迁移、组件迁移、样式迁移、API 迁移、路由迁移的完整流程。
@@ -168,4 +170,3 @@ TBD - created by archiving change complete-vue2-to-vue3-migration. Update Purpos
 
 - **WHEN** 页面分别通过 Alova 与旧 `uni.request` 链发起业务请求
 - **THEN** 系统 SHALL 为两条请求链提供一致的运行时基址解析能力
-

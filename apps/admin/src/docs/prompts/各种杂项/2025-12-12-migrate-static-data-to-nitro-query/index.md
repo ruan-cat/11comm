@@ -1,6 +1,6 @@
 <!-- 一次性提示词 长期任务 已完成 -->
 
-# 2025-12-12 改写`本地假数据`成 nitro 接口，并改写列表页的写法
+# 2025-12-12 改写 `本地假数据` 成 nitro 接口，并改写列表页的写法
 
 ## 🚀 快速开始指南
 
@@ -22,22 +22,22 @@
 
 ## 常用的，高强度复用的类型修复提示词
 
-运行`后台项目`的类型检查命令，整体性的解决项目的类型报错问题
+运行 `后台项目` 的类型检查命令，整体性的解决项目的类型报错问题
 
-1. 请你首先阅读 `apps\admin\src\router\rank\rank-route-keys.ts` 文件展现出来的`三级路由`，明白`三级路由`体现出来的`业务路径`。
-2. 运行`后台项目`的类型检查命令，并修复类型报错。
-3. 当你遇到那种因为缺失类型和变量的错误时，请你根据文件的路径，去智能的推断其应该在`类型项目`内的变量名和类型名。
-   - 各种缺失的类型和变量，应该首先去 `@01s-11comm/type` 内寻找。请你按照文件路径所体现的`业务路径`，在 `@01s-11comm/type` 内去索引正确的变量。
+1. 请你首先阅读 `apps\admin\src\router\rank\rank-route-keys.ts` 文件展现出来的 `三级路由`，明白 `三级路由` 体现出来的 `业务路径`。
+2. 运行 `后台项目` 的类型检查命令，并修复类型报错。
+3. 当你遇到那种因为缺失类型和变量的错误时，请你根据文件的路径，去智能的推断其应该在 `类型项目` 内的变量名和类型名。
+   - 各种缺失的类型和变量，应该首先去 `@01s-11comm/type` 内寻找。请你按照文件路径所体现的 `业务路径`，在 `@01s-11comm/type` 内去索引正确的变量。
    - 需要找的变量通常是类型，和下拉选择数组。
 4. 请你严格按照 `openspec\changes\migrate-static-data-to-nitro-query` 目录内的全部文件，来更改代码。
    - 你必须完整的，严格的按照 `migrate-static-data-to-nitro-query` 目录内全部的 markdown 文件的要求，来修改代码。在你新建多个并行子代理完成任务时，务必要将 `migrate-static-data-to-nitro-query` 目录所要求的代码写法，作为完整的上下文，传递给各个子代理。
 5. 很多类型文件，为了完成类型修复，而被错误的改写成中文。这是不对的，不符合 `migrate-static-data-to-nitro-query` 任务的要求的。在你修复类型报错的时候，请你在将中文命名的字段换成英文字段的前提下，对应的，及时的去修改 vue 组件内使用的中文命名。
 6. 请主动的使用 `fix-type-error` 子代理，完成类型修复任务。请你务必启动多个独立的子代理，分模块的批量完成类型修复任务。
-   - 先针对性的确保`类型项目`不出现故障。
-   - 再去处理 admin `后台项目`的类型故障。
+   - 先针对性的确保 `类型项目` 不出现故障。
+   - 再去处理 admin `后台项目` 的类型故障。
    - 至少要启动 4 个独立的类型修复子代理，完成修复。
 7. 禁止编写脚本完成批处理任务： **不允许**你编写任何 Python、typescript、javascript，或 bash 脚本，完成大批量代码删改之类的任务。你应该阅读文件来完成更改，而不是使用不稳定的，容易带来语法错误的，删改不干净不合理的批处理脚本，来完成任务。
-8. 如果遇到 `类型项目` `@01s-11comm/type` 本身就缺少的，没有导出的类型时，请你根据当前的`业务路径`，在对应的`类型项目`的类型文件内，补充补全缺失的`业务类型`。
+8. 如果遇到 `类型项目` `@01s-11comm/type` 本身就缺少的，没有导出的类型时，请你根据当前的 `业务路径`，在对应的 `类型项目` 的类型文件内，补充补全缺失的 `业务类型`。
 9. **不要**通过新增 `test-data.ts` 假数据文件的方式，来处理类型故障。
 10. **不要**考虑旧中文字段的兼容，不要为了兼容中文字段而去增加中文字段，不要用中文变量来解决类型故障。有问题的是中文变量名，和中文类型名。
     - 如果你遇到代码写法有兼容性写法，额外新增一个中文命名的类型来兼容时，请你删掉这个中文类型。并让其他使用该中文类型的文件，比如 typescript 和 vue 文件，换成英文命名的类型。
@@ -134,7 +134,7 @@ export interface PageDTO<T> {
 
 本项目 `apps\admin\package.json` 已经变成了一个基于 nitro 的全栈项目。本次迁移任务就是立足于 vite + nitro 的技术前提而开始的。
 
-我需要你帮我设计一个巨大的，严谨的，完善的，事无巨细的，精确的大型迁移任务计划文档。生成完`迁移实施文档`后，我会将这份 `迁移实施文档` 用 openspec 的方式，转换成一个可以长期使用的，连续调用的长任务清单，以及对应的代码编写规范。
+我需要你帮我设计一个巨大的，严谨的，完善的，事无巨细的，精确的大型迁移任务计划文档。生成完 `迁移实施文档` 后，我会将这份 `迁移实施文档` 用 openspec 的方式，转换成一个可以长期使用的，连续调用的长任务清单，以及对应的代码编写规范。
 
 ### 主要工作规范 spec
 
@@ -267,9 +267,9 @@ openspec validate migrate-static-data-to-nitro-query --strict
    - 改写改造对应业务目录的 index.vue 列表页。使其使用封装好的对应业务 hooks 函数、使用来自 `@01s-11comm/type` 类型库提供的业务类型和下拉选用的数组。
    - 删除掉对应业务目录的 `test-data.ts` 假数据文件。
    - 对应的 form.ts 和 form.vue 文件，应该及时更改类型和变量的导入路径，从使用来自 `@01s-11comm/type` 类型库提供的业务类型和下拉选用的数组。
-4. 按照 openspec 的要求，修改更新 `openspec\changes\migrate-static-data-to-nitro-query` 目录内的规范文件，务必确保以后执行`migrate-static-data-to-nitro-query` 任务时，能够满足上述的严格修改步骤。
-5. 请你阅读 `openspec\changes\migrate-static-data-to-nitro-query\tasks.md` 任务文件，按照上述的严格要求，重构整个`任务列表文件`。
-6. 重新更新`任务列表文件`的任务总数，和已完成的任务数量。
+4. 按照 openspec 的要求，修改更新 `openspec\changes\migrate-static-data-to-nitro-query` 目录内的规范文件，务必确保以后执行 `migrate-static-data-to-nitro-query` 任务时，能够满足上述的严格修改步骤。
+5. 请你阅读 `openspec\changes\migrate-static-data-to-nitro-query\tasks.md` 任务文件，按照上述的严格要求，重构整个 `任务列表文件`。
+6. 重新更新 `任务列表文件` 的任务总数，和已完成的任务数量。
 
 ### 06 以当前暂存区文件为索引，按照任务要求，修改对应 vue 组件和类型文件
 
@@ -321,8 +321,8 @@ openspec validate migrate-static-data-to-nitro-query --strict
    - 对应的 `form.ts` 文件，不仅仅需要将业务类型抽取出来，换成纯英文的方式，然后再引入刚刚写入到 `@01s-11comm/type` 类型库的业务类型。
    - 对应的 `form.vue` 文件，需要从类型库内获取到下拉列表数据，并正确使用下拉列表数据；使用类型库提供的纯英文业务类型。
 4. 每一个文件都必须要检查，并遵守 `migrate-static-data-to-nitro-query` 任务的规范文件。在具体执行任务时，你会遇到有很多代码已经不同程度的完成了任务，但是完成的不准确，有很多缺漏。请你务必对每一个经手的文件，做仔细思考，对比代码写法是否符合 `migrate-static-data-to-nitro-query` 任务的规范写法，并做出修改。
-5. 按照 openspec 的要求，修改更新 `openspec\changes\migrate-static-data-to-nitro-query` 目录内的规范文件，务必确保以后执行`migrate-static-data-to-nitro-query` 任务时，能够满足上述的严格修改步骤。
-6. 请你根据 `apps\admin\src\router\rank\rank-route-keys.ts` 提供的 `RANK_ROUTE_KEYS` 数组，根据数组提供的 `三级路由` ，来清空，并重做整个`openspec\changes\migrate-static-data-to-nitro-query\tasks.md` 任务文件。`任务列表文件` 的每一个基于 `三级路由` 确定的工作目录，都要按照上面说的任务清单项，列举出非常详细的任务清单步骤。
+5. 按照 openspec 的要求，修改更新 `openspec\changes\migrate-static-data-to-nitro-query` 目录内的规范文件，务必确保以后执行 `migrate-static-data-to-nitro-query` 任务时，能够满足上述的严格修改步骤。
+6. 请你根据 `apps\admin\src\router\rank\rank-route-keys.ts` 提供的 `RANK_ROUTE_KEYS` 数组，根据数组提供的 `三级路由` ，来清空，并重做整个 `openspec\changes\migrate-static-data-to-nitro-query\tasks.md` 任务文件。`任务列表文件` 的每一个基于 `三级路由` 确定的工作目录，都要按照上面说的任务清单项，列举出非常详细的任务清单步骤。
 
 ### 10 单独封装专用的搜索查询工具函数，并更新规范文档的使用代码
 
@@ -467,7 +467,7 @@ export type 巡查明细表单Props = PatrolDetailFormProps;
 
 [016](./016.md)
 
-### 017 `类型项目`的代码组织方式与导出规范
+### 017 `类型项目` 的代码组织方式与导出规范
 
 [017](./017.md)
 
@@ -494,7 +494,7 @@ export type 巡查明细表单Props = PatrolDetailFormProps;
 
 你的任务是帮我制作一个随时都能够主动唤起使用的 claude code 命令。这个命令名称就是 `migrate-static-data-to-nitro-query` ，该命令将会直接包含非常多的执行细节。
 
-1. 为什么要制作这个命令？我在使用 openspec 和 kiro 的 spec 功能时，几乎把全部的 `migrate-static-data-to-nitro-query` 系列任务都完成了。但是我很清楚，肯定有少数的页面没有完成。为了处理这样的漏网之鱼，我需要有这样的一个命令，让我可以根据具体的`业务路径`，针对性的唤起这一系列处理流程，针对性的补充修改。未来不再直接使用 openspec 提供的 `migrate-static-data-to-nitro-query` 任务了，该任务很快就会被我手动归档了。
+1. 为什么要制作这个命令？我在使用 openspec 和 kiro 的 spec 功能时，几乎把全部的 `migrate-static-data-to-nitro-query` 系列任务都完成了。但是我很清楚，肯定有少数的页面没有完成。为了处理这样的漏网之鱼，我需要有这样的一个命令，让我可以根据具体的 `业务路径`，针对性的唤起这一系列处理流程，针对性的补充修改。未来不再直接使用 openspec 提供的 `migrate-static-data-to-nitro-query` 任务了，该任务很快就会被我手动归档了。
 2. 你需要阅读和学习的上下文：`migrate-static-data-to-nitro-query` 系列任务包含了非常多的处理要求和步骤，我需要你该任务甚至过于复杂而针对性的拆分了几个独立的 openspec 任务来辅助完成该任务。你需要分主次的阅读 `migrate-static-data-to-nitro-query` 任务的核心要求。并编写一份完整全面的 claude code 命令。
 
 ---
@@ -503,7 +503,7 @@ export type 巡查明细表单Props = PatrolDetailFormProps;
    - `核心规范一页纸` apps\admin\src\docs\prompts\各种杂项\2025-12-12-migrate-static-data-to-nitro-query\000-CORE-RULES.md
    - `迁移执行检查清单` apps\admin\src\docs\prompts\各种杂项\2025-12-12-migrate-static-data-to-nitro-query\001-CHECKLIST.md
    - list-page-pattern 处理列表页且避免过度删改的规范： apps\admin\src\docs\prompts\各种杂项\2025-12-12-migrate-static-data-to-nitro-query\016.md
-   - `类型项目`的代码组织方式与导出规范： apps\admin\src\docs\prompts\各种杂项\2025-12-12-migrate-static-data-to-nitro-query\017.md
+   - `类型项目` 的代码组织方式与导出规范： apps\admin\src\docs\prompts\各种杂项\2025-12-12-migrate-static-data-to-nitro-query\017.md
    - 非业务类型避免迁移到类型项目的规范： apps\admin\src\docs\prompts\各种杂项\2025-12-12-migrate-static-data-to-nitro-query\019.md
    - 执行 `migrate-static-data-to-nitro-query` 任务的操作规范： apps\admin\src\docs\prompts\各种杂项\2025-12-12-migrate-static-data-to-nitro-query\prompts.md
    - 全部 `migrate-static-data-to-nitro-query` 的 openspec 具体执行规范： `openspec\changes\migrate-static-data-to-nitro-query\specs` 目录下面全部的 `spec.md` 文件。

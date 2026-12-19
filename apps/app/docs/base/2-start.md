@@ -18,6 +18,7 @@ pnpm create unibest@latest my-project
 ```
 
 npm 创建如下(不推荐)
+
 :::details
 如果使用 `npm`，可能有缓存，需要加上 `@latest` 标识，如果创建失败，请使用 `pnpm` 安装。
 
@@ -28,6 +29,7 @@ npm create unibest@latest my-project
 ```
 
 :::
+
 实际操作截图如下：
 
 ![create project](./assets/2-1.png)
@@ -41,7 +43,7 @@ npm create unibest@latest my-project
 `create unibest` 支持 `-t` 参数选择模板，目前已有两大类 `8` 个模板
 
 - `普通` 模板( `4个` ）：分别是 `base`、`tabbar`、`spa`、 `i18n`、`demo`。
-- `hbx` 模板(`2个` ）：分别是 `hbx-base`、`hbx-demo`。
+- `hbx` 模板 (`2个` ）：分别是 `hbx-base`、`hbx-demo`。
 
 不带 `-t` 参数时会默认生成 `base` 模板。
 

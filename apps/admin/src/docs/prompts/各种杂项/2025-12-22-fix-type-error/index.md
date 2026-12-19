@@ -8,7 +8,7 @@
 
 ## 零、运行类型检查命令，生成完整的错误清单报告
 
-1. 运行`类型项目`和`后台项目`的类型检查命令。
+1. 运行 `类型项目` 和 `后台项目` 的类型检查命令。
 2. 不需要你处理任何类型错误，只需要按照要求生成报告即可。
 3. 分类、归纳、并统计类型错误。便于我针对性的处理不同种类的类型错误。
 4. 将全部的，完整的类型错误，以报告的形式展示出来。
@@ -89,7 +89,7 @@ export interface PropertyManagementCompanyFormProps {
    - form.vue
    - index.vue
 3. 先确定清楚，中文命名的类型名，其使用范围有多大，明确清楚稍后替换时需要及时处理的文件，**避免出现遗漏的情况**。
-4. **同时**的对使用`中文命名类型名`的文件，**同步**的替换成原本的`英文命名类型名`。务必确保**不要出现遗漏**的情况。
+4. **同时**的对使用 `中文命名类型名` 的文件，**同步**的替换成原本的 `英文命名类型名`。务必确保**不要出现遗漏**的情况。
 
 ### 4. 其他要求
 
@@ -100,11 +100,11 @@ export interface PropertyManagementCompanyFormProps {
    - 请你主动的开启多个独立并行的修改子代理，加快修改任务。
    - 你新建的子代理**必须**是**后台运行**的子代理。
 
-## 三、根据`业务路径`，检查全部的`类型项目`的文件命名与文件夹组织模式，是否严格满足`业务路径`的要求
+## 三、根据 `业务路径`，检查全部的 `类型项目` 的文件命名与文件夹组织模式，是否严格满足 `业务路径` 的要求
 
 如果发现不符合要求的，重命名文件。或新建一个导出空对象的 typescript 文件。文件命名风格为小驼峰短横杠风格。
 
-根据业务路径，检查`类型项目`全部的文件。
+根据业务路径，检查 `类型项目` 全部的文件。
 
 ## 四、将错误迁移的表单组件类型和默认表单数据，迁移回到 `form.ts` 内存储
 
@@ -120,9 +120,9 @@ import { propertyManagementCompanyDefaultForm as defaultFormValues } from "@01s-
 export const defaultForm = defaultFormValues;
 ```
 
-在`业务路径` `operation-team\data-manage\property-management-company` 内，对应的 `form.ts` 错误导入了来自类型项目的 `xxxDefaultForm` 的变量。形如 `xxxDefaultForm` 的变量在 `form.ts` 内本来就不应该拆分到类型项目，而且也不需要被重新命名。你需要按照以下步骤来完成修改：
+在 `业务路径` `operation-team\data-manage\property-management-company` 内，对应的 `form.ts` 错误导入了来自类型项目的 `xxxDefaultForm` 的变量。形如 `xxxDefaultForm` 的变量在 `form.ts` 内本来就不应该拆分到类型项目，而且也不需要被重新命名。你需要按照以下步骤来完成修改：
 
-1. 根据`业务路径` `operation-team\data-manage\property-management-company`，去类型项目找到定义 `propertyManagementCompanyDefaultForm` 的文件。
+1. 根据 `业务路径` `operation-team\data-manage\property-management-company`，去类型项目找到定义 `propertyManagementCompanyDefaultForm` 的文件。
 2. 将 `xxxDefaultForm` 变量，剪切迁移到原本的业务路径的 `form.ts` 内，重命名为固定的名称 `defaultForm` ，并导出。
 3. 如果在类型项目内没有找到对外导出的 `xxxDefaultForm` 变量，就用类型项目或 `form.ts` 对应的 `xxxFormVO` 类型来新建一个 `defaultForm` 变量。
 
@@ -151,16 +151,16 @@ export const defaultForm: PropertyManagementCompanyFormVO = {
 
 核心准则如下：
 
-1. 不允许在`类型项目`内出现形如 `xxxDefaultForm` 变量的导出。应该剪切恢复至对应的 `form.ts` 内。
+1. 不允许在 `类型项目` 内出现形如 `xxxDefaultForm` 变量的导出。应该剪切恢复至对应的 `form.ts` 内。
 2. 不允许出现多余的变量重命名。
-3. 每一个 `form.ts` 必须导出一个来自`类型项目`的 `xxxFormVO` 类型约束的 `defaultForm` 变量。
+3. 每一个 `form.ts` 必须导出一个来自 `类型项目` 的 `xxxFormVO` 类型约束的 `defaultForm` 变量。
 
 ### 2. 处理范围
 
 根据业务路径，检查：
 
-- `类型项目`全部的文件。
-- `后天项目`全部的 form.ts 文件。
+- `类型项目` 全部的文件。
+- `后天项目` 全部的 form.ts 文件。
 
 ### 3. 其他要求
 
@@ -182,12 +182,12 @@ export const defaultForm: PropertyManagementCompanyFormVO = {
 
 ### 对于每一个业务路径对应的文件处理步骤
 
-1. 首先访问对应业务路径的 form.ts 文件。如果有其他变量和类型在 `form.ts` 内声明，请将这些变量直接剪切移动到对应`业务类型`的`类型项目`内。形如 `xxxFormVo` 或 `xxxFormData` 的类型，和形如 `xxxxOptions` 的下拉选择数组，都应该剪切迁移到`类型项目`内。
+1. 首先访问对应业务路径的 form.ts 文件。如果有其他变量和类型在 `form.ts` 内声明，请将这些变量直接剪切移动到对应 `业务类型` 的 `类型项目` 内。形如 `xxxFormVo` 或 `xxxFormData` 的类型，和形如 `xxxxOptions` 的下拉选择数组，都应该剪切迁移到 `类型项目` 内。
 2. 接着依次访问以下文件，按照要求处理错误：
    - form.vue
    - index.vue
-3. 如果其他文件出现了因为从 `./form` 路径缺乏导出的故障，请根据`业务路径`，从`类型项目`内导出所缺乏的变量和类型。
-4. 如果在 `类型项目` 无法找到所需要的类型，就先去`类型项目`内补充类型和变量。
+3. 如果其他文件出现了因为从 `./form` 路径缺乏导出的故障，请根据 `业务路径`，从 `类型项目` 内导出所缺乏的变量和类型。
+4. 如果在 `类型项目` 无法找到所需要的类型，就先去 `类型项目` 内补充类型和变量。
 
 ### 处理范围
 
@@ -197,7 +197,7 @@ export const defaultForm: PropertyManagementCompanyFormVO = {
 
 ### 处理案例
 
-以`业务路径` `dev-team\config-manage\item` 举例，这里将 form.ts 当成了二次导出的中转站。这不符合要求。
+以 `业务路径` `dev-team\config-manage\item` 举例，这里将 form.ts 当成了二次导出的中转站。这不符合要求。
 
 ```ts
 // apps\admin\src\pages\dev-team\config-manage\item\components\form.ts

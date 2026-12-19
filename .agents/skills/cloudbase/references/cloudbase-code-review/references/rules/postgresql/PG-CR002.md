@@ -64,4 +64,4 @@ CREATE POLICY editor_delete ON public.articles
 
 ## 根因
 
-只执行 `ENABLE ROW LEVEL SECURITY` 而不创建策略，所有操作会被默认拒绝（等同于 `FOR ALL USING (false)`）。agent 经常只做了"开启 RLS"这一步，但没创建实际策略。
+只执行 `ENABLE ROW LEVEL SECURITY` 而不创建策略，所有操作会被默认拒绝（等同于 `FOR ALL USING (false)`）。agent 经常只做了"开启 RLS" 这一步，但没创建实际策略。

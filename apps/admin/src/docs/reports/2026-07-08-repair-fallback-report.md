@@ -11,31 +11,31 @@
 
 ### 批次 11：只读 exact（2 个）
 
-| URL | 方法 | 分类 | 实现说明 |
-| :--- | :--- | :--- | :--- |
-| `/app/ownerRepair.listStaffRepairs` | GET/POST | 只读 exact | 返回师傅已派单工单，默认状态 `10002`（已派单），支持 statusCd 覆盖 |
-| `/app/ownerRepair.listStaffFinishRepairs` | GET/POST | 只读 exact | 返回师傅已完成工单，固定状态 `10004`（已完成） |
+| URL                                       | 方法     | 分类       | 实现说明                                                           |
+| :---------------------------------------- | :------- | :--------- | :----------------------------------------------------------------- |
+| `/app/ownerRepair.listStaffRepairs`       | GET/POST | 只读 exact | 返回师傅已派单工单，默认状态 `10002`（已派单），支持 statusCd 覆盖 |
+| `/app/ownerRepair.listStaffFinishRepairs` | GET/POST | 只读 exact | 返回师傅已完成工单，固定状态 `10004`（已完成）                     |
 
 ### 批次 12：POST-only guarded（3 个）
 
-| URL | 方法 | 分类 | 实现说明 |
-| :--- | :--- | :--- | :--- |
+| URL                                  | 方法 | 分类    | 实现说明                           |
+| :----------------------------------- | :--- | :------ | :--------------------------------- |
 | `/app/ownerRepair.updateOwnerRepair` | POST | guarded | 返回 `409 PHASE7_MUTATION_GUARDED` |
-| `/app/ownerRepair.repairDispatch` | POST | guarded | 返回 `409 PHASE7_MUTATION_GUARDED` |
-| `/app/ownerRepair.repairFinish` | POST | guarded | 返回 `409 PHASE7_MUTATION_GUARDED` |
+| `/app/ownerRepair.repairDispatch`    | POST | guarded | 返回 `409 PHASE7_MUTATION_GUARDED` |
+| `/app/ownerRepair.repairFinish`      | POST | guarded | 返回 `409 PHASE7_MUTATION_GUARDED` |
 
 ### 批次 13：POST-only guarded（3 个）
 
-| URL | 方法 | 分类 | 实现说明 |
-| :--- | :--- | :--- | :--- |
-| `/app/ownerRepair.repairEnd` | POST | guarded | 返回 `409 PHASE7_MUTATION_GUARDED` |
+| URL                            | 方法 | 分类    | 实现说明                           |
+| :----------------------------- | :--- | :------ | :--------------------------------- |
+| `/app/ownerRepair.repairEnd`   | POST | guarded | 返回 `409 PHASE7_MUTATION_GUARDED` |
 | `/app/ownerRepair.repairStart` | POST | guarded | 返回 `409 PHASE7_MUTATION_GUARDED` |
-| `/app/ownerRepair.repairStop` | POST | guarded | 返回 `409 PHASE7_MUTATION_GUARDED` |
+| `/app/ownerRepair.repairStop`  | POST | guarded | 返回 `409 PHASE7_MUTATION_GUARDED` |
 
 ### 批次 14：POST-only guarded（2 个）
 
-| URL | 方法 | 分类 | 实现说明 |
-| :--- | :--- | :--- | :--- |
+| URL                               | 方法 | 分类    | 实现说明                           |
+| :-------------------------------- | :--- | :------ | :--------------------------------- |
 | `/app/ownerRepair.grabbingRepair` | POST | guarded | 返回 `409 PHASE7_MUTATION_GUARDED` |
 | `/app/repair.replyRepairAppraise` | POST | guarded | 返回 `409 PHASE7_MUTATION_GUARDED` |
 
@@ -43,18 +43,18 @@
 
 ### 2.1 repair 模块实现
 
-| 文件 | 改动摘要 |
-| :--- | :--- |
-| `apps/api/server/modules/repair/types.ts` | 新增 `StaffRepairListQuery`、`StaffFinishRepairListQuery`（继承 `RepairListQuery`） |
-| `apps/api/server/modules/repair/repository.ts` | 接口新增 `listStaffRepairs`、`listStaffFinishRepairs`；内存仓库实现按状态过滤并分页 |
-| `apps/api/server/modules/repair/service.ts` | 暴露 `listStaffRepairs`、`listStaffFinishRepairs` 方法 |
-| `apps/api/server/modules/repair/legacy-adapter.ts` | 新增只读 adapter 与 8 个 guarded 写入口；更新 `repairLegacyAdapterEvidence` |
-| `apps/api/server/modules/repair/legacy-endpoints.ts` | 注册 10 个新端点（2 个 GET/POST，8 个 POST-only） |
+| 文件                                                 | 改动摘要                                                                            |
+| :--------------------------------------------------- | :---------------------------------------------------------------------------------- |
+| `apps/api/server/modules/repair/types.ts`            | 新增 `StaffRepairListQuery`、`StaffFinishRepairListQuery`（继承 `RepairListQuery`） |
+| `apps/api/server/modules/repair/repository.ts`       | 接口新增 `listStaffRepairs`、`listStaffFinishRepairs`；内存仓库实现按状态过滤并分页 |
+| `apps/api/server/modules/repair/service.ts`          | 暴露 `listStaffRepairs`、`listStaffFinishRepairs` 方法                              |
+| `apps/api/server/modules/repair/legacy-adapter.ts`   | 新增只读 adapter 与 8 个 guarded 写入口；更新 `repairLegacyAdapterEvidence`         |
+| `apps/api/server/modules/repair/legacy-endpoints.ts` | 注册 10 个新端点（2 个 GET/POST，8 个 POST-only）                                   |
 
 ### 2.2 测试
 
-| 文件 | 改动摘要 |
-| :--- | :--- |
+| 文件                                                    | 改动摘要                                                          |
+| :------------------------------------------------------ | :---------------------------------------------------------------- |
 | `apps/api/tests/legacy/repair-legacy-endpoints.test.ts` | 新增模块注册断言、staff 列表只读响应断言、guarded 写入口 409 断言 |
 
 ### 2.3 共享文件（按任务要求未修改）
@@ -64,8 +64,8 @@
 
 ### 2.4 过程中修复的无关类型错误
 
-| 文件 | 问题 | 修复 |
-| :--- | :--- | :--- |
+| 文件                                             | 问题                                                                            | 修复                      |
+| :----------------------------------------------- | :------------------------------------------------------------------------------ | :------------------------ |
 | `apps/api/server/modules/oa-workflow/runtime.ts` | `OaWorkflowRepository` 类型从 `./repository` 导入，但该类型实际导出在 `./types` | 改为从 `./types` 导入类型 |
 
 ## 3. 验证结果

@@ -109,7 +109,7 @@
 
 你做的很好，活动说明文本，和发布者图标都显示出来了。还差一个。活动标题显示仍旧是不完全，不完整的。
 
-如下图所示：`亲子瑜伽体验课（限额招募）` 这行文本显示不完整。只显示了中间，上下两块缺省了。请检查`底部渐变遮罩和标题`这一小块部分的样式写法。改写并确保标题文本能够正常显示出来。
+如下图所示：`亲子瑜伽体验课（限额招募）` 这行文本显示不完整。只显示了中间，上下两块缺省了。请检查 `底部渐变遮罩和标题` 这一小块部分的样式写法。改写并确保标题文本能够正常显示出来。
 
 请深度思考。认真检查此处的样式是否生效？
 
@@ -155,7 +155,7 @@
 - gitee-example/pages/activityDetail/activityDetail.vue
 - src/pages/activity/detail.vue
 
-在 `src/pages/activity/detail.vue` `活动详情页`内，显示效果如下图所示：
+在 `src/pages/activity/detail.vue` `活动详情页` 内，显示效果如下图所示：
 
 ![2025-10-06-10-10-07](https://s2.loli.net/2025/10/06/LnjamMf2XPBwc1I.png)
 
@@ -198,7 +198,7 @@
 3. 请认真阅读之前的图片实现逻辑，不需要使用复杂的计算属性来动态计算图片路径。请使用原来的图片显示逻辑即可。
 4. 重构 src\components\activity\skeleton.vue 骨架屏的实现方式，请改成使用 https://wot-ui.cn/component/skeleton.html `<wd-skeleton>` 组件实现骨架屏。避免出现重复冗余的过度封装。
 
-### 04 开启骨架屏动态效果和重构`交互反馈`功能的实现方式
+### 04 开启骨架屏动态效果和重构 `交互反馈` 功能的实现方式
 
 请深度思考。
 
@@ -206,15 +206,15 @@
 2. 重构 `交互反馈` 功能。阅读 `src\components\activity\InteractionFeedback.vue` 组件。请改成使用 `<wd-toast>` 组件实现 Toast 轻提示的效果。`src\components\activity\InteractionFeedback.vue` 组件本质上属于交互提示效果的集成组件，请你用 https://wot-ui.cn/component/toast.html 来重构交互提示的效果。
 3. 重构完成 `交互反馈` 功能后，请删除掉 `src\components\activity\InteractionFeedback.vue` 组件。
 
-### 05 抽离独立的，面向 mock 的`图片路径处理函数`
+### 05 抽离独立的，面向 mock 的 `图片路径处理函数`
 
 请深度思考。
 
 1. 阅读 `src\pages\activity\detail.vue` 和 `src\pages\activity\index.vue` 。
-2. 找到关于 `function getImageUrl(headerImg: string)` 的`图片路径处理函数`。保留其针对 mock 场景下的路径处理逻辑。
+2. 找到关于 `function getImageUrl(headerImg: string)` 的 `图片路径处理函数`。保留其针对 mock 场景下的路径处理逻辑。
 3. 重构抽离该函数，将该函数迁移到 `src\utils\index.ts` 文件内。
-4. 修改 `code-migration` 子代理，并告诉 `code-migration` 子代理，何时使用专门的`图片路径处理函数`。并确保以后执行该代理时，能够恰当的使用该`图片路径处理函数`。
-5. 对 `src\pages\activity\detail.vue` 和 `src\pages\activity\index.vue` 文件，应用 `code-migration` 子代理，并使用统一的`图片路径处理函数`来实现图片加载的功能。
+4. 修改 `code-migration` 子代理，并告诉 `code-migration` 子代理，何时使用专门的 `图片路径处理函数`。并确保以后执行该代理时，能够恰当的使用该 `图片路径处理函数`。
+5. 对 `src\pages\activity\detail.vue` 和 `src\pages\activity\index.vue` 文件，应用 `code-migration` 子代理，并使用统一的 `图片路径处理函数` 来实现图片加载的功能。
 
 ### 06 对齐骨架屏和实际展示内容的容器宽度
 
@@ -241,7 +241,7 @@
 
 ### 08 重做 `activity-actions.vue` `活动操作按钮组件`
 
-这个组件有非常多的功能、事件、函数、属性。都是被暴露在父组件 `活动详情页` 内。这个耦合程度很高，是很糟糕的代码实践。请你仔细阅读`活动操作按钮组件`的实现功能，将这些内部功能都封装到内部组件内。就比如 `showInteractionFeedback` 显示交互反馈函数，这个函数就应该存放在 `活动操作按钮组件` 内，而不是暴露在 `活动详情页` 内。
+这个组件有非常多的功能、事件、函数、属性。都是被暴露在父组件 `活动详情页` 内。这个耦合程度很高，是很糟糕的代码实践。请你仔细阅读 `活动操作按钮组件` 的实现功能，将这些内部功能都封装到内部组件内。就比如 `showInteractionFeedback` 显示交互反馈函数，这个函数就应该存放在 `活动操作按钮组件` 内，而不是暴露在 `活动详情页` 内。
 
 请你仔细思考这两个组件的数据通信关系，将该组件的功能集中封装到 `活动操作按钮组件` 内。增强内聚性。避免这两个组件的高耦合。
 
@@ -446,7 +446,7 @@ apply-room.vue
 - gitee-example\pages\applyRoomRecordHandle
 
 2. 阅读 `src\api\mock\property-application.mock.ts` 和 `src\api\property-application.ts` ，认真**思考**，自己在迁移旧项目的这 5 个页面时，是否出现了遗漏接口的情况？如果有遗漏，请在 mock 文件内 api 文件内补全。请主动使用 `api-migration` 子代理补全接口。
-3. 阅读 `src\pages-sub\property\*.vue` 的这几个`本项目`的文件，在这几个页面内实现接口，对接 `src\api\property-application.ts` 提供的接口。
+3. 阅读 `src\pages-sub\property\*.vue` 的这几个 `本项目` 的文件，在这几个页面内实现接口，对接 `src\api\property-application.ts` 提供的接口。
 4. 认真实现 `src\pages-sub\property\*.vue` 页面内出现的 `TODO` 待办。对接接口，实现业务。
 5. 主动运行谷歌浏览器 MCP，在这些页面提供的 URL 地址内，访问并测试你是否对接了上述接口，实现了该页面应有的功能。
 
@@ -454,7 +454,7 @@ apply-room.vue
 
 请深度思考。
 
-1. 阅读 `src\pages-sub\property\*.vue` 的这几个`本项目`的文件
+1. 阅读 `src\pages-sub\property\*.vue` 的这几个 `本项目` 的文件
 
 2. 注意到你之前删减掉的组件 `<uni-load-more :status="loadingStatus" :content-text="loadingContentText" />` 。请你用 wot-design-uni 的 loadmore 组件来完成修改。我希望你用 `<wd-loadmore>` 组件来完成该部分功能。
 3. 请你主动阅读该文档。学会如何使用 `<wd-loadmore>` 组件。
@@ -465,7 +465,7 @@ apply-room.vue
 
 ### 04 使用 useRequest 做接口请求
 
-1. 阅读 `src\pages-sub\property\*.vue` 的这几个`本项目`的文件。
+1. 阅读 `src\pages-sub\property\*.vue` 的这几个 `本项目` 的文件。
 2. 直接使用 `'alova/client'` 模块提供的 useRequest 函数，来重构接口请求。
 3. 严格遵照 `api-migration` 子代理的需求来改造代码。请阅读 `api-migration` 子代理的要求来完成改造。
 

@@ -50,7 +50,7 @@ Only add rules that are backed by stable SDK/API documentation, repeated evaluat
 | Rule ID       | Severity | Check | Applies to        | Description                                                |
 | ------------- | -------- | ----- | ----------------- | ---------------------------------------------------------- |
 | AUTH-TOOL-001 | error    | LLM   | Web, MP, Node, CR | 禁止在启用 provider 之前编写登录 UI                        |
-| AUTH-TOOL-002 | warning  | LLM   | Web, MP, Node, CR | 禁止把"auth"的任意提及都当作 provider-management 任务      |
+| AUTH-TOOL-002 | warning  | LLM   | Web, MP, Node, CR | 禁止把 "auth" 的任意提及都当作 provider-management 任务    |
 | AUTH-TOOL-003 | error    | lint  | Web, Node         | 禁止在云函数中实现 Web 登录逻辑                            |
 | AUTH-TOOL-004 | error    | LLM   | Web, Node         | 禁止将原生 App 认证路由到 Web SDK                          |
 | AUTH-TOOL-005 | error    | LLM   | Web, MP, Node, CR | 配置/代码改动前必须遵循 Change Safety Protocol             |

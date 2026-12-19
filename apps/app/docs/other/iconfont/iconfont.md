@@ -2,7 +2,7 @@
 
 `iconfont` 同样有海量免费的图标，同时支持上传自己的图标。公司项目通常会有自己的图标，由专业的 `UI设计师` 设计，这时通常会使用 `iconfont` 方式使用图标。
 
-- 1. 打开`阿里巴巴矢量图标库 iconfont`，地址：https://www.iconfont.cn/，并登录。
+- 1. 打开 `阿里巴巴矢量图标库 iconfont`，地址：https://www.iconfont.cn/，并登录。
 - 2. 寻找需要的图标，加入项目，也可以上传自己的图标。
 
 ![alt text](./assets/5-9.png)
@@ -30,7 +30,7 @@
 >
 > ![alt text](./assets/5-16.png)
 
-- `Font class` 则是我们最合适的选择，有 `Symbol` 一样的语义化（都是`icon-xxx`方式），引入和使用也方便（ `Symbol` 是一个 `js` 文件，`Font class` 是一个 `css` 文件）。
+- `Font class` 则是我们最合适的选择，有 `Symbol` 一样的语义化（都是 `icon-xxx` 方式），引入和使用也方便（ `Symbol` 是一个 `js` 文件，`Font class` 是一个 `css` 文件）。
 
 - 3. 点击选中 `Font class` 后再点击 `查看在线连接` 按钮，可以拿到一个 `css` 的链接，如 [//at.alicdn.com/t/c/font_4032028_mbcuy517h6.css](//at.alicdn.com/t/c/font_4032028_mbcuy517h6.css) ，如果期间新加入了图标，记得点击更新链接，会重新生成一个链接，只有最后面一串 hash 有改变，并且旧的链接依然可以访问。
 
@@ -82,11 +82,11 @@
 
 ![alt text](./assets/5-23.png)
 
-- 6. 预览，`h5`端正常，APP 端不正常，小程序端看着正常，控制台也会报错，如下图：
+- 6. 预览，`h5` 端正常，APP 端不正常，小程序端看着正常，控制台也会报错，如下图：
 
 ![alt text](./assets/5-22.png)
 
-- 7. 这个怎么处理呢？转成 `base64` 是最快捷的，`iconfont` 本身就支持， `3`步搞定：
+- 7. 这个怎么处理呢？转成 `base64` 是最快捷的，`iconfont` 本身就支持， `3` 步搞定：
   - 7.1 如下图，勾选 `Base64`
 
     ![alt text](./assets/5-21.png)

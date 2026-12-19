@@ -155,7 +155,7 @@ export function use{Page}ListQuery(initialParams: Partial<{Page}QueryParams>) {
 
 **备选方案**:
 
-- ❌ 使用脚本批量替换: 可能引入语法错误,不符合项目要求(CLAUDE.md 禁止编写批处理脚本)
+- ❌ 使用脚本批量替换: 可能引入语法错误,不符合项目要求 (CLAUDE.md 禁止编写批处理脚本)
 - ❌ 重写整个文件: 工作量大,可能丢失现有信息
 
 ## Risks / Trade-offs
@@ -249,7 +249,7 @@ export function use{Page}ListQuery(initialParams: Partial<{Page}QueryParams>) {
 2. ✅ 所有 `useListQuery` 调用传递 `initialParams` 配置项
 3. ✅ 类型检查通过: `pnpm typecheck` 无报错
 4. ✅ 代码格式符合迁移指南 Step 4 规范
-5. ✅ 文件注释完整(JSDoc 中英文双语)
+5. ✅ 文件注释完整 (JSDoc 中英文双语)
 
 ### 参考文件
 

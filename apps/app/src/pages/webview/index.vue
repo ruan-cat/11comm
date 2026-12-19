@@ -8,50 +8,50 @@
   旧代码：gitee-example/pages/hcWebView/hcWebView.vue
 -->
 <script setup lang="ts">
-import { onLoad } from '@dcloudio/uni-app'
-import { ref } from 'vue'
+import { onLoad } from "@dcloudio/uni-app";
+import { ref } from "vue";
 
 definePage({
-  style: {
-    navigationBarTitleText: '网页视图',
-  },
-})
+	style: {
+		navigationBarTitleText: "网页视图",
+	},
+});
 
-const url = ref('')
+const url = ref("");
 
 onLoad((options) => {
-  const encodedUrl = options?.url || ''
-  const title = options?.title ? decodeURIComponent(options.title) : ''
+	const encodedUrl = options?.url || "";
+	const title = options?.title ? decodeURIComponent(options.title) : "";
 
-  if (title) {
-    uni.setNavigationBarTitle({
-      title,
-    })
-  }
+	if (title) {
+		uni.setNavigationBarTitle({
+			title,
+		});
+	}
 
-  if (!encodedUrl) {
-    uni.showToast({
-      title: '缺少网页地址参数',
-      icon: 'none',
-    })
-    return
-  }
+	if (!encodedUrl) {
+		uni.showToast({
+			title: "缺少网页地址参数",
+			icon: "none",
+		});
+		return;
+	}
 
-  url.value = decodeURIComponent(encodedUrl)
-})
+	url.value = decodeURIComponent(encodedUrl);
+});
 </script>
 
 <template>
-  <view class="page">
-    <web-view v-if="url" :src="url" />
-    <wd-status-tip v-else image="content" tip="未提供网页地址" />
-  </view>
+	<view class="page">
+		<web-view v-if="url" :src="url" />
+		<wd-status-tip v-else image="content" tip="未提供网页地址" />
+	</view>
 </template>
 
 <style scoped>
 .page {
-  width: 100%;
-  height: 100vh;
-  background: #f5f5f5;
+	width: 100%;
+	height: 100vh;
+	background: #f5f5f5;
 }
 </style>

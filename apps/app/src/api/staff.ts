@@ -4,8 +4,8 @@
  * 对应原项目的 queryStaffInfos 接口
  */
 
-import type { Staff, StaffGroup, StaffListResponse, StaffQueryParams } from '@/types/staff'
-import { http } from '@/http/alova'
+import type { Staff, StaffGroup, StaffListResponse, StaffQueryParams } from "@/types/staff";
+import { http } from "@/http/alova";
 
 /**
  * 查询员工信息列表
@@ -13,20 +13,20 @@ import { http } from '@/http/alova'
  * 完全遵循源项目的 API 设计和参数要求
  */
 export function queryStaffList(params: StaffQueryParams) {
-  return http.Get<StaffListResponse>('/app/query.staff.infos', {
-    params: {
-      page: params.page || 1,
-      row: params.row || 1000,
-      storeId: params.storeId,
-      name: params.name,
-      orgName: params.orgName,
-      initials: params.initials,
-    },
-    meta: {
-      // 忽略认证，因为原项目没有复杂的认证机制
-      ignoreAuth: true,
-    },
-  })
+	return http.Get<StaffListResponse>("/app/query.staff.infos", {
+		params: {
+			page: params.page || 1,
+			row: params.row || 1000,
+			storeId: params.storeId,
+			name: params.name,
+			orgName: params.orgName,
+			initials: params.initials,
+		},
+		meta: {
+			// 忽略认证，因为原项目没有复杂的认证机制
+			ignoreAuth: true,
+		},
+	});
 }
 
 /**
@@ -35,12 +35,12 @@ export function queryStaffList(params: StaffQueryParams) {
  * @param storeId 商户ID
  */
 export function searchStaff(keyword: string, storeId?: string) {
-  return queryStaffList({
-    name: keyword,
-    storeId,
-    page: 1,
-    row: 1000,
-  })
+	return queryStaffList({
+		name: keyword,
+		storeId,
+		page: 1,
+		row: 1000,
+	});
 }
 
 /**
@@ -48,11 +48,11 @@ export function searchStaff(keyword: string, storeId?: string) {
  * @param staffId 员工ID
  */
 export function getStaffDetail(staffId: string) {
-  return http.Get<Staff>(`/app/staff/${staffId}`, {
-    meta: {
-      ignoreAuth: true,
-    },
-  })
+	return http.Get<Staff>(`/app/staff/${staffId}`, {
+		meta: {
+			ignoreAuth: true,
+		},
+	});
 }
 
 /**
@@ -60,14 +60,14 @@ export function getStaffDetail(staffId: string) {
  * @param storeId 商户ID
  */
 export function getStaffByDepartment(storeId?: string) {
-  return http.Get<StaffListResponse>('/app/staff/by-department', {
-    params: {
-      storeId,
-    },
-    meta: {
-      ignoreAuth: true,
-    },
-  })
+	return http.Get<StaffListResponse>("/app/staff/by-department", {
+		params: {
+			storeId,
+		},
+		meta: {
+			ignoreAuth: true,
+		},
+	});
 }
 
 /**
@@ -75,26 +75,26 @@ export function getStaffByDepartment(storeId?: string) {
  * @param staffs 员工列表
  * @param keyword 分组关键字段（默认为 initials）
  */
-export function formatStaffList(staffs: Staff[], keyword: string = 'initials'): StaffGroup[] {
-  if (!staffs || staffs.length === 0) {
-    return []
-  }
+export function formatStaffList(staffs: Staff[], keyword: string = "initials"): StaffGroup[] {
+	if (!staffs || staffs.length === 0) {
+		return [];
+	}
 
-  const sortedStaffs = [...staffs].sort((a, b) => {
-    return `${a[keyword as keyof Staff]}`.localeCompare(`${b[keyword as keyof Staff]}`)
-  })
+	const sortedStaffs = [...staffs].sort((a, b) => {
+		return `${a[keyword as keyof Staff]}`.localeCompare(`${b[keyword as keyof Staff]}`);
+	});
 
-  const groupMap = new Map<string, Staff[]>()
+	const groupMap = new Map<string, Staff[]>();
 
-  sortedStaffs.forEach((staff) => {
-    const staffKeyword = `${staff[keyword as keyof Staff] || '#'}`
-    const groupStaffs = groupMap.get(staffKeyword) || []
-    groupStaffs.push(staff)
-    groupMap.set(staffKeyword, groupStaffs)
-  })
+	sortedStaffs.forEach((staff) => {
+		const staffKeyword = `${staff[keyword as keyof Staff] || "#"}`;
+		const groupStaffs = groupMap.get(staffKeyword) || [];
+		groupStaffs.push(staff);
+		groupMap.set(staffKeyword, groupStaffs);
+	});
 
-  return Array.from(groupMap.entries()).map(([initials, groupStaffs]) => ({
-    initials,
-    staffs: groupStaffs,
-  }))
+	return Array.from(groupMap.entries()).map(([initials, groupStaffs]) => ({
+		initials,
+		staffs: groupStaffs,
+	}));
 }

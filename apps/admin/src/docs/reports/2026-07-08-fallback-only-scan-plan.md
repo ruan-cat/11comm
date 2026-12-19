@@ -18,15 +18,15 @@
 
 ### 1.2 按目标模块分布
 
-| 目标模块 | 剩余 fallback-only 数 | 只读 exact 建议 | POST-only guarded 建议 | not-candidate 建议 |
-| :--- | :--- | :--- | :--- | :--- |
-| oa-workflow | 13 | 10 | 3 | 0 |
-| property-application | 6 | 2 | 4 | 0 |
-| renovation | 8 | 3 | 5 | 0 |
-| repair | 10 | 2 | 8 | 0 |
-| resource | 11 | 2 | 9 | 0 |
-| staff | 1 | 0 | 0 | 1 |
-| **合计** | **49** | **19** | **29** | **1** |
+| 目标模块             | 剩余 fallback-only 数 | 只读 exact 建议 | POST-only guarded 建议 | not-candidate 建议 |
+| :------------------- | :-------------------- | :-------------- | :--------------------- | :----------------- |
+| oa-workflow          | 13                    | 10              | 3                      | 0                  |
+| property-application | 6                     | 2               | 4                      | 0                  |
+| renovation           | 8                     | 3               | 5                      | 0                  |
+| repair               | 10                    | 2               | 8                      | 0                  |
+| resource             | 11                    | 2               | 9                      | 0                  |
+| staff                | 1                     | 0               | 0                      | 1                  |
+| **合计**             | **49**                | **19**          | **29**                 | **1**              |
 
 其他模块（activity、coupon、fee、inspection、item-release、maintenance、meter、parking、profile、purchase、visit、work-order）当前已无 fallback-only URL。
 
@@ -42,91 +42,91 @@
 
 建议新建模块 `apps/api/server/modules/oa-workflow/`。旧 app 响应包为 `{ success, code, message, data, timestamp }`，但现有新模块多采用 `{ code, msg, data }` 归一化包，本批建议按 `{ code, msg, data }` 实现。
 
-| URL | 旧方法 | 旧行为 | 建议分类 |
-| :--- | :--- | :--- | :--- |
-| `/app/oa/workflow/query` | GET/POST | 查询流程列表 | 只读 exact |
-| `/app/oa/workflow/form/query` | GET/POST | 查询表单 | 只读 exact |
-| `/app/oa/workflow/form/data/query` | GET/POST | 查询表单数据 | 只读 exact |
-| `/app/oa/workflow/task/undo/query` | GET/POST | 查询待办任务 | 只读 exact |
-| `/app/oa/workflow/task/his/query` | GET/POST | 查询历史任务 | 只读 exact |
-| `/app/oa/workflow/user/query` | GET/POST | 查询流程评论 | 只读 exact |
-| `/app/oa/workflow/image/run` | GET/POST | 获取流程图 | 只读 exact |
-| `/app/oa/workflow/task/next` | GET/POST | 获取下一任务 | 只读 exact |
-| `/app/oa/workflow/undo/next-deal-user` | GET/POST | 获取下一处理人 | 只读 exact |
-| `/app/oa/workflow/form/save` | POST | 保存表单数据 | POST-only guarded |
-| `/app/oa/workflow/form/update` | POST | 更新表单数据 | POST-only guarded |
-| `/app/oa/workflow/audit` | POST | 提交审批 | POST-only guarded |
-| `/app/oa/workflow/undo/audit` | POST | 提交撤销审批 | POST-only guarded |
+| URL                                    | 旧方法   | 旧行为         | 建议分类          |
+| :------------------------------------- | :------- | :------------- | :---------------- |
+| `/app/oa/workflow/query`               | GET/POST | 查询流程列表   | 只读 exact        |
+| `/app/oa/workflow/form/query`          | GET/POST | 查询表单       | 只读 exact        |
+| `/app/oa/workflow/form/data/query`     | GET/POST | 查询表单数据   | 只读 exact        |
+| `/app/oa/workflow/task/undo/query`     | GET/POST | 查询待办任务   | 只读 exact        |
+| `/app/oa/workflow/task/his/query`      | GET/POST | 查询历史任务   | 只读 exact        |
+| `/app/oa/workflow/user/query`          | GET/POST | 查询流程评论   | 只读 exact        |
+| `/app/oa/workflow/image/run`           | GET/POST | 获取流程图     | 只读 exact        |
+| `/app/oa/workflow/task/next`           | GET/POST | 获取下一任务   | 只读 exact        |
+| `/app/oa/workflow/undo/next-deal-user` | GET/POST | 获取下一处理人 | 只读 exact        |
+| `/app/oa/workflow/form/save`           | POST     | 保存表单数据   | POST-only guarded |
+| `/app/oa/workflow/form/update`         | POST     | 更新表单数据   | POST-only guarded |
+| `/app/oa/workflow/audit`               | POST     | 提交审批       | POST-only guarded |
+| `/app/oa/workflow/undo/audit`          | POST     | 提交撤销审批   | POST-only guarded |
 
 ### 2.2 property-application（6 个）
 
 模块已存在，响应包为 `{ code, msg, data }`。
 
-| URL | 旧方法 | 旧行为 | 建议分类 |
-| :--- | :--- | :--- | :--- |
-| `/app/applyRoomDiscount/queryApplyRoomDiscount` | GET/POST | 查询验房申请列表/详情 | 只读 exact |
-| `/app/applyRoomDiscountRecord/queryApplyRoomDiscountRecord` | GET/POST | 查询跟踪记录列表 | 只读 exact |
-| `/app/applyRoomDiscount/updateApplyRoomDiscount` | POST | 更新验房信息 | POST-only guarded |
-| `/app/applyRoomDiscount/updateReviewApplyRoomDiscount` | POST | 更新审核信息 | POST-only guarded |
-| `/app/applyRoomDiscountRecord/addApplyRoomDiscountRecord` | POST | 新增跟踪记录 | POST-only guarded |
-| `/app/applyRoomDiscountRecord/cutApplyRoomDiscountRecord` | POST/DELETE | 删除跟踪记录 | POST-only guarded |
+| URL                                                         | 旧方法      | 旧行为                | 建议分类          |
+| :---------------------------------------------------------- | :---------- | :-------------------- | :---------------- |
+| `/app/applyRoomDiscount/queryApplyRoomDiscount`             | GET/POST    | 查询验房申请列表/详情 | 只读 exact        |
+| `/app/applyRoomDiscountRecord/queryApplyRoomDiscountRecord` | GET/POST    | 查询跟踪记录列表      | 只读 exact        |
+| `/app/applyRoomDiscount/updateApplyRoomDiscount`            | POST        | 更新验房信息          | POST-only guarded |
+| `/app/applyRoomDiscount/updateReviewApplyRoomDiscount`      | POST        | 更新审核信息          | POST-only guarded |
+| `/app/applyRoomDiscountRecord/addApplyRoomDiscountRecord`   | POST        | 新增跟踪记录          | POST-only guarded |
+| `/app/applyRoomDiscountRecord/cutApplyRoomDiscountRecord`   | POST/DELETE | 删除跟踪记录          | POST-only guarded |
 
 ### 2.3 renovation（8 个）
 
 建议新建模块 `apps/api/server/modules/renovation/`。响应包建议按 `{ code, msg, data }` 归一化。
 
-| URL | 旧方法 | 旧行为 | 建议分类 |
-| :--- | :--- | :--- | :--- |
-| `/app/roomRenovation/queryRoomRenovation` | GET/POST | 查询装修申请列表 | 只读 exact |
-| `/app/roomRenovation/queryRoomRenovationRecord` | GET/POST | 查询装修记录列表 | 只读 exact |
-| `/app/roomRenovation/queryRoomRenovationRecordDetail` | GET/POST | 查询装修记录详情 | 只读 exact |
-| `/app/roomRenovation/updateRoomToExamine` | POST | 更新验收状态 | POST-only guarded |
-| `/app/roomRenovation/saveRoomRenovationDetail` | POST | 保存装修详情（复用 updateExamine） | POST-only guarded |
-| `/app/roomRenovation/updateRoomRenovationState` | POST | 完成装修 | POST-only guarded |
-| `/app/roomRenovation/updateRoomDecorationRecord` | POST | 新增装修记录 | POST-only guarded |
-| `/app/roomRenovation/deleteRoomRenovationRecord` | POST | 删除装修记录 | POST-only guarded |
+| URL                                                   | 旧方法   | 旧行为                             | 建议分类          |
+| :---------------------------------------------------- | :------- | :--------------------------------- | :---------------- |
+| `/app/roomRenovation/queryRoomRenovation`             | GET/POST | 查询装修申请列表                   | 只读 exact        |
+| `/app/roomRenovation/queryRoomRenovationRecord`       | GET/POST | 查询装修记录列表                   | 只读 exact        |
+| `/app/roomRenovation/queryRoomRenovationRecordDetail` | GET/POST | 查询装修记录详情                   | 只读 exact        |
+| `/app/roomRenovation/updateRoomToExamine`             | POST     | 更新验收状态                       | POST-only guarded |
+| `/app/roomRenovation/saveRoomRenovationDetail`        | POST     | 保存装修详情（复用 updateExamine） | POST-only guarded |
+| `/app/roomRenovation/updateRoomRenovationState`       | POST     | 完成装修                           | POST-only guarded |
+| `/app/roomRenovation/updateRoomDecorationRecord`      | POST     | 新增装修记录                       | POST-only guarded |
+| `/app/roomRenovation/deleteRoomRenovationRecord`      | POST     | 删除装修记录                       | POST-only guarded |
 
 ### 2.4 repair（10 个）
 
 模块已存在，新侧响应包为 `{ code, msg, data }`。其中 8 个已在 `repairLegacyAdapterEvidence.notCovered` 中明确为未覆盖写入口；2 个只读列表未在该清单中，需补入。
 
-| URL | 旧方法 | 旧行为 | 建议分类 |
-| :--- | :--- | :--- | :--- |
-| `/app/ownerRepair.listStaffFinishRepairs` | GET/POST | 查询师傅已完成工单 | 只读 exact |
-| `/app/ownerRepair.listStaffRepairs` | GET/POST | 查询师傅已派单工单 | 只读 exact |
-| `/app/ownerRepair.updateOwnerRepair` | POST | 更新维修工单 | POST-only guarded |
-| `/app/ownerRepair.repairDispatch` | POST | 派单/转单/退单 | POST-only guarded |
-| `/app/ownerRepair.repairFinish` | POST | 办结工单 | POST-only guarded |
-| `/app/ownerRepair.repairEnd` | POST | 结束订单 | POST-only guarded |
-| `/app/ownerRepair.repairStart` | POST | 开始维修 | POST-only guarded |
-| `/app/ownerRepair.repairStop` | POST | 暂停维修 | POST-only guarded |
-| `/app/ownerRepair.grabbingRepair` | POST | 抢单 | POST-only guarded |
-| `/app/repair.replyRepairAppraise` | POST | 回复评价 | POST-only guarded |
+| URL                                       | 旧方法   | 旧行为             | 建议分类          |
+| :---------------------------------------- | :------- | :----------------- | :---------------- |
+| `/app/ownerRepair.listStaffFinishRepairs` | GET/POST | 查询师傅已完成工单 | 只读 exact        |
+| `/app/ownerRepair.listStaffRepairs`       | GET/POST | 查询师傅已派单工单 | 只读 exact        |
+| `/app/ownerRepair.updateOwnerRepair`      | POST     | 更新维修工单       | POST-only guarded |
+| `/app/ownerRepair.repairDispatch`         | POST     | 派单/转单/退单     | POST-only guarded |
+| `/app/ownerRepair.repairFinish`           | POST     | 办结工单           | POST-only guarded |
+| `/app/ownerRepair.repairEnd`              | POST     | 结束订单           | POST-only guarded |
+| `/app/ownerRepair.repairStart`            | POST     | 开始维修           | POST-only guarded |
+| `/app/ownerRepair.repairStop`             | POST     | 暂停维修           | POST-only guarded |
+| `/app/ownerRepair.grabbingRepair`         | POST     | 抢单               | POST-only guarded |
+| `/app/repair.replyRepairAppraise`         | POST     | 回复评价           | POST-only guarded |
 
 ### 2.5 resource（11 个）
 
 模块已存在，响应包为 `{ success, code, message, data, timestamp }`。包含 2 个从旧 repair 模块划入的只读端点（`listUserStorehouses`、`listResourceStoreTypes`）。
 
-| URL | 旧方法 | 旧行为 | 建议分类 |
-| :--- | :--- | :--- | :--- |
-| `/app/resourceStore.listUserStorehouses` | GET/POST | 查询用户仓库 | 只读 exact |
-| `/app/resourceStoreType.listResourceStoreTypes` | GET/POST | 查询仓库类型 | 只读 exact |
-| `/app/collection/resourceOut` | POST | 物资出库 | POST-only guarded |
-| `/app/purchase/resourceEnter` | POST | 采购入库 | POST-only guarded |
-| `/app/purchaseApply.deletePurchaseApply` | POST | 删除采购申请 | POST-only guarded |
-| `/app/resourceStore.allocationStoreEnter` | POST | 调拨入库 | POST-only guarded |
-| `/app/resourceStore.deleteAllocationStorehouse` | POST | 删除调拨仓库 | POST-only guarded |
-| `/app/resourceStore.saveAllocationUserStorehouse` | POST | 转赠用户仓库 | POST-only guarded |
-| `/app/resourceStore.saveResourceReturn` | POST | 物资归还 | POST-only guarded |
-| `/app/resourceStore.saveResourceScrap` | POST | 物资报废 | POST-only guarded |
+| URL                                               | 旧方法   | 旧行为       | 建议分类          |
+| :------------------------------------------------ | :------- | :----------- | :---------------- |
+| `/app/resourceStore.listUserStorehouses`          | GET/POST | 查询用户仓库 | 只读 exact        |
+| `/app/resourceStoreType.listResourceStoreTypes`   | GET/POST | 查询仓库类型 | 只读 exact        |
+| `/app/collection/resourceOut`                     | POST     | 物资出库     | POST-only guarded |
+| `/app/purchase/resourceEnter`                     | POST     | 采购入库     | POST-only guarded |
+| `/app/purchaseApply.deletePurchaseApply`          | POST     | 删除采购申请 | POST-only guarded |
+| `/app/resourceStore.allocationStoreEnter`         | POST     | 调拨入库     | POST-only guarded |
+| `/app/resourceStore.deleteAllocationStorehouse`   | POST     | 删除调拨仓库 | POST-only guarded |
+| `/app/resourceStore.saveAllocationUserStorehouse` | POST     | 转赠用户仓库 | POST-only guarded |
+| `/app/resourceStore.saveResourceReturn`           | POST     | 物资归还     | POST-only guarded |
+| `/app/resourceStore.saveResourceScrap`            | POST     | 物资报废     | POST-only guarded |
 
 > 注：resource 模块现有 9 个未收口 URL，加上从 repair 划入的 2 个，共 11 个。
 
 ### 2.6 staff（1 个）
 
-| URL | 旧方法 | 旧行为 | 建议分类 |
-| :--- | :--- | :--- | :--- |
-| `/app/staff/:staffId` | GET | 动态员工详情 | **not-candidate** |
+| URL                   | 旧方法 | 旧行为       | 建议分类          |
+| :-------------------- | :----- | :----------- | :---------------- |
+| `/app/staff/:staffId` | GET    | 动态员工详情 | **not-candidate** |
 
 说明：当前 `apps/api` 的 endpoint registry 为精确字符串匹配，不支持 `:staffId` 动态参数。现有 `/app/staff/STAFF_001` 仅作为样例 exact 存在。建议将 `/app/staff/:staffId` 标记为 **not-candidate**，或在完成更高级路由匹配改造后再行处理；task1201 应在 `runtime-endpoints.ts` 及 `staffLegacyAdapterEvidence` 中显式说明该动态路由未覆盖。
 
@@ -136,27 +136,27 @@
 
 ### 3.1 批次总览
 
-| 批次 | 目标模块 | 内容 | 数量 |
-| :--- | :--- | :--- | :--- |
-| 1 | property-application | 2 个只读 exact | 2 |
-| 2 | property-application | 4 个写入口 guarded | 4 |
-| 3 | renovation | 3 个只读 exact + 新建模块骨架 | 3 |
-| 4 | renovation | 3 个写入口 guarded | 3 |
-| 5 | renovation | 2 个写入口 guarded | 2 |
-| 6 | oa-workflow | 3 个只读 exact + 新建模块骨架 | 3 |
-| 7 | oa-workflow | 3 个只读 exact | 3 |
-| 8 | oa-workflow | 3 个只读 exact | 3 |
-| 9 | oa-workflow | 2 个写入口 guarded | 2 |
-| 10 | oa-workflow | 2 个写入口 guarded | 2 |
-| 11 | repair | 2 个只读 exact | 2 |
-| 12 | repair | 3 个写入口 guarded | 3 |
-| 13 | repair | 3 个写入口 guarded | 3 |
-| 14 | repair | 2 个写入口 guarded | 2 |
-| 15 | resource | 2 个只读 exact | 2 |
-| 16 | resource | 3 个写入口 guarded | 3 |
-| 17 | resource | 3 个写入口 guarded | 3 |
-| 18 | resource | 3 个写入口 guarded | 3 |
-| 19 | staff | 1 个动态路由标记 not-candidate | 1 |
+| 批次 | 目标模块             | 内容                           | 数量 |
+| :--- | :------------------- | :----------------------------- | :--- |
+| 1    | property-application | 2 个只读 exact                 | 2    |
+| 2    | property-application | 4 个写入口 guarded             | 4    |
+| 3    | renovation           | 3 个只读 exact + 新建模块骨架  | 3    |
+| 4    | renovation           | 3 个写入口 guarded             | 3    |
+| 5    | renovation           | 2 个写入口 guarded             | 2    |
+| 6    | oa-workflow          | 3 个只读 exact + 新建模块骨架  | 3    |
+| 7    | oa-workflow          | 3 个只读 exact                 | 3    |
+| 8    | oa-workflow          | 3 个只读 exact                 | 3    |
+| 9    | oa-workflow          | 2 个写入口 guarded             | 2    |
+| 10   | oa-workflow          | 2 个写入口 guarded             | 2    |
+| 11   | repair               | 2 个只读 exact                 | 2    |
+| 12   | repair               | 3 个写入口 guarded             | 3    |
+| 13   | repair               | 3 个写入口 guarded             | 3    |
+| 14   | repair               | 2 个写入口 guarded             | 2    |
+| 15   | resource             | 2 个只读 exact                 | 2    |
+| 16   | resource             | 3 个写入口 guarded             | 3    |
+| 17   | resource             | 3 个写入口 guarded             | 3    |
+| 18   | resource             | 3 个写入口 guarded             | 3    |
+| 19   | staff                | 1 个动态路由标记 not-candidate | 1    |
 
 合计 19 批，49 个端点。
 

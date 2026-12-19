@@ -321,7 +321,7 @@ Mock 数据 SHALL 从独立的 mock-data.ts 文件导入:
 所有接口 MUST 返回统一格式 `JsonVO<PageDTO<T>>`:
 
 - success: boolean - 请求是否成功
-- code: number - 状态码(200 成功)
+- code: number - 状态码 (200 成功)
 - message: string - 提示信息
 - `data: PageDTO<T>` - 分页数据对象
 - timestamp: number - 时间戳(可选)
@@ -332,7 +332,7 @@ Mock 数据 SHALL 从独立的 mock-data.ts 文件导入:
 
 - list: T[] - 数据列表
 - total: number - 总记录数
-- pageIndex: number - 当前页码(1-based)
+- pageIndex: number - 当前页码 (1-based)
 - pageSize: number - 每页大小
 - totalPages: number - 总页数
 

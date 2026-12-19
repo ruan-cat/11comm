@@ -1,11 +1,11 @@
-import { getDomains } from '@ruan-cat/domains'
+import { getDomains } from "@ruan-cat/domains";
 
-const PROJECT_NAME = '11comm'
+const PROJECT_NAME = "11comm";
 
 export const PROJECT_DOMAIN_ALIASES = {
-  h5: '11commAppH5',
-  nitroServer: '11commAppNitroServer',
-} as const
+	h5: "11commAppH5",
+	nitroServer: "11commAppNitroServer",
+} as const;
 
 /**
  * 根据别名解析 11comm 项目的完整域名
@@ -13,16 +13,16 @@ export const PROJECT_DOMAIN_ALIASES = {
  * resolve11CommDomainByAlias(PROJECT_DOMAIN_ALIASES.h5)
  */
 export function resolve11CommDomainByAlias(projectAlias: string): string {
-  const domain = getDomains({
-    projectName: PROJECT_NAME,
-    projectAlias,
-  })[0]
+	const domain = getDomains({
+		projectName: PROJECT_NAME,
+		projectAlias,
+	})[0];
 
-  if (!domain) {
-    throw new Error(`[project-domains] 未找到 11comm 项目别名 ${projectAlias} 对应的域名配置`)
-  }
+	if (!domain) {
+		throw new Error(`[project-domains] 未找到 11comm 项目别名 ${projectAlias} 对应的域名配置`);
+	}
 
-  return `https://${domain}`
+	return `https://${domain}`;
 }
 
 /**
@@ -31,7 +31,7 @@ export function resolve11CommDomainByAlias(projectAlias: string): string {
  * resolve11CommH5BaseUrl()
  */
 export function resolve11CommH5BaseUrl(): string {
-  return resolve11CommDomainByAlias(PROJECT_DOMAIN_ALIASES.h5)
+	return resolve11CommDomainByAlias(PROJECT_DOMAIN_ALIASES.h5);
 }
 
 /**
@@ -40,7 +40,7 @@ export function resolve11CommH5BaseUrl(): string {
  * resolve11CommNitroServerBaseUrl()
  */
 export function resolve11CommNitroServerBaseUrl(): string {
-  return resolve11CommDomainByAlias(PROJECT_DOMAIN_ALIASES.nitroServer)
+	return resolve11CommDomainByAlias(PROJECT_DOMAIN_ALIASES.nitroServer);
 }
 
 /**
@@ -49,5 +49,5 @@ export function resolve11CommNitroServerBaseUrl(): string {
  * resolve11CommNitroUploadBaseUrl()
  */
 export function resolve11CommNitroUploadBaseUrl(): string {
-  return `${resolve11CommNitroServerBaseUrl()}/upload`
+	return `${resolve11CommNitroServerBaseUrl()}/upload`;
 }

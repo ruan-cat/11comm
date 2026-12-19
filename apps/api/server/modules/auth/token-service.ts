@@ -41,7 +41,12 @@ export function createTokenService(options: CreateTokenServiceOptions): TokenSer
 				signToken(createPayload(actor, "refresh", issuedAt, refreshTokenTtlSeconds), signingKey, cryptoApi),
 			]);
 
-			return { accessToken, refreshToken, accessExpiresIn: accessTokenTtlSeconds, refreshExpiresIn: refreshTokenTtlSeconds };
+			return {
+				accessToken,
+				refreshToken,
+				accessExpiresIn: accessTokenTtlSeconds,
+				refreshExpiresIn: refreshTokenTtlSeconds,
+			};
 		},
 		async verify(token, expectedTokenType) {
 			const [encodedHeader, encodedPayload, encodedSignature, ...extraParts] = token.split(".");
@@ -74,7 +79,12 @@ export async function sha256Hex(value: string): Promise<string> {
 	return [...new Uint8Array(hash)].map((item) => item.toString(16).padStart(2, "0")).join("");
 }
 
-function createPayload(actor: AuthActor, tokenType: AuthTokenType, issuedAt: number, ttlSeconds: number): AuthTokenPayload {
+function createPayload(
+	actor: AuthActor,
+	tokenType: AuthTokenType,
+	issuedAt: number,
+	ttlSeconds: number,
+): AuthTokenPayload {
 	return {
 		version: 1,
 		tokenType,
@@ -87,10 +97,18 @@ function createPayload(actor: AuthActor, tokenType: AuthTokenType, issuedAt: num
 	};
 }
 
-async function signToken(payload: AuthTokenPayload, signingKey: Promise<CryptoKey>, cryptoApi: Crypto): Promise<string> {
+async function signToken(
+	payload: AuthTokenPayload,
+	signingKey: Promise<CryptoKey>,
+	cryptoApi: Crypto,
+): Promise<string> {
 	const encodedHeader = encodeBase64Url(JSON.stringify({ alg: "HS256", typ: "JWT" }));
 	const encodedPayload = encodeBase64Url(JSON.stringify(payload));
-	const signature = await cryptoApi.subtle.sign("HMAC", await signingKey, encoder.encode(`${encodedHeader}.${encodedPayload}`));
+	const signature = await cryptoApi.subtle.sign(
+		"HMAC",
+		await signingKey,
+		encoder.encode(`${encodedHeader}.${encodedPayload}`),
+	);
 	return `${encodedHeader}.${encodedPayload}.${encodeBase64Url(new Uint8Array(signature))}`;
 }
 
@@ -138,7 +156,10 @@ function decodeBase64Url(value: string): Uint8Array {
 		throw new AuthError("登录态无效", 401);
 	}
 
-	const base64 = value.replaceAll("-", "+").replaceAll("_", "/").padEnd(Math.ceil(value.length / 4) * 4, "=");
+	const base64 = value
+		.replaceAll("-", "+")
+		.replaceAll("_", "/")
+		.padEnd(Math.ceil(value.length / 4) * 4, "=");
 	const binary = atob(base64);
 	return Uint8Array.from(binary, (character) => character.charCodeAt(0));
 }

@@ -45,14 +45,14 @@ rg --files-with-matches "apps/admin/server" | sort
 
 命中文件分为以下类别：
 
-| 类别 | 示例文件 | 说明 |
-|------|----------|------|
-| 活动运行时代码 | 无 | `apps/admin/src`、`apps/api`、`apps/app/src` 中均未发现字面量引用或相对导入 |
-| 旧文档/报告 | `apps/admin/src/docs/**/*.md`、`docs/**/*.md` | 历史说明、退役证据来源，仅作负向参考 |
-| AI 记忆文件 | `AGENTS.md`、`CLAUDE.md`、`GEMINI.md` | 只读历史记录，非运行时依赖 |
-| OpenSpec 证据/归档 | `openspec/changes/**/*.md`、`openspec/changes/archive/**/*.md` | 规范与证据工件，非运行时依赖 |
-| 生成器模板 | `scripts/generate-tasks.ts` | 明确禁止新增 `apps/admin/server/**`，对旧目录的引用是负向说明 |
-| 测试 helper | `apps/admin/tests/setup-neon.ts`、`apps/api/tests/infra/api-seed-cli.test.ts`、`apps/api/tests/infra/app-server-retirement-imports.test.ts` | 旧测试环境或 api 自身回归测试，不依赖 `apps/admin/server` 运行 |
+| 类别               | 示例文件                                                                                                                                    | 说明                                                                        |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| 活动运行时代码     | 无                                                                                                                                          | `apps/admin/src`、`apps/api`、`apps/app/src` 中均未发现字面量引用或相对导入 |
+| 旧文档/报告        | `apps/admin/src/docs/**/*.md`、`docs/**/*.md`                                                                                               | 历史说明、退役证据来源，仅作负向参考                                        |
+| AI 记忆文件        | `AGENTS.md`、`CLAUDE.md`、`GEMINI.md`                                                                                                       | 只读历史记录，非运行时依赖                                                  |
+| OpenSpec 证据/归档 | `openspec/changes/**/*.md`、`openspec/changes/archive/**/*.md`                                                                              | 规范与证据工件，非运行时依赖                                                |
+| 生成器模板         | `scripts/generate-tasks.ts`                                                                                                                 | 明确禁止新增 `apps/admin/server/**`，对旧目录的引用是负向说明               |
+| 测试 helper        | `apps/admin/tests/setup-neon.ts`、`apps/api/tests/infra/api-seed-cli.test.ts`、`apps/api/tests/infra/app-server-retirement-imports.test.ts` | 旧测试环境或 api 自身回归测试，不依赖 `apps/admin/server` 运行              |
 
 在排除 docs、AI 记忆、OpenSpec 工件、生成器模板和测试 helper 后，**运行时代码中无 `apps/admin/server` 活动依赖**。进一步对 `apps/admin/src`、`apps/api`、`apps/app/src` 执行导入扫描：
 
@@ -118,6 +118,7 @@ Cached:    0 cached, 1 total
 ```
 
 关键观察：
+
 - `apps/admin/build/plugins/index.ts` 不再接入 `nitro()` 或 `nitro/vite`。
 - `vite.config.ts` 只使用 Vite 前端插件链，没有 `serverDir`/`scanDirs` 配置。
 - 重命名 `apps/admin/server` 未导致构建失败，说明当前 admin 包已不依赖该目录作为构建入口。
@@ -142,7 +143,8 @@ Test Files  3 passed (3)
 ```
 
 其中：
-- `phase7-shadow-resolver.test.ts` 20 tests：覆盖 `config-manage` 类型/配置项/配置中心/字典四类 hook 在 shadow 关闭、shadow+代理、shadow+直连三态下的 URL 解析。
+
+- `phase7-shadow-resolver.test.ts` 20 tests：覆盖 `config-manage` 类型/配置项/配置中心/字典四类 hook 在 shadow 关闭、shadow+ 代理、shadow+ 直连三态下的 URL 解析。
 - `phase7-shadow-resolver-menu.test.ts` 12 tests：覆盖 menu-catalog/menu-group/menu-item/refresh-cache 四类 hook 的同样三态。
 - `upload/tests/index.test.ts` 3 tests：覆盖 contract upload 在 shadow 代理、shadow 直连、shadow 关闭但 standalone 开启三种 base URL 形态。
 

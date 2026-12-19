@@ -42,7 +42,7 @@ function foo() {
 
 ### 3.2 `android` 热更新
 
-- 在 `android` 里面，把`dist/dev/app` 文件夹导入到 `hbx编辑器` 里面运行，无法热更新！！
+- 在 `android` 里面，把 `dist/dev/app` 文件夹导入到 `hbx编辑器` 里面运行，无法热更新！！
 - 需要把整个 `unibest 项目中的 src 文件夹` 导入到 `hbx编辑器` 里面，然后运行，这样就可以热更新。
 - 不管是模拟器还是真机调试，都是这样。
 
@@ -52,7 +52,7 @@ function foo() {
 
 ## 4. 打包原生插件
 
-> 思路：你把整个 `unibest项目的src` 放到 `hbx编辑器`，然后在 `src/mainifest.json` 里面配置好 `原生插件`。然后 `copy` 到`manifest.config.ts`，接着自定义打包基座。
+> 思路：你把整个 `unibest项目的src` 放到 `hbx编辑器`，然后在 `src/mainifest.json` 里面配置好 `原生插件`。然后 `copy` 到 `manifest.config.ts`，接着自定义打包基座。
 > 注意，全程不需要用到 `pnp build dev:app` 这个命令.
 
 步骤：

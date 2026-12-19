@@ -38,7 +38,9 @@ describe("Nitro 微信登录与 scoped auth", () => {
 			actorId: "actor_123",
 			tokenType: "access",
 		});
-		const refreshed = await tokenService.verify(tokens.refreshToken, "refresh").then((payload) => tokenService.issue(payload));
+		const refreshed = await tokenService
+			.verify(tokens.refreshToken, "refresh")
+			.then((payload) => tokenService.issue(payload));
 		await expect(tokenService.verify(refreshed.accessToken, "access")).resolves.toMatchObject({
 			tokenType: "access",
 		});

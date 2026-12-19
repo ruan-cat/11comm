@@ -73,7 +73,7 @@ git commit -m "feat: xxx" --no-verify
 
 ## 9. 如何把已经加入 `git` 管理的文件移出 `git` 管理?
 
-- 第一步，先把文件移出`git` 管理，操作如下：
+- 第一步，先把文件移出 `git` 管理，操作如下：
 
 ```text
 # git rm -r --cached file1 file2  ## 针对某些文件

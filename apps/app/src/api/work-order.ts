@@ -3,18 +3,18 @@
  * @description 工作单相关的接口定义
  */
 
-import type { PaginationResponse } from '@/types/api'
+import type { PaginationResponse } from "@/types/api";
 import type {
-  AuditWorkOrderParams,
-  CompleteWorkOrderParams,
-  CreateWorkOrderParams,
-  UpdateWorkOrderParams,
-  WorkOrder,
-  WorkOrderDetail,
-  WorkTask,
-  WorkTaskItem,
-} from '@/types/work-order'
-import { http } from '@/http/alova'
+	AuditWorkOrderParams,
+	CompleteWorkOrderParams,
+	CreateWorkOrderParams,
+	UpdateWorkOrderParams,
+	WorkOrder,
+	WorkOrderDetail,
+	WorkTask,
+	WorkTaskItem,
+} from "@/types/work-order";
+import { http } from "@/http/alova";
 
 /**
  * 获取待办工作单列表
@@ -22,16 +22,16 @@ import { http } from '@/http/alova'
  * @returns 工作单列表分页数据
  */
 export function getWorkOrderTodoList(params: {
-  page: number
-  row: number
-  communityId: string
-  status?: string
-  type?: string
-  keyword?: string
+	page: number;
+	row: number;
+	communityId: string;
+	status?: string;
+	type?: string;
+	keyword?: string;
 }) {
-  return http.Get<PaginationResponse<WorkOrder>>('/app/workorder/todo/list', {
-    params,
-  })
+	return http.Get<PaginationResponse<WorkOrder>>("/app/workorder/todo/list", {
+		params,
+	});
 }
 
 /**
@@ -40,15 +40,15 @@ export function getWorkOrderTodoList(params: {
  * @returns 工作单列表分页数据
  */
 export function getWorkOrderCopyList(params: {
-  page: number
-  row: number
-  communityId: string
-  status?: string
-  keyword?: string
+	page: number;
+	row: number;
+	communityId: string;
+	status?: string;
+	keyword?: string;
 }) {
-  return http.Get<PaginationResponse<WorkOrder>>('/app/workorder/copy/list', {
-    params,
-  })
+	return http.Get<PaginationResponse<WorkOrder>>("/app/workorder/copy/list", {
+		params,
+	});
 }
 
 /**
@@ -57,9 +57,9 @@ export function getWorkOrderCopyList(params: {
  * @returns 工作单详情
  */
 export function getWorkOrderDetail(params: { orderId: string }) {
-  return http.Get<{ order: WorkOrderDetail }>('/app/workorder/detail', {
-    params,
-  })
+	return http.Get<{ order: WorkOrderDetail }>("/app/workorder/detail", {
+		params,
+	});
 }
 
 /**
@@ -68,7 +68,7 @@ export function getWorkOrderDetail(params: { orderId: string }) {
  * @returns 创建结果
  */
 export function createWorkOrder(data: CreateWorkOrderParams) {
-  return http.Post<{ orderId: string }>('/app/workorder/create', data)
+	return http.Post<{ orderId: string }>("/app/workorder/create", data);
 }
 
 /**
@@ -77,7 +77,7 @@ export function createWorkOrder(data: CreateWorkOrderParams) {
  * @returns 更新结果
  */
 export function updateWorkOrder(data: UpdateWorkOrderParams) {
-  return http.Post<{ success: boolean }>('/app/workorder/update', data)
+	return http.Post<{ success: boolean }>("/app/workorder/update", data);
 }
 
 /**
@@ -86,7 +86,7 @@ export function updateWorkOrder(data: UpdateWorkOrderParams) {
  * @returns 操作结果
  */
 export function startWorkOrder(data: { orderId: string }) {
-  return http.Post<{ success: boolean }>('/app/workorder/start', data)
+	return http.Post<{ success: boolean }>("/app/workorder/start", data);
 }
 
 /**
@@ -95,7 +95,7 @@ export function startWorkOrder(data: { orderId: string }) {
  * @returns 完成结果
  */
 export function completeWorkOrder(data: CompleteWorkOrderParams) {
-  return http.Post<{ success: boolean }>('/app/workorder/complete', data)
+	return http.Post<{ success: boolean }>("/app/workorder/complete", data);
 }
 
 /**
@@ -104,7 +104,7 @@ export function completeWorkOrder(data: CompleteWorkOrderParams) {
  * @returns 审核结果
  */
 export function auditWorkOrder(data: AuditWorkOrderParams) {
-  return http.Post<{ success: boolean }>('/app/workorder/audit', data)
+	return http.Post<{ success: boolean }>("/app/workorder/audit", data);
 }
 
 /**
@@ -112,8 +112,8 @@ export function auditWorkOrder(data: AuditWorkOrderParams) {
  * @param data 请求参数
  * @returns 操作结果
  */
-export function cancelWorkOrder(data: { orderId: string, reason?: string }) {
-  return http.Post<{ success: boolean }>('/app/workorder/cancel', data)
+export function cancelWorkOrder(data: { orderId: string; reason?: string }) {
+	return http.Post<{ success: boolean }>("/app/workorder/cancel", data);
 }
 
 /**
@@ -121,14 +121,10 @@ export function cancelWorkOrder(data: { orderId: string, reason?: string }) {
  * @param params 查询参数
  * @returns 任务列表
  */
-export function getWorkTaskList(params: {
-  workId: string
-  page: number
-  row: number
-}) {
-  return http.Get<PaginationResponse<WorkTask>>('/app/workorder/task/list', {
-    params,
-  })
+export function getWorkTaskList(params: { workId: string; page: number; row: number }) {
+	return http.Get<PaginationResponse<WorkTask>>("/app/workorder/task/list", {
+		params,
+	});
 }
 
 /**
@@ -136,13 +132,10 @@ export function getWorkTaskList(params: {
  * @param params 查询参数
  * @returns 任务项列表
  */
-export function getWorkTaskItems(params: {
-  workId: string
-  states?: string
-}) {
-  return http.Get<PaginationResponse<WorkTaskItem>>('/app/workorder/task/items', {
-    params,
-  })
+export function getWorkTaskItems(params: { workId: string; states?: string }) {
+	return http.Get<PaginationResponse<WorkTaskItem>>("/app/workorder/task/items", {
+		params,
+	});
 }
 
 /**
@@ -151,11 +144,11 @@ export function getWorkTaskItems(params: {
  * @returns 操作结果
  */
 export function finishWorkCopy(data: {
-  copyId: string
-  itemId: string
-  score: number
-  deductionMoney: number
-  deductionReason: string
+	copyId: string;
+	itemId: string;
+	score: number;
+	deductionMoney: number;
+	deductionReason: string;
 }) {
-  return http.Post<{ success: boolean }>('/app/workorder/copy/finish', data)
+	return http.Post<{ success: boolean }>("/app/workorder/copy/finish", data);
 }

@@ -744,7 +744,7 @@ const rules = useZodRules(insertDictionarySchema);
 - **目标**：迁移 `Dictionary` (字典) 模块。这是一个独立性强、业务简单的 CRUD 模块，非常适合作为试验田。
 - **任务**：
   1.  创建 `dictionary/schema.ts`。
-  2.  实施"影子导出"(`export type DictionaryItem = Dictionary`)。
+  2.  实施"影子导出 "(`export type DictionaryItem = Dictionary`)。
   3.  [v2.0 更新] 重写 Dictionary 的 4 个 API，确保使用 JsonVO 类型注解。
   4.  在前端页面验证，确保无红屏报错。
 

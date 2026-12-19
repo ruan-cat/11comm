@@ -31,23 +31,23 @@ export const tableData: UserListItem[] = Array.from({ length: 10 }, (_, i) => ({
 
 ### 2. 字段对齐规范 [CRITICAL]
 
-`test-data.ts`中的数据字段**必须**与对应页面的配置完全匹配：
+`test-data.ts` 中的数据字段**必须**与对应页面的配置完全匹配：
 
 - **列表配置**：与 `index.vue` 中的 `columns` 配置一致
 - **搜索配置**：与 `index.vue` 中的搜索表单字段一致
 
 #### 字段对齐检查清单
 
-在创建或修改`test-data.ts`时，请确认：
+在创建或修改 `test-data.ts` 时，请确认：
 
-- [ ] 所有`columns`中使用的`prop`在数据中都有对应字段
+- [ ] 所有 `columns` 中使用的 `prop` 在数据中都有对应字段
 - [ ] 搜索表单中的筛选字段在数据中都存在
 - [ ] 数据中的字段类型与类型定义 (`@01s-11comm/type`) 一致
-- [ ] 枚举值与定义的`options`选项匹配
+- [ ] 枚举值与定义的 `options` 选项匹配
 
 ### 3. 下拉选项导出规范
 
-下拉选项**必须**从同一文件导出，并使用`OptionsType`类型：
+下拉选项**必须**从同一文件导出，并使用 `OptionsType` 类型：
 
 ```typescript
 import type { UserListItem, OptionsType } from "@01s-11comm/type";
@@ -74,17 +74,17 @@ Mock 数据**必须**包含足够的数据行以演示分页功能：
 
 #### 为什么是 35 行？
 
-- 默认`pageSize = 10`
+- 默认 `pageSize = 10`
 - 35 行数据可以展示 4 页 （10 + 10 + 10 + 5）
 - 足以测试"首页"、"上一页"、"下一页"、"末页"等分页功能
 
 ## make-list-page 约束
 
-当使用`.claude/agents/make-list-page.md`代理生成列表页时，**必须**确保生成的`test-data.ts`满足以下约束：
+当使用 `.claude/agents/make-list-page.md` 代理生成列表页时，**必须**确保生成的 `test-data.ts` 满足以下约束：
 
-1.  `tableData`使用字面量数组定义
+1.  `tableData` 使用字面量数组定义
 2.  字段与列表/搜索配置完全一致
-3.  下拉选项使用`OptionsType`并集中在同一文件
+3.  下拉选项使用 `OptionsType` 并集中在同一文件
 4.  数据量覆盖典型分页演示（约 35 条）
 
 ## 完整示例
@@ -156,15 +156,15 @@ export const tableData = Array.from({ length: 50 }, (_, i) =>  ({ id: i + 1, ...
 
 ### 错误 2：字段不匹配
 
-**问题**：列表中使用`prop="userName"`，但数据中是`username`。
+**问题**：列表中使用 `prop="userName"`，但数据中是 `username`。
 
 **修复**：统一字段命名，确保大小写和拼写一致。
 
 ### 错误 3：选项未导出
 
-**问题**：在 Vue 组件中重新定义了`statusOptions`。
+**问题**：在 Vue 组件中重新定义了 `statusOptions`。
 
-**修复**：从`test-data.ts`导出并导入使用。
+**修复**：从 `test-data.ts` 导出并导入使用。
 
 ### 错误 4：数据量不足
 

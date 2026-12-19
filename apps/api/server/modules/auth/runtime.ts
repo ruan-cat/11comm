@@ -5,10 +5,7 @@ import {
 	resolveProcessEnv,
 	type RuntimeEnvRecord,
 } from "../../shared/runtime/env";
-import {
-	DEFAULT_ACCESS_TOKEN_TTL_SECONDS,
-	DEFAULT_REFRESH_TOKEN_TTL_SECONDS,
-} from "./types";
+import { DEFAULT_ACCESS_TOKEN_TTL_SECONDS, DEFAULT_REFRESH_TOKEN_TTL_SECONDS } from "./types";
 
 interface AuthRuntimeConfigSource {
 	wechat?: {

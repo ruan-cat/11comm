@@ -85,7 +85,7 @@
 3. 新建一个干净的，独立的 agent team 子代理团队。子代理团队成员至少要包括以下几个成员：
    - 探索子代理成员。专门用于探索项目代码，
    - 编辑子代理成员。专门用于编辑代码。如果需要修改的代码数量很多，请你新建多个并行运行的编辑子代理来完成任务。
-   - 检查复核子代理成员。专门用于检查完成效果，检查是否按照文档或者是用户的要求完成任务。如果没有完成、完成缺漏、完成质量差。就通知主代理，去新建新的`编辑子代理成员`来继续完成修改，直到完成。
+   - 检查复核子代理成员。专门用于检查完成效果，检查是否按照文档或者是用户的要求完成任务。如果没有完成、完成缺漏、完成质量差。就通知主代理，去新建新的 `编辑子代理成员` 来继续完成修改，直到完成。
 4. 如果你仍旧在处理同一个任务，请你在现成的 agent team 子代理团队内继续新建、新增 agent team 成员。
 5. 及时关闭掉已经完成任务的 agent team 子代理成员。优雅的关闭掉子代理成员。
 
@@ -120,7 +120,7 @@
 有效的更改仅仅只有一些 markdown 文档，和 vitest 测试用例。
 
 1. 怀疑 task.md 任务目标本身失衡： 我很怀疑你的 `openspec\changes\migrate-superpowers-docs-to-openspec-longtask\tasks.md` 是不是本身设计的有问题啊？没有充分体现出我要实现 admin、app 迁移内置 nitro 接口到独立 api 项目的任务呢？是任务目标都不对么？失衡了么？
-2. 怀疑没有 task.md 任务细粒度划分机制： 我很怀疑你吗没有完整的 task.md 任务逐步新增的机制。我看到你在 `openspec\changes\migrate-superpowers-docs-to-openspec-longtask` 目录内增加了好多 markdown 文档，我很怀疑，按照 openspec 的一些列 skills 引导，这些任务细粒度的迁移内容，不应该存储到 task.md 内成为细粒度的`子任务项`么？
+2. 怀疑没有 task.md 任务细粒度划分机制： 我很怀疑你吗没有完整的 task.md 任务逐步新增的机制。我看到你在 `openspec\changes\migrate-superpowers-docs-to-openspec-longtask` 目录内增加了好多 markdown 文档，我很怀疑，按照 openspec 的一些列 skills 引导，这些任务细粒度的迁移内容，不应该存储到 task.md 内成为细粒度的 `子任务项` 么？
 3. 你这边一直都是在调研迁移的完整度么？还是说你到现在都没办法确定清楚 admin 和 app 全部接口的迁移程度和可用程度么？你这 16 小时都在确定和验证么？
 
 请你认真看看 do-long-task、和 openspec 系列的 skills，结合你的修改内容，给我一个合适的答复。我对你接近 16 个小时的产出成果很不满。
@@ -131,7 +131,7 @@
 
 ### 02
 
-1. 因此，根据报告 `docs\reports\2026-05-21-openspec-longtask-pause-review.md` 的说明，我们的`openspec\changes\migrate-superpowers-docs-to-openspec-longtask\tasks.md` 任务文件，存在明显的任务权重失衡的问题。探索，排查，验证，补充证据的子任务太多了，这导致无法完成真实有效的 nitro 接口迁移推进。请你适当的缩减，合并，调整关于这些探索验证的子任务权重。尽快将真实的 nitro 迁移改造任务，调整其优先级。
+1. 因此，根据报告 `docs\reports\2026-05-21-openspec-longtask-pause-review.md` 的说明，我们的 `openspec\changes\migrate-superpowers-docs-to-openspec-longtask\tasks.md` 任务文件，存在明显的任务权重失衡的问题。探索，排查，验证，补充证据的子任务太多了，这导致无法完成真实有效的 nitro 接口迁移推进。请你适当的缩减，合并，调整关于这些探索验证的子任务权重。尽快将真实的 nitro 迁移改造任务，调整其优先级。
 
 2. 根据报告要求，我要求你同时扫描全局的 `do-long-task` 和 `openspec` 这两款全局技能，对 `do-long-task` 增加需要协作的全局技能 `openspec` 。对 `openspec` 和 `do-long-task` 两款技能增加动态增加补全 task.md 任务进度的机制。
    - 注意，我不允许你直接修改全局文件，而是看 `D:\code\ruan-cat\monorepo\ai-plugins` 目录提供的技能，阅读技能，理解技能，然后在本项目的 docs\reports 内给出一个增强 `openspec` 和 `do-long-task` 两款技能的实施文档。我会按照其他的 AI 按照文档，增强 `openspec` 和 `do-long-task` 这两款技能。最后确保这两个技能未来拥有动态 task.md 任务增加能力。
@@ -268,8 +268,8 @@ admin 项目能不能不使用 vite-plugin-vercel 插件？因为 .vercel/output
 ---
 
 更新文档
-apps\admin\README.md 文档写的不对。关于`项目部署（Phase7）`这个章节的内容，很多东西讲的不对。
-严格看看 `🐞 fix(turbo,config,package.json,admin)!: 修复admin项目在vercel部署失败的故障，避免强依赖具体的vercel.json文件。` 这个 git commit 提交的做法，认真的根据这个具体的提交写法和修复内容，去重写，改写`apps\admin\README.md`文档的部署部分，把东西写对！
+apps\admin\README.md 文档写的不对。关于 `项目部署（Phase7）` 这个章节的内容，很多东西讲的不对。
+严格看看 `🐞 fix(turbo,config,package.json,admin)!: 修复admin项目在vercel部署失败的故障，避免强依赖具体的vercel.json文件。` 这个 git commit 提交的做法，认真的根据这个具体的提交写法和修复内容，去重写，改写 `apps\admin\README.md` 文档的部署部分，把东西写对！
 
 ## 07 <!-- 已完成，基本认定完成了全部的任务 ZCode 正在做 --> 做好生产环境的代码评测
 

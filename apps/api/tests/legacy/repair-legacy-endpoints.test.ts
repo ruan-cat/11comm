@@ -5,9 +5,7 @@ import {
 	dispatchEndpoint,
 	findEndpointDefinition,
 } from "../../server/shared/runtime/endpoint-registry";
-import {
-	repairLegacyEndpointDefinitions,
-} from "../../server/modules/repair/legacy-endpoints";
+import { repairLegacyEndpointDefinitions } from "../../server/modules/repair/legacy-endpoints";
 import { runtimeEndpointDefinitions } from "../../server/shared/runtime/runtime-endpoints";
 
 describe("repair legacy endpoints wave4a", () => {
@@ -471,7 +469,9 @@ describe("repair legacy endpoints wave4a", () => {
 			code: 0,
 			data: { ownerRepairs: expect.any(Array), total: expect.any(Number) },
 		});
-		expect(staffRepairsWithStatus.data.ownerRepairs.every((item: { statusCd: string }) => item.statusCd === "10004")).toBe(true);
+		expect(
+			staffRepairsWithStatus.data.ownerRepairs.every((item: { statusCd: string }) => item.statusCd === "10004"),
+		).toBe(true);
 
 		const finishRepairs = await dispatchEndpoint(registry, {
 			method: "GET",

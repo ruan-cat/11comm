@@ -44,24 +44,24 @@ export function createWechatCode2SessionClient(
 				throw new AuthError("微信登录校验失败", 401);
 			}
 
-				const payload = (await response.json()) as Record<string, unknown>;
-				const errcode = Number(payload.errcode || 0);
-				if (errcode !== 0) {
-					throw createCode2SessionError(errcode);
-				}
+			const payload = (await response.json()) as Record<string, unknown>;
+			const errcode = Number(payload.errcode || 0);
+			if (errcode !== 0) {
+				throw createCode2SessionError(errcode);
+			}
 
-				const openid = typeof payload.openid === "string" ? payload.openid.trim() : "";
-				if (!openid) {
-					throw new AuthError("微信登录校验失败", 401);
-				}
+			const openid = typeof payload.openid === "string" ? payload.openid.trim() : "";
+			if (!openid) {
+				throw new AuthError("微信登录校验失败", 401);
+			}
 
 			return {
 				openid,
 				unionid: typeof payload.unionid === "string" ? payload.unionid : undefined,
 			};
 		},
-		};
-	}
+	};
+}
 
 function createCode2SessionError(errcode: number): AuthError {
 	if (errcode === -1) {

@@ -96,16 +96,16 @@
 
 - [x] [任务源闸门] 本块已作为“旧三文档语义转写二次复核”的唯一 OpenSpec 任务落点；探索、编辑、复核成员的临时报告只能作为输入，必须合并回 `tasks.md`、`agent-progress.md`、`agent-findings.md`、`design.md` 或 `specs/**` 后才可作为接力事实。
 - [x] [探索产物] 探索成员 A/B/C 已按旧总设计、旧 endpoint 状态矩阵、旧 batch 执行计划分别输出逐文档、逐章节、逐落点核对结论，并指出 Phase5/Phase6、动态 mock、Batch7a、retirement ledger、admin/app 收费缴费边界等缺口；缺口已交由编辑成员收敛，未写成运行时迁移完成。
-- [x] [编辑产物-D] 编辑子代理 D 已在 `legacy-superpowers-content-transcription/spec.md` 补强语义覆盖闸门：要求逐文档、逐章节、逐落点复核，且旧文件名只能作为历史来源说明，不能作为执行入口；同时在本任务源、`agent-progress.md`、`agent-findings.md` 和稳定索引记录本轮二次复核边界。
-- [x] [编辑产物-F] 编辑子代理 F 已按复核成员 E 的不通过结论补旧语义：Phase5 `L0-L4` 与 `houseCharge` 历史样板、Phase6 shadow/proxy/fallback 顺序、动态 mock 增量同步、Batch7a 历史证据口径、retirement ledger 物化维护方式、admin 收费缴费与 app 缴费 legacy 双端边界；本项只代表 OpenSpec 文档补强，不代表 runtime 迁移、生产 DB_READY、shadow-off/fallback 或旧服务退役完成。
-- [x] [复核产物-G] 复核成员 G 已独立检查旧三文档章节 canonical 落点、旧文件执行入口残留、`agent-progress.md`/`agent-findings.md` 非任务源边界、以及文档载体转写未被误判为 runtime 迁移完成；结论为通过，无必须修复项。
+- [x] [编辑产物 -D] 编辑子代理 D 已在 `legacy-superpowers-content-transcription/spec.md` 补强语义覆盖闸门：要求逐文档、逐章节、逐落点复核，且旧文件名只能作为历史来源说明，不能作为执行入口；同时在本任务源、`agent-progress.md`、`agent-findings.md` 和稳定索引记录本轮二次复核边界。
+- [x] [编辑产物 -F] 编辑子代理 F 已按复核成员 E 的不通过结论补旧语义：Phase5 `L0-L4` 与 `houseCharge` 历史样板、Phase6 shadow/proxy/fallback 顺序、动态 mock 增量同步、Batch7a 历史证据口径、retirement ledger 物化维护方式、admin 收费缴费与 app 缴费 legacy 双端边界；本项只代表 OpenSpec 文档补强，不代表 runtime 迁移、生产 DB_READY、shadow-off/fallback 或旧服务退役完成。
+- [x] [复核产物 -G] 复核成员 G 已独立检查旧三文档章节 canonical 落点、旧文件执行入口残留、`agent-progress.md`/`agent-findings.md` 非任务源边界、以及文档载体转写未被误判为 runtime 迁移完成；结论为通过，无必须修复项。
 - [x] [收敛] 主代理已汇总探索、编辑、复核结论，并只勾选已被证据支持的二次复核项；本块收敛只代表旧三文档格式与语义迁移补强完成，不代表 Phase7 runtime 迁移、生产 DB_READY、真实库样本、shadow-off/fallback 或旧服务退役完成。
 
 ## 1AC. 旧内容转写的第三轮反向审计
 
-- [x] [探索产物-H/I/J] 第三轮探索成员 H/I/J 已分别从 git 历史读取旧总设计、旧 endpoint 状态矩阵和旧 batch 执行计划本体，执行反向章节审计；三路结论均为 PASS，无必须补写缺口，只提出 Phase4+ 示例、单一汇总报告软约束、`do-long-task checkpoint` 术语和 Batch0-8 搜索索引等建议级补强。
-- [x] [编辑产物-K] 编辑成员 K 已按建议级缺口做最小 OpenSpec 补强：Phase4+ `repair/resource/parking`、`charge-machine/open-door`、`machine-record` 示例边界，约 3500 行单一汇总报告软约束，`do-long-task checkpoint` 接力术语，以及 Batch0-8 到当前 backlog 的搜索索引；本项不代表 runtime 迁移、生产 DB_READY、真实库样本、shadow-off/fallback 或旧服务退役完成。
-- [x] [复核产物-L] 复核成员 L 已独立检查 K 的改动范围、四个建议点落点、任务源纪律和 no-go 边界，结论为 PASS；K 的增量只落在允许的 OpenSpec 文档和接力记录内，未新增平行任务树。
+- [x] [探索产物 -H/I/J] 第三轮探索成员 H/I/J 已分别从 git 历史读取旧总设计、旧 endpoint 状态矩阵和旧 batch 执行计划本体，执行反向章节审计；三路结论均为 PASS，无必须补写缺口，只提出 Phase4+ 示例、单一汇总报告软约束、`do-long-task checkpoint` 术语和 Batch0-8 搜索索引等建议级补强。
+- [x] [编辑产物 -K] 编辑成员 K 已按建议级缺口做最小 OpenSpec 补强：Phase4+ `repair/resource/parking`、`charge-machine/open-door`、`machine-record` 示例边界，约 3500 行单一汇总报告软约束，`do-long-task checkpoint` 接力术语，以及 Batch0-8 到当前 backlog 的搜索索引；本项不代表 runtime 迁移、生产 DB_READY、真实库样本、shadow-off/fallback 或旧服务退役完成。
+- [x] [复核产物 -L] 复核成员 L 已独立检查 K 的改动范围、四个建议点落点、任务源纪律和 no-go 边界，结论为 PASS；K 的增量只落在允许的 OpenSpec 文档和接力记录内，未新增平行任务树。
 - [x] [校验] 第三轮收敛后已运行 `openspec validate migrate-superpowers-docs-to-openspec-longtask --strict`、`git diff --check -- openspec/changes/migrate-superpowers-docs-to-openspec-longtask docs/superpowers/phase7-openspec-migration-index.md`、`openspec list --json` 和旧文件名引用扫描；旧文件名仍只作为 provenance/index 出现。
 
 ## 1A. 规范到任务追踪与任务源治理
@@ -194,7 +194,7 @@ Task 132 no-go: 不得用总结文字覆盖缺口；不得口头豁免证据；�
 
 - [x] [校验] 每个批次结束前至少运行与本批相关的 OpenSpec strict 校验、包级测试/typecheck、`git diff --check` 或记录不可运行原因；失败不得勾选完成。证据：本项已在下方固化为后续 batch 结束校验最小契约，并在 `agent-progress.md` 记录 task133 checkpoint、在 `agent-findings.md` 记录 task133 no-go；本轮只修改 OpenSpec 文档，未新增报告或 artifact，未修改运行时代码，不代表任何 endpoint runtime 迁移、生产 `DB_READY`、真实库样本、shadow-off/fallback、写入闭环或旧服务退役完成。
 
-Task 133 batch verification contract: 每个批次结束前 MUST 运行并记录与本批相关的 OpenSpec strict、`git diff --check`、包级测试/typecheck、Vitest、HTTP gate、browser/API evidence 中适用项，或明确记录不可运行/不适用原因。文档-only 批次至少需要 `openspec validate <change> --strict` 和 `git diff --check`；涉及 staged 变更风险时还必须运行 `git diff --cached --check`。runtime 批次 MUST 根据修改范围运行对应包级测试/typecheck/contract/manifest/HTTP gate，必要时把 browser evidence、DB_READY、真实库样本、写入读回回滚和 retirement evidence 分层记录，不能互相替代。
+Task 133 batch verification contract: 每个批次结束前 MUST 运行并记录与本批相关的 OpenSpec strict、`git diff --check`、包级测试/typecheck、Vitest、HTTP gate、browser/API evidence 中适用项，或明确记录不可运行/不适用原因。文档 -only 批次至少需要 `openspec validate <change> --strict` 和 `git diff --check`；涉及 staged 变更风险时还必须运行 `git diff --cached --check`。runtime 批次 MUST 根据修改范围运行对应包级测试/typecheck/contract/manifest/HTTP gate，必要时把 browser evidence、DB_READY、真实库样本、写入读回回滚和 retirement evidence 分层记录，不能互相替代。
 
 Task 133 failure handling contract: 任一 required check 失败时，不得勾选对应批次或 endpoint 完成；必须在 `agent-progress.md` 记录失败命令、失败摘要、适用范围和未运行项原因，并在 `agent-findings.md` 记录阻断原因、影响范围、剩余风险和下一步。失败批次 MUST 按 task132 退回对应 endpoint 或新建后续编辑切片，并保持未完成、partial、blocked、unknown-needs-triage 或 keep-source，直到 required check 和证据补齐。
 

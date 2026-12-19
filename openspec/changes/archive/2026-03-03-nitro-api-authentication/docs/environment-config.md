@@ -13,15 +13,17 @@
 ### 1.2 OAuth 配置（可选）
 
 **GitHub OAuth：**
-| 环境变量 | 说明 |
-|----------|------|
-| `GITHUB_CLIENT_ID` | GitHub OAuth App Client ID |
+
+| 环境变量               | 说明                           |
+| ---------------------- | ------------------------------ |
+| `GITHUB_CLIENT_ID`     | GitHub OAuth App Client ID     |
 | `GITHUB_CLIENT_SECRET` | GitHub OAuth App Client Secret |
 
 **微信小程序 OAuth：**
-| 环境变量 | 说明 |
-|----------|------|
-| `WECHAT_MINI_PROGRAM_APPID` | 微信小程序 AppID |
+
+| 环境变量                     | 说明                 |
+| ---------------------------- | -------------------- |
+| `WECHAT_MINI_PROGRAM_APPID`  | 微信小程序 AppID     |
 | `WECHAT_MINI_PROGRAM_SECRET` | 微信小程序 AppSecret |
 
 ## 2. 开发环境配置

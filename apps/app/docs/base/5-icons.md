@@ -55,7 +55,7 @@
 
 > 注意，经过检测这 `3个UI库Icons` 都不支持使用 `UnoCSS` 改变大小（优先级低被覆盖），必须使用 `size` 属性来设置大小才有效果（行内样式优先于 css 样式）。
 >
-> 另外，经过检测，都支持动态 `iconName`和动态 `color` ! 即下面这样的写法是生效的：
+> 另外，经过检测，都支持动态 `iconName` 和动态 `color` ! 即下面这样的写法是生效的：
 
 ```ts
 const iconName = ref<string>("contact");
@@ -150,9 +150,9 @@ onLoad(() => {
 
 `iconfont` 同样有海量免费的图标，同时支持上传自己的图标。公司项目通常会有自己的图标，由专业的 `UI设计师` 设计，这时通常会使用 `iconfont` 方式使用图标。
 
-- 1. 打开`阿里巴巴矢量图标库 iconfont`，地址：[https://www.iconfont.cn/](https://www.iconfont.cn/)，并登录。
+- 1. 打开 `阿里巴巴矢量图标库 iconfont`，地址：[https://www.iconfont.cn/](https://www.iconfont.cn/)，并登录。
 - 2. 寻找需要的图标，加入项目，也可以上传自己的图标。
-- 3. 图标方式选择 `Font class`，`项目设置` 勾选上 `base64`，否则`非H5端` 不支持，然后点击生成链接。
+- 3. 图标方式选择 `Font class`，`项目设置` 勾选上 `base64`，否则 `非H5端` 不支持，然后点击生成链接。
 
 ![alt text](./assets/5-9.png)
 ![alt text](./assets/5-10.png)

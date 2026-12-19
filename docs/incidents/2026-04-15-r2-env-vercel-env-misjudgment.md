@@ -10,7 +10,7 @@ Cloudflare R2 并不是 Vercel 内建托管存储，本项目使用的是 Cloudf
 
 ## 3. 关键误导点
 
-看到部署平台是 Vercel，容易把"在 Vercel 上运行"误解成"Vercel 会自动知道 Cloudflare R2 的 bucket、endpoint、access key"。
+看到部署平台是 Vercel，容易把"在 Vercel 上运行"误解成 "Vercel 会自动知道 Cloudflare R2 的 bucket、endpoint、access key"。
 
 ## 4. 有效修复
 
@@ -22,4 +22,4 @@ Cloudflare R2 并不是 Vercel 内建托管存储，本项目使用的是 Cloudf
 
 ## 6. 后续约束
 
-以后再提到"Vercel 里如何获取 Cloudflare R2 信息"，默认答案应该是"从项目自定义环境变量读取"，不要写成仿佛 Vercel 平台会自动提供。
+以后再提到 "Vercel 里如何获取 Cloudflare R2 信息"，默认答案应该是"从项目自定义环境变量读取"，不要写成仿佛 Vercel 平台会自动提供。

@@ -2,7 +2,7 @@
 
 ## 概述
 
-GlobalLoading 是基于 `wot-design-uni` 的 `wd-toast` 组件封装的全局加载组件，可以结合`axios`、`alova`等请求库使用，显示加载状态，通过 Pinia 状态管理实现全局调用，用于显示数据加载、操作处理等场景的等待状态。
+GlobalLoading 是基于 `wot-design-uni` 的 `wd-toast` 组件封装的全局加载组件，可以结合 `axios`、`alova` 等请求库使用，显示加载状态，通过 Pinia 状态管理实现全局调用，用于显示数据加载、操作处理等场景的等待状态。
 
 ## 组件特性
 
@@ -95,7 +95,7 @@ loading.close();
 | -------- | ------- | --------- | --------------------------------------- |
 | msg      | string  | -         | 加载提示文本                            |
 | iconName | string  | 'loading' | 图标名称（固定为 loading）              |
-| duration | number  | 0         | 持续时间(ms)，0 表示不自动关闭          |
+| duration | number  | 0         | 持续时间 (ms)，0 表示不自动关闭         |
 | cover    | boolean | true      | 是否显示遮罩层                          |
 | position | string  | 'middle'  | 显示位置：'top' \| 'middle' \| 'bottom' |
 | show     | boolean | -         | 是否显示（内部使用）                    |

@@ -833,7 +833,7 @@ No-go：不得把本轮文档和任务结构调整写成 runtime 迁移、`DB_RE
 
 ## 任务 133 禁止误判发现
 
-2026-05-20：task133 只固化每批结束前的验证门禁，不是 runtime 迁移证据。后续每个批次必须运行与本批相关的 OpenSpec strict、`git diff --check`、包级测试/typecheck、Vitest、HTTP gate、browser/API evidence 中适用项，或明确记录不可运行/不适用原因；文档-only 批次至少需要 OpenSpec strict 和 diff check，runtime 批次必须按修改范围补包级测试/typecheck、contract/manifest/HTTP gate，并按适用性分层记录 browser evidence、DB_READY、真实库样本、写入回滚和 retirement gate。不得只跑无关命令冒充验证；不得用单一测试替代 browser evidence、DB_READY、真实库样本、写入回滚或 retirement gate；不得全局安装工具或依赖全局 turbo；不得把不可运行原因留空；不得把失败批次写成完成。任一 required check 失败时必须在 `agent-progress.md` 记录失败命令/摘要，在本文件记录阻断原因、影响范围和下一步，并按 task132 退回或新建编辑切片。
+2026-05-20：task133 只固化每批结束前的验证门禁，不是 runtime 迁移证据。后续每个批次必须运行与本批相关的 OpenSpec strict、`git diff --check`、包级测试/typecheck、Vitest、HTTP gate、browser/API evidence 中适用项，或明确记录不可运行/不适用原因；文档 -only 批次至少需要 OpenSpec strict 和 diff check，runtime 批次必须按修改范围补包级测试/typecheck、contract/manifest/HTTP gate，并按适用性分层记录 browser evidence、DB_READY、真实库样本、写入回滚和 retirement gate。不得只跑无关命令冒充验证；不得用单一测试替代 browser evidence、DB_READY、真实库样本、写入回滚或 retirement gate；不得全局安装工具或依赖全局 turbo；不得把不可运行原因留空；不得把失败批次写成完成。任一 required check 失败时必须在 `agent-progress.md` 记录失败命令/摘要，在本文件记录阻断原因、影响范围和下一步，并按 task132 退回或新建编辑切片。
 
 ## 任务 76 Contract-Manage 列表覆盖发现
 

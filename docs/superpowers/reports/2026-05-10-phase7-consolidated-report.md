@@ -788,7 +788,7 @@ property-manage/report-manage/statement-expenses/list.post.ts
 
 #### 特殊关注：`/callComponent/**` 和 `/app/floor.queryFloors`
 
-**状态：Batch 1 已补 `/callComponent/**`Nitro compat/guard；Batch 2 已补`/app/floor.queryFloors`与`/app/floor.queryFloorDetail` 的 apps/api legacy-compatible handler，但 floor 仍不是 DB-ready。\*\*
+**状态：Batch 1 已补 `/callComponent/**`Nitro compat/guard；Batch 2 已补 `/app/floor.queryFloors` 与 `/app/floor.queryFloorDetail` 的 apps/api legacy-compatible handler，但 floor 仍不是 DB-ready。\*\*
 
 - `legacy-fallback.ts` 明确将 `/app/` 和 `/callComponent/` 路径识别为 legacy fallback 路径
 - 当 Nitro 端点 registry 匹配失败时，流量会被代理到 `PHASE7_LEGACY_APP_FALLBACK_BASE_URL`

@@ -25,7 +25,7 @@
 
 ## 常用的原子类
 
-- 宽高内外边距： `w-2`, `h-4`, `px-6`, `mt-8`等
+- 宽高内外边距： `w-2`, `h-4`, `px-6`, `mt-8` 等
 - 前景色背景色：`text-green-400`, `bg-green-500`
 - border: `border-2`, `border-solid`, `border-green-600`, `b-r-2` (注意 `border` = `border-1`，就是说边框 `1px` 时，一般简写为 `border` )
 - border-radius: `rounded-full`, `rounded-6`, `rounded-sm` (不是 `br-10`, 也不是 `b-r-10`)
@@ -137,12 +137,12 @@ export default defineConfig({
 
 ### UnoCSS presets
 
-主要有 `4`个：
+主要有 `4` 个：
 
 - `presetUno` —— `UnoCSS` 默认的预设，`H5端` 适用，`非H5端` 不支持，代码已经作区别处理。
 - `presetApplet` 小程序预设，因为默认 `Unocss 预设` 是针对 `WEB` 的，如果不加以处理，会报错，比如小程序不支持 `*`， 没有 `body` 等。该预设同样对 `APP` 生效。
 - `presetIcons`，专门使用 `UnoCSS Icons` 的，需要搭配图标库使用，eg: `@iconify-json/carbon`, 代码编写如 `<button class="i-carbon-sun dark:i-carbon-moon" />`
-- `presetLegacyCompat` 针对低端 `APP` 不认识新的函数颜色的兼容性预设，可以将颜色函数 `rgb()和hsl()` 里面空格分隔转换为逗号分隔，更好的兼容性`APP`端，example：
+- `presetLegacyCompat` 针对低端 `APP` 不认识新的函数颜色的兼容性预设，可以将颜色函数 `rgb()和hsl()` 里面空格分隔转换为逗号分隔，更好的兼容性 `APP` 端，example：
   > `rgb(255 0 0)` -> `rgb(255, 0, 0)`
   >
   > `rgba(255 0 0 / 0.5)` -> `rgba(255, 0, 0, 0.5)`

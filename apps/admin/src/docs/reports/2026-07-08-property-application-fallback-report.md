@@ -13,14 +13,14 @@
 
 ## 已收口端点清单
 
-| URL | 方法 | 分类 | 行为 |
-| :--- | :--- | :--- | :--- |
-| `/app/applyRoomDiscount/queryApplyRoomDiscount` | GET/POST | 只读 exact | 返回 deterministic compat seed 列表/详情；支持 `ardId` 查详情；不修改内存态 |
+| URL                                                         | 方法     | 分类       | 行为                                                                                                        |
+| :---------------------------------------------------------- | :------- | :--------- | :---------------------------------------------------------------------------------------------------------- |
+| `/app/applyRoomDiscount/queryApplyRoomDiscount`             | GET/POST | 只读 exact | 返回 deterministic compat seed 列表/详情；支持 `ardId` 查详情；不修改内存态                                 |
 | `/app/applyRoomDiscountRecord/queryApplyRoomDiscountRecord` | GET/POST | 只读 exact | 返回 deterministic compat seed 跟踪记录列表；支持 `communityId`、`applicationId`、`roomId`、`roomName` 筛选 |
-| `/app/applyRoomDiscount/updateApplyRoomDiscount` | POST | guarded | 返回 `409 PHASE7_MUTATION_GUARDED`，不执行真实更新 |
-| `/app/applyRoomDiscount/updateReviewApplyRoomDiscount` | POST | guarded | 返回 `409 PHASE7_MUTATION_GUARDED`，不执行真实审核 |
-| `/app/applyRoomDiscountRecord/addApplyRoomDiscountRecord` | POST | guarded | 返回 `409 PHASE7_MUTATION_GUARDED`，不执行真实新增 |
-| `/app/applyRoomDiscountRecord/cutApplyRoomDiscountRecord` | POST | guarded | 返回 `409 PHASE7_MUTATION_GUARDED`，不执行真实删除 |
+| `/app/applyRoomDiscount/updateApplyRoomDiscount`            | POST     | guarded    | 返回 `409 PHASE7_MUTATION_GUARDED`，不执行真实更新                                                          |
+| `/app/applyRoomDiscount/updateReviewApplyRoomDiscount`      | POST     | guarded    | 返回 `409 PHASE7_MUTATION_GUARDED`，不执行真实审核                                                          |
+| `/app/applyRoomDiscountRecord/addApplyRoomDiscountRecord`   | POST     | guarded    | 返回 `409 PHASE7_MUTATION_GUARDED`，不执行真实新增                                                          |
+| `/app/applyRoomDiscountRecord/cutApplyRoomDiscountRecord`   | POST     | guarded    | 返回 `409 PHASE7_MUTATION_GUARDED`，不执行真实删除                                                          |
 
 ## 文件改动
 

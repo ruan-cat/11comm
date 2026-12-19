@@ -63,35 +63,35 @@
 
 当前 `tasks.md` 共 464 个顶层任务，已完成 437 个，未完成 27 个。未完成清单如下：
 
-| 行号 | 所属章节 | 任务标题/摘要 |
-|------|----------|---------------|
-| 1132 | 7A | `[dry-run] apps/admin/server` |
-| 1133 | 7A | `[候选] apps/admin/server/**` |
-| 1172 | 7B | `[dry-run] apps/app/server` |
-| 1173 | 7B | `[候选] apps/app/server/**` |
-| 1200 | 7C | `[新增] apps/api/server/modules/{activity,coupon,fee,inspection,item-release,maintenance,meter,oa-workflow,parking,profile,property-application,purchase,renovation,repair,resource,staff,visit,work-order}/**` |
-| 1201 | 7C | `[修改] apps/api/server/shared/runtime/runtime-endpoints.ts` |
-| 1204 | 7C | `[迁移] deterministic seed legacy adapters` |
-| 1205 | 7C | `[扩展] apps/api/server/db/readiness` |
-| 1206 | 7C | `[验证] RUN_PHASE7_DB_READINESS_CHECK=1` |
-| 1207 | 7C | `[验证] R2/upload 真实环境 drill` |
-| 1208 | 7C | `[验证] apps/api 包级测试` |
-| 1301 | 7D | `[核对] apps/admin/package.json、apps/app/package.json` |
-| 1302 | 7D | `[配置] apps/admin/.env.production 或 Vercel env` |
-| 1303 | 7D | `[配置] apps/app/.env.production 或 Vercel env` |
-| 1304 | 7D | `[验证] admin production Network` |
-| 1305 | 7D | `[验证] app production Network` |
-| 1306 | 7D | `[验证] shadow-off drill` |
-| 1307 | 7D | `[记录] .tmp/phase7-dev-browser/**、agent-progress.md、agent-findings.md` |
-| 1311 | 7E | `[dry-run] 隔离 worktree` |
-| 1312 | 7E | `[回滚] dry-run 回滚演练` |
-| 1313 | 7E | `[复核] 检查复核子代理` |
-| 1314 | 7E | `[删除] apps/admin/server/**` |
-| 1315 | 7E | `[删除] apps/app/server/**` |
-| 1316 | 7E | `[保护] D:\code\ruan-cat\01s-11comm-app` |
-| 1317 | 7E | `[验证] 最终 OpenSpec 校验` |
-| 1318 | 7E | `[记录] 最终 readiness 报告` |
-| 1319 | 7E | `[记录] Memorix` |
+| 行号 | 所属章节 | 任务标题/摘要                                                                                                                                                                                                   |
+| ---- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1132 | 7A       | `[dry-run] apps/admin/server`                                                                                                                                                                                   |
+| 1133 | 7A       | `[候选] apps/admin/server/**`                                                                                                                                                                                   |
+| 1172 | 7B       | `[dry-run] apps/app/server`                                                                                                                                                                                     |
+| 1173 | 7B       | `[候选] apps/app/server/**`                                                                                                                                                                                     |
+| 1200 | 7C       | `[新增] apps/api/server/modules/{activity,coupon,fee,inspection,item-release,maintenance,meter,oa-workflow,parking,profile,property-application,purchase,renovation,repair,resource,staff,visit,work-order}/**` |
+| 1201 | 7C       | `[修改] apps/api/server/shared/runtime/runtime-endpoints.ts`                                                                                                                                                    |
+| 1204 | 7C       | `[迁移] deterministic seed legacy adapters`                                                                                                                                                                     |
+| 1205 | 7C       | `[扩展] apps/api/server/db/readiness`                                                                                                                                                                           |
+| 1206 | 7C       | `[验证] RUN_PHASE7_DB_READINESS_CHECK=1`                                                                                                                                                                        |
+| 1207 | 7C       | `[验证] R2/upload 真实环境 drill`                                                                                                                                                                               |
+| 1208 | 7C       | `[验证] apps/api 包级测试`                                                                                                                                                                                      |
+| 1301 | 7D       | `[核对] apps/admin/package.json、apps/app/package.json`                                                                                                                                                         |
+| 1302 | 7D       | `[配置] apps/admin/.env.production 或 Vercel env`                                                                                                                                                               |
+| 1303 | 7D       | `[配置] apps/app/.env.production 或 Vercel env`                                                                                                                                                                 |
+| 1304 | 7D       | `[验证] admin production Network`                                                                                                                                                                               |
+| 1305 | 7D       | `[验证] app production Network`                                                                                                                                                                                 |
+| 1306 | 7D       | `[验证] shadow-off drill`                                                                                                                                                                                       |
+| 1307 | 7D       | `[记录] .tmp/phase7-dev-browser/**、agent-progress.md、agent-findings.md`                                                                                                                                       |
+| 1311 | 7E       | `[dry-run] 隔离 worktree`                                                                                                                                                                                       |
+| 1312 | 7E       | `[回滚] dry-run 回滚演练`                                                                                                                                                                                       |
+| 1313 | 7E       | `[复核] 检查复核子代理`                                                                                                                                                                                         |
+| 1314 | 7E       | `[删除] apps/admin/server/**`                                                                                                                                                                                   |
+| 1315 | 7E       | `[删除] apps/app/server/**`                                                                                                                                                                                     |
+| 1316 | 7E       | `[保护] D:\code\ruan-cat\01s-11comm-app`                                                                                                                                                                        |
+| 1317 | 7E       | `[验证] 最终 OpenSpec 校验`                                                                                                                                                                                     |
+| 1318 | 7E       | `[记录] 最终 readiness 报告`                                                                                                                                                                                    |
+| 1319 | 7E       | `[记录] Memorix`                                                                                                                                                                                                |
 
 ## 三、当前代码库实际状态
 

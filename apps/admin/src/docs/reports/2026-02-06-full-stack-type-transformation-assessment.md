@@ -33,7 +33,7 @@
 2.  **构建支持**：虽然目前由 `apps/admin` 的 Vite 负责编译，但 `apps/type` 需要确保其导出的代码在 Node.js (后端) 和 Browser (前端) 环境下均可运行。这意味着：
     - **严禁**在 schema 定义文件中引入 Node.js 专属模块（如 `fs`, `path`），或使用 `drizzle-orm/node-postgres` 等特定驱动。
     - **必须**只使用 `drizzle-orm/pg-core` 这种纯 SQL 逻辑层的包。
-3.  **目录结构维持**：必须严格遵循`CLAUDE.md`规定的**业务路径 (Business Path)**。
+3.  **目录结构维持**：必须严格遵循 `CLAUDE.md` 规定的**业务路径 (Business Path)**。
     - 不做：`src/db/schemas/...` (正如 Gemini 提案初版建议的那样，这是不符合规范的)
     - **要做**：`src/business/property-manage/expense-manage/schemas.ts` (将 Schema 下沉到具体的业务目录下)
 

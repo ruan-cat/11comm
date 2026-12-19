@@ -352,7 +352,7 @@ Step 10: 测试验证（15分钟）
 
 **任务内容**：
 
-- 定义 `{Page}ListItem` 接口（所有字段英文+JSDoc 注释）
+- 定义 `{Page}ListItem` 接口（所有字段英文 +JSDoc 注释）
 - 定义 `{Page}QueryParams` 接口（包含分页参数）
 - 定义相关枚举类型（如 Status、Type 等）
 - 导出 Options 常量（下拉选择用）

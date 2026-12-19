@@ -2,7 +2,7 @@
 
 ## 📖 工具介绍
 
-`use-goto-details-page` 是一个专门用于处理详情页跳转的组合式 API 工具。它与[详情页路由信息存储工具](../../store/modules/details-page-router-info.md)高度耦合，共同提供了完整的详情页路由管理解决方案。
+`use-goto-details-page` 是一个专门用于处理详情页跳转的组合式 API 工具。它与 [详情页路由信息存储工具](../../store/modules/details-page-router-info.md) 高度耦合，共同提供了完整的详情页路由管理解决方案。
 
 ### 设计思路
 
@@ -224,7 +224,7 @@ console.log("来源页面:", route.meta.activePath);
 
 ## 🔗 与存储工具的关系
 
-该工具与[详情页路由信息存储工具](../../store/modules/details-page-router-info.md)的协作关系：
+该工具与 [详情页路由信息存储工具](../../store/modules/details-page-router-info.md) 的协作关系：
 
 ```mermaid
 graph TB

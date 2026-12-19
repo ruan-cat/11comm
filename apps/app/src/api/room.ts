@@ -5,9 +5,9 @@
  * @fileoverview 提供房屋信息的查询接口，支持列表查询和详情查询
  */
 
-import type { PaginationResponse } from '@/types/api'
-import type { Room, RoomQueryParams } from '@/types/selector'
-import { http } from '@/http/alova'
+import type { PaginationResponse } from "@/types/api";
+import type { Room, RoomQueryParams } from "@/types/selector";
+import { http } from "@/http/alova";
 
 /** ==================== 查询接口 ==================== */
 
@@ -24,12 +24,12 @@ import { http } from '@/http/alova'
  * @example getRoomList({ floorId: 'F_COMM_001_001', unitId: 'U_001_01', page: 1, row: 10 })
  */
 export function getRoomList(params: RoomQueryParams) {
-  return http.Get<PaginationResponse<Room>>('/app/room.queryRooms', {
-    params,
-    meta: {
-      ignoreAuth: true,
-    },
-  })
+	return http.Get<PaginationResponse<Room>>("/app/room.queryRooms", {
+		params,
+		meta: {
+			ignoreAuth: true,
+		},
+	});
 }
 
 /**
@@ -40,12 +40,12 @@ export function getRoomList(params: RoomQueryParams) {
  * @example getRoomDetail({ roomId: 'R_001_01_01' })
  */
 export function getRoomDetail(params: { roomId: string }) {
-  return http.Get<Room>('/app/room.queryRoomDetail', {
-    params,
-    meta: {
-      ignoreAuth: true,
-    },
-  })
+	return http.Get<Room>("/app/room.queryRoomDetail", {
+		params,
+		meta: {
+			ignoreAuth: true,
+		},
+	});
 }
 
 /**
@@ -61,27 +61,27 @@ export function getRoomDetail(params: { roomId: string }) {
  * @example getRoomInfo({ page: 1, row: 1, communityId: 'COMM_001', floorNum: '1', unitNum: '1', roomNum: '101' })
  */
 export function getRoomInfo(params: {
-  page: number
-  row: number
-  communityId: string
-  floorNum?: string
-  unitNum?: string
-  roomNum?: string
+	page: number;
+	row: number;
+	communityId: string;
+	floorNum?: string;
+	unitNum?: string;
+	roomNum?: string;
 }) {
-  return http.Get<{
-    rooms: Array<{
-      roomId: string
-      floorNum?: string
-      unitNum?: string
-      roomNum?: string
-      builtUpArea?: string
-      ownerName?: string
-      link?: string
-    }>
-  }>('/app/room.queryRooms', {
-    params,
-    meta: {
-      ignoreAuth: true,
-    },
-  })
+	return http.Get<{
+		rooms: Array<{
+			roomId: string;
+			floorNum?: string;
+			unitNum?: string;
+			roomNum?: string;
+			builtUpArea?: string;
+			ownerName?: string;
+			link?: string;
+		}>;
+	}>("/app/room.queryRooms", {
+		params,
+		meta: {
+			ignoreAuth: true,
+		},
+	});
 }

@@ -98,7 +98,7 @@ export type ISystemConfig = SystemConfig;
 由于 `drizzle-orm` 定义的 Table 是运行时对象，`apps/type` 将变为运行时依赖。
 
 - `drizzle-orm`: 核心 ORM 库。
-- `drizzle-zod`:用于从 Table 定义生成 Zod Schema。
+- `drizzle-zod`: 用于从 Table 定义生成 Zod Schema。
 - `zod`: 核心验证库。
 
 **可选安装**：

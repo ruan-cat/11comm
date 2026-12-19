@@ -182,7 +182,7 @@
 2. 所有 `useListQuery` 调用传递 `initialParams` 配置项
 3. 类型检查通过: `pnpm typecheck` 无报错 (待后续处理)
 4. 代码格式符合迁移指南 Step 4 规范
-5. 文件注释完整(JSDoc 中英文双语)
+5. 文件注释完整 (JSDoc 中英文双语)
 
 ## 当前状态
 

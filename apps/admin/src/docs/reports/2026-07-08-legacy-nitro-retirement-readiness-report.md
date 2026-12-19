@@ -11,9 +11,9 @@
 
 本报告记录 `apps/admin/server`（后台内置 Nitro）和 `apps/app/server`（App 内置 Nitro）两套内置服务端点目录的退役执行状态。核心结论：
 
-| 目录 | 状态 | 说明 |
-|------|------|------|
-| `apps/app/server/**` | **已物理删除** | §7B 退役完成，CI 流水线已适配 |
+| 目录                   | 状态                 | 说明                                             |
+| ---------------------- | -------------------- | ------------------------------------------------ |
+| `apps/app/server/**`   | **已物理删除**       | §7B 退役完成，CI 流水线已适配                    |
 | `apps/admin/server/**` | **delete-candidate** | 隔离 dry-run 验证通过，待生产 Network 证据后删除 |
 
 **当前是否已安全删除旧内置 Nitro：** 部分完成。`apps/app/server` 已物理删除；`apps/admin/server` 需完成生产验证门禁后才可删除。
@@ -112,15 +112,15 @@
 
 ## 3. 验证命令汇总
 
-| 命令 | 结果 |
-|------|------|
-| `openspec validate migrate-superpowers-docs-to-openspec-longtask --strict` | ✅ 通过 |
-| `openspec instructions apply --change migrate-superpowers-docs-to-openspec-longtask --json` | ✅ `isComplete: true`，无 CRITICAL |
-| `git diff --check` / `git diff --cached --check` | ✅ 通过 |
-| `pnpm -F @01s-11comm/api run typecheck` | ✅ 通过 |
-| `pnpm -F @01s-11comm/api exec vitest run tests/legacy/ tests/runtime/ tests/infra/...` | ✅ 36 files / 808 tests |
-| `pnpm -F @01s-11comm/app exec vitest run src/tests/runtime-base/runtime-base-url.test.ts` | ✅ 117 tests |
-| `pnpm -F @01s-11comm/api exec vitest run tests/infra/legacy-nitro-config-retirement.test.ts` | ✅ 2 tests |
+| 命令                                                                                         | 结果                               |
+| -------------------------------------------------------------------------------------------- | ---------------------------------- |
+| `openspec validate migrate-superpowers-docs-to-openspec-longtask --strict`                   | ✅ 通过                            |
+| `openspec instructions apply --change migrate-superpowers-docs-to-openspec-longtask --json`  | ✅ `isComplete: true`，无 CRITICAL |
+| `git diff --check` / `git diff --cached --check`                                             | ✅ 通过                            |
+| `pnpm -F @01s-11comm/api run typecheck`                                                      | ✅ 通过                            |
+| `pnpm -F @01s-11comm/api exec vitest run tests/legacy/ tests/runtime/ tests/infra/...`       | ✅ 36 files / 808 tests            |
+| `pnpm -F @01s-11comm/app exec vitest run src/tests/runtime-base/runtime-base-url.test.ts`    | ✅ 117 tests                       |
+| `pnpm -F @01s-11comm/api exec vitest run tests/infra/legacy-nitro-config-retirement.test.ts` | ✅ 2 tests                         |
 
 ---
 
@@ -128,14 +128,14 @@
 
 ### 4.1 BLOCKED — 需用户介入
 
-| 项目 | 任务编号 | 阻断原因 |
-|------|----------|----------|
-| task1209 R2/upload 真实环境演练 | 1210 | 需 R2 凭证或 live bucket access |
-| admin production Network 验证 | 1309 | 需浏览器/Chrome MCP/用户操作 |
-| app production Network 验证 | 1310 | 需浏览器/Chrome MCP/用户操作 |
-| shadow-off drill | 1311 | 需用户授权临时修改生产 env |
-| `apps/admin/server/**` 最终删除 | 1321 | 需 §7D 生产证据全部通过 |
-| `apps/app/server/**` 最终删除 | — | 目录已删除，需 fallback-only 清零 + 生产证据 |
+| 项目                            | 任务编号 | 阻断原因                                     |
+| ------------------------------- | -------- | -------------------------------------------- |
+| task1209 R2/upload 真实环境演练 | 1210     | 需 R2 凭证或 live bucket access              |
+| admin production Network 验证   | 1309     | 需浏览器/Chrome MCP/用户操作                 |
+| app production Network 验证     | 1310     | 需浏览器/Chrome MCP/用户操作                 |
+| shadow-off drill                | 1311     | 需用户授权临时修改生产 env                   |
+| `apps/admin/server/**` 最终删除 | 1321     | 需 §7D 生产证据全部通过                      |
+| `apps/app/server/**` 最终删除   | —        | 目录已删除，需 fallback-only 清零 + 生产证据 |
 
 ### 4.2 残留风险
 
@@ -176,15 +176,15 @@
 
 ## 6. 结论
 
-| 维度 | 状态 |
-|------|------|
-| `apps/app/server` 目录 | ✅ 已物理删除 |
-| `apps/admin/server` 目录 | ⚠️ delete-candidate（待生产验证） |
-| CI 流水线 | ✅ 已适配（移除了 Nitro 构建步骤） |
-| 配置一致性 | ✅ homepage/env 均已指向独立 API |
-| 生产 DB_READY | ✅ DB_READY + all required tables + migrations up-to-date |
-| OpenSpec 校验 | ✅ strict 通过，isComplete=true，无 CRITICAL |
-| 本地验证 | ✅ 36 files / 808 tests + 117 app tests |
-| 代码已推送 | ✅ 10 commits → origin/dev (97ff0dd1..0b849db1) |
+| 维度                     | 状态                                                      |
+| ------------------------ | --------------------------------------------------------- |
+| `apps/app/server` 目录   | ✅ 已物理删除                                             |
+| `apps/admin/server` 目录 | ⚠️ delete-candidate（待生产验证）                         |
+| CI 流水线                | ✅ 已适配（移除了 Nitro 构建步骤）                        |
+| 配置一致性               | ✅ homepage/env 均已指向独立 API                          |
+| 生产 DB_READY            | ✅ DB_READY + all required tables + migrations up-to-date |
+| OpenSpec 校验            | ✅ strict 通过，isComplete=true，无 CRITICAL              |
+| 本地验证                 | ✅ 36 files / 808 tests + 117 app tests                   |
+| 代码已推送               | ✅ 10 commits → origin/dev (97ff0dd1..0b849db1)           |
 
 **总体评估**：Phase7 §7A-§7C 实施任务已完成，本地验证全部通过，代码已推送。`apps/app/server` 已安全删除；`apps/admin/server` 具备删除候选资格，但物理删除需等待生产环境验证门禁解除。

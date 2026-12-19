@@ -4,18 +4,18 @@
  */
 
 export interface UserInfo {
-  userId: string
-  userName: string
-  storeId: string
-  storeName?: string
-  tel?: string
-  [key: string]: any
+	userId: string;
+	userName: string;
+	storeId: string;
+	storeName?: string;
+	tel?: string;
+	[key: string]: any;
 }
 
 export interface CommunityInfo {
-  communityId: string
-  communityName: string
-  [key: string]: any
+	communityId: string;
+	communityName: string;
+	[key: string]: any;
 }
 
 /**
@@ -23,15 +23,15 @@ export interface CommunityInfo {
  * @example getUserInfo()
  */
 export function getUserInfo(): UserInfo {
-  // TODO: 从本地存储或状态管理中获取用户信息
-  // 当前返回模拟数据
-  return {
-    userId: 'USER_001',
-    userName: '测试员工',
-    storeId: 'STORE_001',
-    storeName: '物业公司',
-    tel: '13800138000',
-  }
+	// TODO: 从本地存储或状态管理中获取用户信息
+	// 当前返回模拟数据
+	return {
+		userId: "USER_001",
+		userName: "测试员工",
+		storeId: "STORE_001",
+		storeName: "物业公司",
+		tel: "13800138000",
+	};
 }
 
 /**
@@ -39,12 +39,12 @@ export function getUserInfo(): UserInfo {
  * @example getCurrentCommunity()
  */
 export function getCurrentCommunity(): CommunityInfo {
-  // TODO: 从本地存储或状态管理中获取小区信息
-  // 当前返回模拟数据
-  return {
-    communityId: 'COMM_001',
-    communityName: '测试小区',
-  }
+	// TODO: 从本地存储或状态管理中获取小区信息
+	// 当前返回模拟数据
+	return {
+		communityId: "COMM_001",
+		communityName: "测试小区",
+	};
 }
 
 /**
@@ -52,8 +52,8 @@ export function getCurrentCommunity(): CommunityInfo {
  * @example setUserInfo({ userId: 'USER_001', userName: '张三' })
  */
 export function setUserInfo(userInfo: UserInfo): void {
-  // TODO: 保存到本地存储或状态管理
-  uni.setStorageSync('userInfo', userInfo)
+	// TODO: 保存到本地存储或状态管理
+	uni.setStorageSync("userInfo", userInfo);
 }
 
 /**
@@ -61,8 +61,8 @@ export function setUserInfo(userInfo: UserInfo): void {
  * @example setCurrentCommunity({ communityId: 'COMM_001', communityName: '阳光小区' })
  */
 export function setCurrentCommunity(community: CommunityInfo): void {
-  // TODO: 保存到本地存储或状态管理
-  uni.setStorageSync('currentCommunity', community)
+	// TODO: 保存到本地存储或状态管理
+	uni.setStorageSync("currentCommunity", community);
 }
 
 /**
@@ -70,6 +70,6 @@ export function setCurrentCommunity(community: CommunityInfo): void {
  * @example clearUserInfo()
  */
 export function clearUserInfo(): void {
-  uni.removeStorageSync('userInfo')
-  uni.removeStorageSync('currentCommunity')
+	uni.removeStorageSync("userInfo");
+	uni.removeStorageSync("currentCommunity");
 }

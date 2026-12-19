@@ -36,7 +36,7 @@ Schema 文件必须存放在 `apps/type/src/business/<domain>/<module>/schema.ts
 
 ### 3. 迁移策略：影子迁移 (Shadow Migration)
 
-为了避免 "Stop the World"式的重构，我们将：
+为了避免 "Stop the World" 式的重构，我们将：
 
 1.  **Duplicate**: 在 `apps/type` 中复制 Drizzle 表定义。
 2.  **Co-exist**: 此时 `admin` 仍使用旧定义，`type` 拥有新定义。

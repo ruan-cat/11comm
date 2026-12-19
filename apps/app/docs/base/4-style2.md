@@ -8,14 +8,14 @@
    - 需要额外配置 postcss 和 purgeCSS 才能在小程序工作
 
 2. **当前 UnoCSS 的优势**：
-   - 您的项目已经配置了`unocss-applet`，专门为小程序优化
+   - 您的项目已经配置了 `unocss-applet`，专门为小程序优化
    - 支持 rpx 单位转换（通过 presetRemRpx）
    - 支持小程序属性化写法（transformerAttributify）
    - 体积更小，按需生成样式
 
 3. **替代方案建议**：
    - 保持使用 UnoCSS，它已经实现了 Tailwind 的大部分功能
-   - 可以通过安装`@unocss/preset-wind`来获得 Tailwind 风格的类名：
+   - 可以通过安装 `@unocss/preset-wind` 来获得 Tailwind 风格的类名：
 
    ```bash
    pnpm add -D @unocss/preset-wind
@@ -35,4 +35,4 @@
    ```
 
 4. **结论**：
-   在 uni-app 项目中，UnoCSS 是比原生 TailwindCSS 更合适的选择，特别是针对小程序开发。通过`preset-wind`可以获得类似 Tailwind 的开发体验。
+   在 uni-app 项目中，UnoCSS 是比原生 TailwindCSS 更合适的选择，特别是针对小程序开发。通过 `preset-wind` 可以获得类似 Tailwind 的开发体验。

@@ -53,7 +53,7 @@ comm_admin_11__NEON_AUTH_BASE_URL="xxx"
 comm_admin_11__NEON_PROJECT_ID="xxx"
 ```
 
-5. 现在，你从 vercel 获取的环境变量，都会带有 `comm_admin_11_` 前缀。请你在 `apps\admin\.env` admin 项目的项目级别环境变量内，设置一个环境变量，专门存储这个写死的前缀字符串。并且在该`前缀环境变量`增加注释，重点说明该变量在 `https://vercel.com/ruancat-projects/~/integrations/neon/icfg_aFCpQJZiS9sXcBJfKSgHG3ZR/resources/storage/store_1hsWrjTtdSHtwdJQ/projects` url 内设置并维护。
+5. 现在，你从 vercel 获取的环境变量，都会带有 `comm_admin_11_` 前缀。请你在 `apps\admin\.env` admin 项目的项目级别环境变量内，设置一个环境变量，专门存储这个写死的前缀字符串。并且在该 `前缀环境变量` 增加注释，重点说明该变量在 `https://vercel.com/ruancat-projects/~/integrations/neon/icfg_aFCpQJZiS9sXcBJfKSgHG3ZR/resources/storage/store_1hsWrjTtdSHtwdJQ/projects` url 内设置并维护。
 6. 在 admin 项目内，编写一个通用工具函数，从 `apps\admin\.env` 获取环境变量，先获取 `前缀环境变量` 的 `comm_admin_11_` 前缀，再获取来自 `.env.vercel.local` 环境变量的 neon 数据库字段。注意实现字段名的拼接，实现从 `.env.vercel.local` 内获取正确命名的环境变量。
 7. 模仿 `tests\vercel-env.test.ts` 的内容，也在 admin 项目内，编写一个测试用例，测试获取环境变量。允许测试的环境变量为 `comm_admin_11__PGDATABASE="neondb"` ，测试是否能读取字符串 `neondb` 即可。
 8. 确保你编写的 admin 专用的 `tests\vercel-env.test.ts` 测试用例，能够被 `apps\admin\package.json` 的 vitest 识别到。能够被 test 命令使用并测试到。
@@ -111,7 +111,7 @@ comm_admin_11__NEON_PROJECT_ID="xxx"
 
 1. 请你把对 openspec\specs\nitro-api\spec.md 的修改，迁移到 `.claude\skills\use-nitro` 内，迁移 openspec\specs\nitro-api\spec.md 的能力。让现在的 `.claude\skills\use-nitro` 学会如何用真实的 neon + drizzle 实现真正的接口请求。而不是使用 mock 假数据。
 2. 让 `use-nitro` 项目级别技能，参考 `apps\admin\src\docs\reports\2026-02-03-nitro-drizzle-migration-report.md` 报告，学会具体的 mock 假数据迁移成真数据的实施方案。未来实现 mock 接口代码改写成 neon 真实数据时，其更改操作规范就是由 `use-nitro` 来提供的。
-3. 回退 `openspec\specs\nitro-api` 的写法。在你确保已经将相关的核心技能，核心的写法迁移整合到 `use-nitro` 项目级别技能之后，再开始回退`openspec\specs\nitro-api` 目录的规范写法。
+3. 回退 `openspec\specs\nitro-api` 的写法。在你确保已经将相关的核心技能，核心的写法迁移整合到 `use-nitro` 项目级别技能之后，再开始回退 `openspec\specs\nitro-api` 目录的规范写法。
 4. 文件夹目录改名，改成 `openspec\specs\nitro-api-with-mock`。
 5. 对 `openspec\specs\nitro-api-with-mock\spec.md` 这个文件增加说明注释，说明这是基于 nitro + 本地 mock 数据的编码规范。在此处仅仅作为归档记录，不作为有效规范。
 
@@ -125,7 +125,7 @@ comm_admin_11__NEON_PROJECT_ID="xxx"
 
 ## 006 分析 nitro 假数据并编写 neon 数据库插入脚本 `analyze-mock-data-and-create-db-seed`
 
-我们项目目前没有有意义的 `server/db/seed.ts` 文件，所以"db:seed"命令是无法运行的。
+我们项目目前没有有意义的 `server/db/seed.ts` 文件，所以 "db:seed" 命令是无法运行的。
 
 1. 请你阅读 `https://github.com/ruan-cat/learn-nitro-starter-with-vercel/blob/dev/server/db/seed.ts` 代码，了解清楚为了实现有意义的数据库写入，需要怎么编写代码。
 2. 请你全面的阅读清楚 `apps\admin\server\api` 内的全部 `mock-data.ts` 文件，思考如何服用这些数据，使得你可以实现有意义的 `server/db/seed.ts` ，最终实现对 neon 数据库的批量写入功能。我期望能够运行 `db:seed` 命令，对数据库表实现一次全量的数据预备。数据库存储一大堆数据。
@@ -218,7 +218,7 @@ openspec 的 `analyze-mock-data-and-create-db-seed` 任务，增加了新的 pac
 
 现在我们开始全面重构类型项目，重构成面向全栈的项目了。我相信现在的规范，肯定和 `openspec\changes\full-stack-type-transformation` 体现的规范有巨大冲突。
 
-请你全面阅读以下文件，找到过往类型项目的操作规范，与现行的类型项目操作规范，有那些显著的冲突项。请你帮我罗列出来，以报告的形式全盘罗列出来。务必罗列出一份完整的，巨大的，全面的`冲突规范`报告。编写到 `apps\admin\src\docs\reports\2026-02-06-full-stack-type-transformation-conflict-analysis.md` 内。
+请你全面阅读以下文件，找到过往类型项目的操作规范，与现行的类型项目操作规范，有那些显著的冲突项。请你帮我罗列出来，以报告的形式全盘罗列出来。务必罗列出一份完整的，巨大的，全面的 `冲突规范` 报告。编写到 `apps\admin\src\docs\reports\2026-02-06-full-stack-type-transformation-conflict-analysis.md` 内。
 
 - `openspec\specs` 全部的历史 spec 文件。重点检查和类型项目相关的规范。
 - `.claude\skills` 本地的 skills 规范。
@@ -308,7 +308,7 @@ openspec 的 `analyze-mock-data-and-create-db-seed` 任务，增加了新的 pac
 
 需要先形成“统一规范基线 + 分阶段迁移计划 + 类型迁移策略 + 错误处理标准 + 业务映射表”的完整计划文档，再进入实施会更稳。
 
-### 02 迭代更新现有的接口：补全错误处理、参数获取、返回值字段等来自`nitro-api-development`技能的新要求
+### 02 迭代更新现有的接口：补全错误处理、参数获取、返回值字段等来自 `nitro-api-development` 技能的新要求
 
 我们的 nitro 接口编写要求规范改了。之前已经实现的接口都需要及时的应用新的规范，以便确保接口及时满足新的规范。
 

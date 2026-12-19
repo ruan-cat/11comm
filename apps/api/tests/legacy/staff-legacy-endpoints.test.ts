@@ -392,9 +392,7 @@ describe("staff app legacy exact endpoints", () => {
 		expect(findEndpointDefinition(registry, "POST", "/app/staff/:staffId")).toBeUndefined();
 
 		expect(staffLegacyAdapterEvidence.notCovered).toContain("/app/staff/:staffId");
-		expect(staffLegacyAdapterEvidence.notCovered).toContain(
-			"dynamic-route-not-supported-by-exact-string-registry",
-		);
+		expect(staffLegacyAdapterEvidence.notCovered).toContain("dynamic-route-not-supported-by-exact-string-registry");
 		expect(staffLegacyAdapterEvidence.endpoints).not.toContain("/app/staff/:staffId");
 		expect(staffLegacyAdapterEvidence.guardedEndpoints).not.toContain("/app/staff/:staffId");
 	});

@@ -10,23 +10,23 @@
 
 ### 1.1 只读 exact（批次 15）
 
-| URL | 注册方法 | 行为 |
-| :--- | :--- | :--- |
-| `/app/resourceStore.listUserStorehouses` | GET + POST | 返回 deterministic compat seed 用户仓库列表 |
+| URL                                             | 注册方法   | 行为                                        |
+| :---------------------------------------------- | :--------- | :------------------------------------------ |
+| `/app/resourceStore.listUserStorehouses`        | GET + POST | 返回 deterministic compat seed 用户仓库列表 |
 | `/app/resourceStoreType.listResourceStoreTypes` | GET + POST | 返回 deterministic compat seed 仓库类型列表 |
 
 ### 1.2 POST-only guarded（批次 16–18）
 
-| URL | 注册方法 | 行为 |
-| :--- | :--- | :--- |
-| `/app/collection/resourceOut` | POST | 返回 `409 PHASE7_MUTATION_GUARDED`，不执行真实 CUD |
-| `/app/purchase/resourceEnter` | POST | 同上 |
-| `/app/purchaseApply.deletePurchaseApply` | POST | 同上 |
-| `/app/resourceStore.allocationStoreEnter` | POST | 同上 |
-| `/app/resourceStore.deleteAllocationStorehouse` | POST | 同上 |
-| `/app/resourceStore.saveAllocationUserStorehouse` | POST | 同上 |
-| `/app/resourceStore.saveResourceReturn` | POST | 同上 |
-| `/app/resourceStore.saveResourceScrap` | POST | 同上 |
+| URL                                               | 注册方法 | 行为                                               |
+| :------------------------------------------------ | :------- | :------------------------------------------------- |
+| `/app/collection/resourceOut`                     | POST     | 返回 `409 PHASE7_MUTATION_GUARDED`，不执行真实 CUD |
+| `/app/purchase/resourceEnter`                     | POST     | 同上                                               |
+| `/app/purchaseApply.deletePurchaseApply`          | POST     | 同上                                               |
+| `/app/resourceStore.allocationStoreEnter`         | POST     | 同上                                               |
+| `/app/resourceStore.deleteAllocationStorehouse`   | POST     | 同上                                               |
+| `/app/resourceStore.saveAllocationUserStorehouse` | POST     | 同上                                               |
+| `/app/resourceStore.saveResourceReturn`           | POST     | 同上                                               |
+| `/app/resourceStore.saveResourceScrap`            | POST     | 同上                                               |
 
 ## 2. 修改文件
 

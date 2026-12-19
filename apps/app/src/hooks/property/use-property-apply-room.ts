@@ -3,7 +3,7 @@
  * 提供房屋申请相关的辅助函数
  */
 
-import type { ApplicationRecord, PropertyApplication } from '@/types/property-application'
+import type { ApplicationRecord, PropertyApplication } from "@/types/property-application";
 
 /**
  * 从 PropertyApplication 对象提取跟踪记录所需参数
@@ -14,14 +14,14 @@ import type { ApplicationRecord, PropertyApplication } from '@/types/property-ap
  * @example extractApplyRecordParams(applyRoomInfo.value)
  */
 export function extractApplyRecordParams(apply: PropertyApplication) {
-  return {
-    ardId: apply.ardId,
-    communityId: apply.communityId,
-    roomId: apply.roomId,
-    roomName: apply.roomName,
-    state: apply.state,
-    stateName: apply.stateName,
-  }
+	return {
+		ardId: apply.ardId,
+		communityId: apply.communityId,
+		roomId: apply.roomId,
+		roomName: apply.roomName,
+		state: apply.state,
+		stateName: apply.stateName,
+	};
 }
 
 /**
@@ -34,15 +34,15 @@ export function extractApplyRecordParams(apply: PropertyApplication) {
  * @example extractRecordDetailParams(record, communityId)
  */
 export function extractRecordDetailParams(record: ApplicationRecord, communityId: string) {
-  return {
-    ardrId: record.ardrId,
-    applicationId: record.applicationId,
-    roomId: record.roomId,
-    roomName: record.roomName,
-    communityId,
-    state: record.state,
-    stateName: record.stateName,
-  }
+	return {
+		ardrId: record.ardrId,
+		applicationId: record.applicationId,
+		roomId: record.roomId,
+		roomName: record.roomName,
+		communityId,
+		state: record.state,
+		stateName: record.stateName,
+	};
 }
 
 /**
@@ -54,21 +54,21 @@ export function extractRecordDetailParams(record: ApplicationRecord, communityId
  * @example buildApplyFromParams(options)
  */
 export function buildApplyFromParams(params: {
-  ardId: string
-  communityId: string
-  roomId: string
-  roomName: string
-  state: string
-  stateName: string
+	ardId: string;
+	communityId: string;
+	roomId: string;
+	roomName: string;
+	state: string;
+	stateName: string;
 }): Partial<PropertyApplication> {
-  return {
-    ardId: params.ardId,
-    communityId: params.communityId,
-    roomId: params.roomId,
-    roomName: params.roomName,
-    state: params.state as PropertyApplication['state'],
-    stateName: params.stateName,
-  }
+	return {
+		ardId: params.ardId,
+		communityId: params.communityId,
+		roomId: params.roomId,
+		roomName: params.roomName,
+		state: params.state as PropertyApplication["state"],
+		stateName: params.stateName,
+	};
 }
 
 /**
@@ -80,23 +80,23 @@ export function buildApplyFromParams(params: {
  * @example buildRecordFromParams(options)
  */
 export function buildRecordFromParams(params: {
-  ardrId: string
-  applicationId: string
-  roomId: string
-  roomName: string
-  communityId: string
-  state: string
-  stateName: string
+	ardrId: string;
+	applicationId: string;
+	roomId: string;
+	roomName: string;
+	communityId: string;
+	state: string;
+	stateName: string;
 }): Partial<ApplicationRecord & { communityId: string }> {
-  return {
-    ardrId: params.ardrId,
-    applicationId: params.applicationId,
-    roomId: params.roomId,
-    roomName: params.roomName,
-    communityId: params.communityId,
-    state: params.state,
-    stateName: params.stateName,
-  }
+	return {
+		ardrId: params.ardrId,
+		applicationId: params.applicationId,
+		roomId: params.roomId,
+		roomName: params.roomName,
+		communityId: params.communityId,
+		state: params.state,
+		stateName: params.stateName,
+	};
 }
 
 /**
@@ -106,10 +106,10 @@ export function buildRecordFromParams(params: {
  * @returns 房屋申请相关的工具函数
  */
 export function usePropertyApplyRoom() {
-  return {
-    extractApplyRecordParams,
-    extractRecordDetailParams,
-    buildApplyFromParams,
-    buildRecordFromParams,
-  }
+	return {
+		extractApplyRecordParams,
+		extractRecordDetailParams,
+		buildApplyFromParams,
+		buildRecordFromParams,
+	};
 }

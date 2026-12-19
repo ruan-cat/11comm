@@ -60,7 +60,7 @@ export function useXxxListQuery(initialParams: Partial<XxxQueryParams>) {
 }
 ```
 
-1. 如果对应的`业务路径`内没有对应的 API Hook 文件，请补充并新建。
+1. 如果对应的 `业务路径` 内没有对应的 API Hook 文件，请补充并新建。
 
 ### 4. ✅ 列表页只做变量名替换
 

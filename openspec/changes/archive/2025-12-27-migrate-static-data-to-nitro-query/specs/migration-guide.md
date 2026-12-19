@@ -2,7 +2,7 @@
 
 ## 1. 概述
 
-本指南提供完整的、一步一步的迁移流程,将现有的本地假数据(test-data.ts)迁移到 Nitro 接口 + TanStack Query 的架构。
+本指南提供完整的、一步一步的迁移流程,将现有的本地假数据 (test-data.ts) 迁移到 Nitro 接口 + TanStack Query 的架构。
 
 **关键原则**:
 
@@ -274,7 +274,7 @@ export const mockConfigCenterData: ConfigCenterListItem[] = [
 
 - ✅ 类型约束为 `{Page}ListItem[]`
 - ✅ 数据字段名为英文
-- ✅ 数据量充足(20-50 条)
+- ✅ 数据量充足 (20-50 条)
 - ✅ 从 `@01s-11comm/type` 导入类型
 
 ---

@@ -32,13 +32,16 @@ describe("property-application legacy endpoints phase7 readonly and guarded writ
 
 		const registeredPropertyApplicationUrls = runtimeEndpointDefinitions
 			.map((definition) => definition.url)
-			.filter((url) =>
-				url.startsWith("/app/feeDiscount/") ||
-				url.startsWith("/app/applyRoomDiscount/") ||
-				url.startsWith("/app/applyRoomDiscountRecord/"),
+			.filter(
+				(url) =>
+					url.startsWith("/app/feeDiscount/") ||
+					url.startsWith("/app/applyRoomDiscount/") ||
+					url.startsWith("/app/applyRoomDiscountRecord/"),
 			)
 			.sort();
-		expect(registeredPropertyApplicationUrls).toEqual([...propertyApplicationReadonlyUrls, ...propertyApplicationGuardedWriteUrls].sort());
+		expect(registeredPropertyApplicationUrls).toEqual(
+			[...propertyApplicationReadonlyUrls, ...propertyApplicationGuardedWriteUrls].sort(),
+		);
 	});
 
 	test("registers POST-only guarded write endpoints and leaves GET undefined", () => {

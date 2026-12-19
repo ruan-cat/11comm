@@ -1,7 +1,7 @@
 # z-paging 页面的 onMounted 生命周期被错误修改（2026-03-19）
 
 - **问题现象**：`notice/index.vue` 原本有 `onMounted(() => reload())`，被 agent 两次错误修改：第一次改为 `onShow(() => reload())`（无文档依据），第二次在用户质疑后将其完全删除（过度纠正）。
-- **实际根因**：agent 在未完整读取 `.claude/skills/z-paging-integration/SKILL.md` 的情况下，基于自身对框架的理解擅自修改了生命周期调用方式。用户质疑后，agent 查阅了 z-paging 官方文档，得出"onMounted 是冗余的"结论，又将正确代码删除。
+- **实际根因**：agent 在未完整读取 `.claude/skills/z-paging-integration/SKILL.md` 的情况下，基于自身对框架的理解擅自修改了生命周期调用方式。用户质疑后，agent 查阅了 z-paging 官方文档，得出 "onMounted 是冗余的"结论，又将正确代码删除。
 - **关键线索**：用户主动质疑"这个写法是不是技能文档要求的"，触发了第二次错误（全删）。
 - **关键误导点**：z-paging 官方文档的确说明 `auto: true` 时组件自动加载，但**本项目技能文档明确要求保留 `onMounted(() => reload())`** 作为统一规范。Agent 将"技术上冗余"误读为"必须删除"。
 - **有效修复**：恢复 `onMounted(() => { pagingRef.value?.reload() })`，同时在技能文档 Section 13 添加说明："略微冗余但为项目统一规范，所有页面必须包含"。

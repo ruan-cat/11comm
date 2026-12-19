@@ -1,8 +1,11 @@
 # shared-api-adapter Specification
 
 ## Purpose
+
 TBD - created by archiving change add-nitro-api-runtime. Update Purpose after archive.
+
 ## Requirements
+
 ### Requirement: 系统必须为试点模块提供共享端点注册表
 
 系统 SHALL 为试点模块提供一套独立于具体运行时的端点注册表，用于统一描述路径、方法、请求解析和业务处理入口。
@@ -36,4 +39,3 @@ TBD - created by archiving change add-nitro-api-runtime. Update Purpose after ar
 - **WHEN** 同一个试点端点分别由 mock 与 Nitro 运行时处理
 - **THEN** 系统 SHALL 返回一致的响应结构
 - **THEN** 系统 SHALL 保持前端现有解析逻辑可继续工作
-

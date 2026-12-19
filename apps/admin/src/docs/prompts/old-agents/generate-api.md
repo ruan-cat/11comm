@@ -199,7 +199,7 @@ import type { PageDTO } from "@/composables/use-request/useRequestIn01s/types/Pa
 1. 不要去处理测试用例的 data 变量的类型报错。
 2. 不要主动的添加 unknown 类型和 any 类型。
 
-### 9.2 测试用例内解构导出的内容仅有`execute`和`data`
+### 9.2 测试用例内解构导出的内容仅有 `execute` 和 `data`
 
 我们的工具确实提供了很多响应式变量。但是我要求你在测试用例内，只解构出 `execute` 和 `data` 变量。
 

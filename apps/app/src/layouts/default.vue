@@ -1,10 +1,10 @@
 <script lang="ts" setup>
-const testUniLayoutExposedData = ref('testUniLayoutExposedData')
+const testUniLayoutExposedData = ref("testUniLayoutExposedData");
 defineExpose({
-  testUniLayoutExposedData,
-})
+	testUniLayoutExposedData,
+});
 </script>
 
 <template>
-  <slot />
+	<slot />
 </template>

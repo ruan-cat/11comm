@@ -51,7 +51,7 @@
 
 ## 4A. 组织+小区数据隔离
 
-- [x] 4A.1 设计组织(organization)与小区(community)的关联关系
+- [x] 4A.1 设计组织 (organization) 与小区 (community) 的关联关系
 - [x] 4A.2 为员工表添加 organizationId 和 communityId 字段
 - [x] 4A.3 创建组织管理员 RLS 策略
 - [x] 4A.4 创建小区管理员 RLS 策略
@@ -70,7 +70,7 @@
 
 ## 4C. 组织层级架构
 
-- [x] 4C.1 确认现有组织(organization)表结构是否满足需求
+- [x] 4C.1 确认现有组织 (organization) 表结构是否满足需求
 - [x] 4C.2 完善组织层级关系（支持多级组织）
 - [x] 4C.3 创建组织与小区的关联关系
 - [x] 4C.4 配置组织级别 RLS 隔离策略

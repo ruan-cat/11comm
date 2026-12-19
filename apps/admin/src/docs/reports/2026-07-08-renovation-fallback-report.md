@@ -8,16 +8,16 @@
 
 按 `2026-07-08-fallback-only-scan-plan.md` 完成 renovation 模块剩余 8 个 fallback-only 端点收口：
 
-| 批次 | 分类 | URL | 方法 |
-| :--- | :--- | :--- | :--- |
-| 3 | 只读 exact | `/app/roomRenovation/queryRoomRenovation` | GET/POST |
-| 3 | 只读 exact | `/app/roomRenovation/queryRoomRenovationRecord` | GET/POST |
-| 3 | 只读 exact | `/app/roomRenovation/queryRoomRenovationRecordDetail` | GET/POST |
-| 4 | POST-only guarded | `/app/roomRenovation/updateRoomToExamine` | POST |
-| 4 | POST-only guarded | `/app/roomRenovation/saveRoomRenovationDetail` | POST |
-| 4 | POST-only guarded | `/app/roomRenovation/updateRoomRenovationState` | POST |
-| 5 | POST-only guarded | `/app/roomRenovation/updateRoomDecorationRecord` | POST |
-| 5 | POST-only guarded | `/app/roomRenovation/deleteRoomRenovationRecord` | POST |
+| 批次 | 分类              | URL                                                   | 方法     |
+| :--- | :---------------- | :---------------------------------------------------- | :------- |
+| 3    | 只读 exact        | `/app/roomRenovation/queryRoomRenovation`             | GET/POST |
+| 3    | 只读 exact        | `/app/roomRenovation/queryRoomRenovationRecord`       | GET/POST |
+| 3    | 只读 exact        | `/app/roomRenovation/queryRoomRenovationRecordDetail` | GET/POST |
+| 4    | POST-only guarded | `/app/roomRenovation/updateRoomToExamine`             | POST     |
+| 4    | POST-only guarded | `/app/roomRenovation/saveRoomRenovationDetail`        | POST     |
+| 4    | POST-only guarded | `/app/roomRenovation/updateRoomRenovationState`       | POST     |
+| 5    | POST-only guarded | `/app/roomRenovation/updateRoomDecorationRecord`      | POST     |
+| 5    | POST-only guarded | `/app/roomRenovation/deleteRoomRenovationRecord`      | POST     |
 
 ## 2. 新增/修改文件
 

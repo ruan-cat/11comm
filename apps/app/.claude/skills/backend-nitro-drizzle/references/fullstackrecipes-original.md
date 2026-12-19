@@ -332,7 +332,7 @@ max_line_length = 80
 - 注意 RSC → 子组件的序列化属性大小
 ```
 
-> 此 `agents.md` 文件基于 [Lee Robinson](https://x.com/leerob) 的原始版本[共享于此](https://x.com/leerob/status/1993162978410004777)。
+> 此 `agents.md` 文件基于 [Lee Robinson](https://x.com/leerob) 的原始版本 [共享于此](https://x.com/leerob/status/1993162978410004777)。
 
 ### 步骤 2：配置 MCP 服务器
 
@@ -1405,7 +1405,7 @@ bunx neonctl@latest init
 DATABASE_URL="postgresql://user:password@ep-xxx.region.aws.neon.tech/neondb?sslmode=require"
 ```
 
-然后使用 `bun run env:push` 同步到 Vercel。有关完整设置，请参阅[环境变量管理](/recipes/env-management)。
+然后使用 `bun run env:push` 同步到 Vercel。有关完整设置，请参阅 [环境变量管理](/recipes/env-management)。
 
 > **提示**：对于生产工作负载，使用**池化**连接字符串以提高性能并处理更多并发连接。
 
@@ -1424,7 +1424,7 @@ export const databaseConfig = loadConfig({
 });
 ```
 
-然后通过 `databaseConfig.server.url` 访问，而不是 `process.env.DATABASE_URL`。有关完整模式，请参阅[环境变量管理](/recipes/env-management)配方。
+然后通过 `databaseConfig.server.url` 访问，而不是 `process.env.DATABASE_URL`。有关完整模式，请参阅 [环境变量管理](/recipes/env-management) 配方。
 
 ### 步骤 5：在服务器启动时验证配置
 
@@ -1478,7 +1478,7 @@ const db = drizzle({ client: pool, schema });
 export { db };
 ```
 
-`databaseConfig` 导入提供对 `DATABASE_URL` 环境变量的类型安全访问。有关配置设置模式，请参阅[环境变量管理](/recipes/env-management)配方。
+`databaseConfig` 导入提供对 `DATABASE_URL` 环境变量的类型安全访问。有关配置设置模式，请参阅 [环境变量管理](/recipes/env-management) 配方。
 
 每个功能库拥有自己的模式文件（例如 `@/lib/auth/schema`、`@/lib/chat/schema`）。不是中央 `db/schema.ts` 聚合文件，而是在 `client.ts` 中直接导入模式并合并到单个对象中以进行类型安全查询。
 
@@ -1506,7 +1506,7 @@ export default defineConfig({
 
 顶部的 `loadEnvConfig` 调用以与 Next.js 相同的顺序从 `.env.development`、`.env.local` 和其他 `.env` 文件加载环境变量。这确保在运行 Drizzle Kit 命令（如 `drizzle-kit generate` 或 `drizzle-kit migrate`）时，您的 `DATABASE_URL` 可用。
 
-`schema` glob 模式从 `src/lib/` 中的所有功能库中获取 `schema.ts` 文件，遵循"一切皆为库"模式，其中每个功能拥有自己的模式。有关更多详细信息，请参阅[哲学](/philosophy)。
+`schema` glob 模式从 `src/lib/` 中的所有功能库中获取 `schema.ts` 文件，遵循"一切皆为库"模式，其中每个功能拥有自己的模式。有关更多详细信息，请参阅 [哲学](/philosophy)。
 
 ### 步骤 9：添加 package.json 脚本
 
@@ -1566,7 +1566,7 @@ bun run db:migrate
 - [Vercel 连接池指南](https://vercel.com/guides/connection-pooling-with-functions)
 - [Neon + Vercel 连接方法](https://neon.tech/docs/guides/vercel-connection-methods)
 
-> **注意**：如果您部署到不支持连接池的无服务器平台，[Neon Serverless 驱动程序](https://orm.drizzle.team/docs/connect-neon)通过 HTTP（约 3 次往返）而不是 TCP（约 8 次往返）连接，这对于经典无服务器环境中的单个查询更快。
+> **注意**：如果您部署到不支持连接池的无服务器平台，[Neon Serverless 驱动程序](https://orm.drizzle.team/docs/connect-neon) 通过 HTTP（约 3 次往返）而不是 TCP（约 8 次往返）连接，这对于经典无服务器环境中的单个查询更快。
 
 ---
 
@@ -1689,7 +1689,7 @@ export const aiConfig = {
 };
 ```
 
-`oneOf` 约束创建互斥关系：`oidcToken` 或 `gatewayApiKey` 中至少必须定义一个。有关完整的配置模式模式，请参阅[环境变量管理](/recipes/env-management)配方。
+`oneOf` 约束创建互斥关系：`oidcToken` 或 `gatewayApiKey` 中至少必须定义一个。有关完整的配置模式模式，请参阅 [环境变量管理](/recipes/env-management) 配方。
 
 ### 步骤 5：在服务器启动时验证配置
 
@@ -2359,7 +2359,7 @@ BETTER_AUTH_URL="http://localhost:3000"
 
 ### 步骤 3：创建身份验证配置
 
-按照[环境变量管理](/recipes/env-management)模式创建身份验证配置：
+按照 [环境变量管理](/recipes/env-management) 模式创建身份验证配置：
 
 ```typescript
 // src/lib/auth/config.ts
@@ -2401,7 +2401,7 @@ Better Auth CLI 从您的服务器配置生成 `schema.ts`。在 `drizzle-kit ge
 }
 ```
 
-注意：需要此脚本（而不是仅运行 `better-auth generate && drizzle-kit generate`）是因为 better-auth CLI 不会自动加载 `.env.development` 和 `.env.local` 文件。我们使用 `loadEnvConfig` 手动加载它们。有关完整设置，请参阅[环境变量管理](/recipes/env-management)。
+注意：需要此脚本（而不是仅运行 `better-auth generate && drizzle-kit generate`）是因为 better-auth CLI 不会自动加载 `.env.development` 和 `.env.local` 文件。我们使用 `loadEnvConfig` 手动加载它们。有关完整设置，请参阅 [环境变量管理](/recipes/env-management)。
 
 有关初始脚本设置和 `package.json` 脚本，请参阅 [Neon + Drizzle 设置](/recipes/drizzle-with-node-postgres)。
 

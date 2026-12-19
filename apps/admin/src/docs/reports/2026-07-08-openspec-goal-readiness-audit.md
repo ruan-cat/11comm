@@ -61,8 +61,8 @@ apps/admin 与 apps/app 共同消费统一 API
 
 2026-06-05 起，本 change 从“文档迁移已完成”重新打开为“旧内置 Nitro 退役执行增补阶段”。退役判断从 endpoint 数量升级为**目录/文件组级状态机**：
 
-| 状态                       | 含义                                                                            |
-| -------------------------- | ------------------------------------------------------------------------------- |
+| 状态                     | 含义                                                                            |
+| ------------------------ | ------------------------------------------------------------------------------- |
 | protected                | 默认状态；旧目录仍是迁移来源、fallback、测试或运维入口，不可删除                |
 | blocked                  | 已发现必须先处理的阻断，例如 fallback-only、旧脚本、DB/seed、R2、mock/test 依赖 |
 | keep-source              | 暂时保留作为来源或回滚材料，即使部分调用已迁移                                  |
@@ -70,7 +70,6 @@ apps/admin 与 apps/app 共同消费统一 API
 | delete-candidate         | 反向依赖清零、替代实现明确、验证命令通过、生产证据闭环、回滚可执行              |
 
 只有目录级 evidence matrix 同时覆盖当前依赖、目标替代、测试/构建、生产 runtime、fallback/shadow-off、DB/write/R2 和 rollback 后，才允许进入删除步骤。
-
 
 ## 4. 独立 apps/api 需要具备的能力（来自 specs）
 
@@ -127,7 +126,6 @@ apps/admin 与 apps/app 共同消费统一 API
 - 删除旧 Superpowers 文档或推进旧服务退役都必须有 fresh scan、OpenSpec validation、状态审查、git diff 检查和 Memorix 记录。
 - 删除旧服务目录前 MUST 在隔离 worktree 或临时 rename 中执行 dry-run，覆盖引用扫描、typecheck、Vitest、build、OpenSpec strict 和回滚演练。
 
-
 ### 4.6 DB 就绪与写入验收（specs/db-readiness-and-write-verification/spec.md）
 
 - Phase7 DB readiness 必须使用 Neon main 分支连接串完成；不得使用 Neon 测试分支、本地 fake DB 或 in-memory fallback。
@@ -168,14 +166,13 @@ apps/admin 与 apps/app 共同消费统一 API
 
 ### 5.2 未完成项分类
 
-| 类别 | 数量 | 关键任务 |
-|------|------|----------|
-| admin 内置 Nitro 退役 | 4 | apps/admin/server dry-run、delete-candidate 升级、.env.production standalone 配置、最终删除 |
-| app 内置 Nitro 退役 | 4 | apps/app/server dry-run、delete-candidate 升级、.env.production shadow-disabled 配置、最终删除 |
-| apps/api 承接增强 | 4 | 补齐 15 个模块 fallback-only exact handlers、runtime-endpoints.ts 状态收敛、deterministic seed 迁移、readiness probe 扩展 |
-| 测试/验证/文档 | 14 | DB_READY 复验、R2 live drill、apps/api 包级 build/test、生产 Network、shadow-off drill、最终 OpenSpec 校验、readiness 报告、Memorix 记录 |
-| 其他 | 1 | 确认 D:/code/ruan-cat/01s-11comm-app 永久只读保留 |
-
+| 类别                  | 数量 | 关键任务                                                                                                                                 |
+| --------------------- | ---- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| admin 内置 Nitro 退役 | 4    | apps/admin/server dry-run、delete-candidate 升级、.env.production standalone 配置、最终删除                                              |
+| app 内置 Nitro 退役   | 4    | apps/app/server dry-run、delete-candidate 升级、.env.production shadow-disabled 配置、最终删除                                           |
+| apps/api 承接增强     | 4    | 补齐 15 个模块 fallback-only exact handlers、runtime-endpoints.ts 状态收敛、deterministic seed 迁移、readiness probe 扩展                |
+| 测试/验证/文档        | 14   | DB_READY 复验、R2 live drill、apps/api 包级 build/test、生产 Network、shadow-off drill、最终 OpenSpec 校验、readiness 报告、Memorix 记录 |
+| 其他                  | 1    | 确认 D:/code/ruan-cat/01s-11comm-app 永久只读保留                                                                                        |
 
 ### 5.3 当前工作树关键事实
 
@@ -187,7 +184,7 @@ apps/admin 与 apps/app 共同消费统一 API
 ### 5.4 已达成的重要前置
 
 - apps/app 已移除自有 Nitro build/dev/preview/ci pipeline、nitro.config.ts、mock/test 对旧 server 的库化依赖、tsconfig.json 中的 server include。
-- apps/admin 已移除 nitro.config.ts、drizzle.config.ts、旧 db:*/db:legacy:*/nitro:* 脚本、Vite Nitro plugin 接入。
+- apps/admin 已移除 nitro.config.ts、drizzle.config.ts、旧 db:_/db:legacy:_/nitro:* 脚本、Vite Nitro plugin 接入。
 - apps/api 已新增 seed CLI、readiness probe（含 upload 表与 R2 env 探针）、fallback 关闭开关、legacy dispatch fail-closed 测试。
 - 大量 app legacy endpoint 已按小批次收口为 exact/guarded/readonly handler，但 fallback-only 尚未清零。
 

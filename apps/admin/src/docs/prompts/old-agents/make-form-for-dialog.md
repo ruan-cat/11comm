@@ -407,7 +407,7 @@ const plusFormRules = ref<PlusFormRules>({
 1. `plusFormInstance` 表单组件实例。
 2. `formComputed` 动态计算的，只读的，当前表单对象。
 
-列表页的`命令式弹框`函数，需要使用表单组件对外导出的内容来实现业务。
+列表页的 `命令式弹框` 函数，需要使用表单组件对外导出的内容来实现业务。
 
 ### 8.10 在模板内使用 `<PlusForm>` 组件
 

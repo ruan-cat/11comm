@@ -126,7 +126,7 @@ v1.2.2-beta.0
 
 relizy 官方的文档中虽然有 "Separate Bump and Publish" 示例展示了 `provider-release` 单独使用，但那个示例中 `provider-release` 运行在一个 checkout 了特定 tag 的独立 job 里（<code v-pre>ref: v${{ needs.bump.outputs.version }}</code>），并且是针对单包仓库的 `v*` 格式 tag，不适用于 monorepo independent 模式。
 
-**结论**：`relizy provider-release` 单独运行在 CI 中缺少上下文，不适合"本地生成 tag → CI 创建 release"的工作流。它的设计初衷是作为 `relizy release` 全流程的一个子步骤，而非独立使用。
+**结论**：`relizy provider-release` 单独运行在 CI 中缺少上下文，不适合"本地生成 tag → CI 创建 release" 的工作流。它的设计初衷是作为 `relizy release` 全流程的一个子步骤，而非独立使用。
 
 ---
 
@@ -198,7 +198,7 @@ changelogen 在解析 CHANGELOG.md 中的版本 header（如 `## @01s-11comm/adm
 
 ### 第五步：gh release create 自定义脚本（成功）
 
-鉴于以上所有工具都无法完美满足"本地生成 scoped tag → CI 创建对应 GitHub Release"的需求，最终采用 GitHub CLI（`gh`）编写自定义脚本。
+鉴于以上所有工具都无法完美满足"本地生成 scoped tag → CI 创建对应 GitHub Release" 的需求，最终采用 GitHub CLI（`gh`）编写自定义脚本。
 
 #### 工作原理
 
@@ -247,7 +247,7 @@ changelogen 在解析 CHANGELOG.md 中的版本 header（如 `## @01s-11comm/adm
 
 ## 最终结论
 
-在"本地 `pnpm release` 生成 scoped tag → CI 自动创建 GitHub Release"这一工作流下：
+在"本地 `pnpm release` 生成 scoped tag → CI 自动创建 GitHub Release" 这一工作流下：
 
 1. 所有基于 `changelogen` 的工具（changelogithub、relizy provider-release、changelogen gh release）都存在不同程度的兼容性问题
 2. **`gh release create` 自定义脚本是最可靠的方案**，因为它绕过了所有 tag 解析层，直接使用 GitHub API

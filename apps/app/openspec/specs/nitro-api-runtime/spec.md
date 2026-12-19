@@ -1,8 +1,11 @@
 # nitro-api-runtime Specification
 
 ## Purpose
+
 TBD - created by archiving change add-nitro-api-runtime. Update Purpose after archive.
+
 ## Requirements
+
 ### Requirement: 系统必须支持三套可切换的 API 运行时
 
 系统 SHALL 支持 `mock`、`nitro-vite`、`nitro-standalone` 三套 API 运行时，并通过统一环境变量切换运行方式。
@@ -39,4 +42,3 @@ TBD - created by archiving change add-nitro-api-runtime. Update Purpose after ar
 - **WHEN** 调试脚本或启动脚本发起健康检查
 - **THEN** 系统 SHALL 提供独立的健康检查接口
 - **THEN** 该接口 SHALL 不依赖业务模块加载完成
-

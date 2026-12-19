@@ -99,14 +99,14 @@ openspec validate migrate-superpowers-docs-to-openspec-longtask --strict
 
 ## 4. 主要发现与修复记录
 
-| 问题 | 原因 | 修复方式 |
-| --- | --- | --- |
-| `endpoint-registry` 测试失败：`/app/applyRoomDiscount/queryApplyRoomDiscount` 不应为 undefined | 共享测试未随 `property-application` 端点注册更新 | 改为正向断言，并补充 GET/POST 行为 |
-| `repair` 受保护写端点在 `endpoint-registry` 中仍被断言为 undefined | 共享测试未随 `repair` 收口更新 | 全部改为 `toBeTruthy()` |
-| `app-legacy-module-layering` 中 `repair` 的 `mergeInputUsageCount` 期望 13，实际 12 | `dict.queryRepairStates` 不使用 `mergeInput` | 调整为 12 |
-| `app-legacy-module-layering` 中 `renovation` runtime 未导入 `createLegacyRenovationAdapter` | 模块内命名不一致 | 重命名 `createRenovationLegacyAdapter` -> `createLegacyRenovationAdapter` |
-| `phase7-api-contracts` 中 `resourceStore.listUserStorehouses` / `listResourceStoreTypes` 的 method 期望为 `GET` | 模块定义实际为 `["GET", "POST"]` | 改为 `["GET", "POST"]` |
-| `phase7-api-contracts` 中 `resource` 只读 envelope 数据形状不匹配 | 仓库实现 `listUserStorehouses` 返回 `{ resources, total }`；`listResourceStoreTypes` 按 `parentId` 过滤无子节点 | 调整测试数据预期为实际结构/任意数组 |
+| 问题                                                                                                            | 原因                                                                                                            | 修复方式                                                                  |
+| --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| `endpoint-registry` 测试失败：`/app/applyRoomDiscount/queryApplyRoomDiscount` 不应为 undefined                  | 共享测试未随 `property-application` 端点注册更新                                                                | 改为正向断言，并补充 GET/POST 行为                                        |
+| `repair` 受保护写端点在 `endpoint-registry` 中仍被断言为 undefined                                              | 共享测试未随 `repair` 收口更新                                                                                  | 全部改为 `toBeTruthy()`                                                   |
+| `app-legacy-module-layering` 中 `repair` 的 `mergeInputUsageCount` 期望 13，实际 12                             | `dict.queryRepairStates` 不使用 `mergeInput`                                                                    | 调整为 12                                                                 |
+| `app-legacy-module-layering` 中 `renovation` runtime 未导入 `createLegacyRenovationAdapter`                     | 模块内命名不一致                                                                                                | 重命名 `createRenovationLegacyAdapter` -> `createLegacyRenovationAdapter` |
+| `phase7-api-contracts` 中 `resourceStore.listUserStorehouses` / `listResourceStoreTypes` 的 method 期望为 `GET` | 模块定义实际为 `["GET", "POST"]`                                                                                | 改为 `["GET", "POST"]`                                                    |
+| `phase7-api-contracts` 中 `resource` 只读 envelope 数据形状不匹配                                               | 仓库实现 `listUserStorehouses` 返回 `{ resources, total }`；`listResourceStoreTypes` 按 `parentId` 过滤无子节点 | 调整测试数据预期为实际结构/任意数组                                       |
 
 ## 5. 结论
 

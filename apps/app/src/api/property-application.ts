@@ -3,27 +3,27 @@
  * 使用Alova现代化HTTP客户端
  */
 
-import type { PaginationResponse } from '@/types/api'
+import type { PaginationResponse } from "@/types/api";
 import type {
-  ApplicationRecord,
-  ApplicationRecordDetail,
-  ApplicationRecordDetailParams,
-  ApplicationRecordListParams,
-  CheckUpdateRequest,
-  DeleteApplicationRecordRequest,
-  DictInfo,
-  DictQueryParams,
-  FeeDetail,
-  FeeDetailParams,
-  FeeDiscount,
-  FeeDiscountParams,
-  PropertyApplication,
-  PropertyApplicationDetailParams,
-  PropertyApplicationListParams,
-  ReviewUpdateRequest,
-  SaveApplicationRecordRequest,
-} from '@/types/property-application'
-import { http } from '@/http/alova'
+	ApplicationRecord,
+	ApplicationRecordDetail,
+	ApplicationRecordDetailParams,
+	ApplicationRecordListParams,
+	CheckUpdateRequest,
+	DeleteApplicationRecordRequest,
+	DictInfo,
+	DictQueryParams,
+	FeeDetail,
+	FeeDetailParams,
+	FeeDiscount,
+	FeeDiscountParams,
+	PropertyApplication,
+	PropertyApplicationDetailParams,
+	PropertyApplicationListParams,
+	ReviewUpdateRequest,
+	SaveApplicationRecordRequest,
+} from "@/types/property-application";
+import { http } from "@/http/alova";
 
 /**
  * 查询物业申请列表
@@ -31,9 +31,9 @@ import { http } from '@/http/alova'
  * @returns 物业申请列表响应
  */
 export function getPropertyApplicationList(params: PropertyApplicationListParams) {
-  return http.Get<PaginationResponse<PropertyApplication>>('/app/applyRoomDiscount/queryApplyRoomDiscount', {
-    params,
-  })
+	return http.Get<PaginationResponse<PropertyApplication>>("/app/applyRoomDiscount/queryApplyRoomDiscount", {
+		params,
+	});
 }
 
 /**
@@ -42,9 +42,9 @@ export function getPropertyApplicationList(params: PropertyApplicationListParams
  * @returns 物业申请列表响应（包含单个申请详情）
  */
 export function getPropertyApplicationDetail(params: PropertyApplicationDetailParams) {
-  return http.Get<PaginationResponse<PropertyApplication>>('/app/applyRoomDiscount/queryApplyRoomDiscount', {
-    params,
-  })
+	return http.Get<PaginationResponse<PropertyApplication>>("/app/applyRoomDiscount/queryApplyRoomDiscount", {
+		params,
+	});
 }
 
 /**
@@ -53,7 +53,7 @@ export function getPropertyApplicationDetail(params: PropertyApplicationDetailPa
  * @returns 操作结果
  */
 export function submitCheckUpdate(data: CheckUpdateRequest) {
-  return http.Post<void>('/app/applyRoomDiscount/updateApplyRoomDiscount', data)
+	return http.Post<void>("/app/applyRoomDiscount/updateApplyRoomDiscount", data);
 }
 
 /**
@@ -62,7 +62,7 @@ export function submitCheckUpdate(data: CheckUpdateRequest) {
  * @returns 操作结果
  */
 export function submitReviewUpdate(data: ReviewUpdateRequest) {
-  return http.Post<void>('/app/applyRoomDiscount/updateReviewApplyRoomDiscount', data)
+	return http.Post<void>("/app/applyRoomDiscount/updateReviewApplyRoomDiscount", data);
 }
 
 /**
@@ -71,9 +71,9 @@ export function submitReviewUpdate(data: ReviewUpdateRequest) {
  * @returns 字典信息列表
  */
 export function queryDictInfo(params: DictQueryParams) {
-  return http.Get<DictInfo[]>('/callComponent/core/list', {
-    params,
-  })
+	return http.Get<DictInfo[]>("/callComponent/core/list", {
+		params,
+	});
 }
 
 /**
@@ -82,9 +82,9 @@ export function queryDictInfo(params: DictQueryParams) {
  * @returns 费用折扣列表
  */
 export function getFeeDiscountList(params: FeeDiscountParams) {
-  return http.Get<FeeDiscount[]>('/app/feeDiscount/queryFeeDiscount', {
-    params,
-  })
+	return http.Get<FeeDiscount[]>("/app/feeDiscount/queryFeeDiscount", {
+		params,
+	});
 }
 
 /**
@@ -93,9 +93,9 @@ export function getFeeDiscountList(params: FeeDiscountParams) {
  * @returns 费用详情响应
  */
 export function getFeeDetailList(params: FeeDetailParams) {
-  return http.Get<{ feeDetails: FeeDetail[] }>('/app/fee.queryFeeDetail', {
-    params,
-  })
+	return http.Get<{ feeDetails: FeeDetail[] }>("/app/fee.queryFeeDetail", {
+		params,
+	});
 }
 
 /**
@@ -104,9 +104,9 @@ export function getFeeDetailList(params: FeeDetailParams) {
  * @returns 跟踪记录列表响应
  */
 export function getApplicationRecordList(params: ApplicationRecordListParams) {
-  return http.Get<PaginationResponse<ApplicationRecord>>('/app/applyRoomDiscountRecord/queryApplyRoomDiscountRecord', {
-    params,
-  })
+	return http.Get<PaginationResponse<ApplicationRecord>>("/app/applyRoomDiscountRecord/queryApplyRoomDiscountRecord", {
+		params,
+	});
 }
 
 /**
@@ -115,9 +115,9 @@ export function getApplicationRecordList(params: ApplicationRecordListParams) {
  * @returns 跟踪记录详情列表
  */
 export function getApplicationRecordDetailList(params: ApplicationRecordDetailParams) {
-  return http.Get<ApplicationRecordDetail[]>('/app/applyRoomDiscountRecord/queryApplyRoomDiscountRecordDetail', {
-    params,
-  })
+	return http.Get<ApplicationRecordDetail[]>("/app/applyRoomDiscountRecord/queryApplyRoomDiscountRecordDetail", {
+		params,
+	});
 }
 
 /**
@@ -126,7 +126,7 @@ export function getApplicationRecordDetailList(params: ApplicationRecordDetailPa
  * @returns 操作结果
  */
 export function saveApplicationRecord(data: SaveApplicationRecordRequest) {
-  return http.Post<void>('/app/applyRoomDiscountRecord/addApplyRoomDiscountRecord', data)
+	return http.Post<void>("/app/applyRoomDiscountRecord/addApplyRoomDiscountRecord", data);
 }
 
 /**
@@ -135,5 +135,5 @@ export function saveApplicationRecord(data: SaveApplicationRecordRequest) {
  * @returns 操作结果
  */
 export function deleteApplicationRecord(data: DeleteApplicationRecordRequest) {
-  return http.Post<void>('/app/applyRoomDiscountRecord/cutApplyRoomDiscountRecord', data)
+	return http.Post<void>("/app/applyRoomDiscountRecord/cutApplyRoomDiscountRecord", data);
 }

@@ -4,7 +4,7 @@
 
 - 本目录用 `pnpm dev:h5` 开发 H5 mock，`pnpm dev:mp-weixin` 开发微信小程序。构建用 `pnpm build:h5:prod` 或 `pnpm build:mp-weixin`，详情见 [README](README.md)。
 - 独立后端使用 `apps/api`。开发与验证按本包指南，日常修改后禁止主动运行类型检查。
-- 查阅[移动端事故索引](docs/incidents/README.md)。新增已验证的移动端案例时，使用全局 `record-bug-fix-memory`，以本包为记录范围，案例和索引保存在本包的 `docs/incidents/`。
+- 查阅 [移动端事故索引](docs/incidents/README.md)。新增已验证的移动端案例时，使用全局 `record-bug-fix-memory`，以本包为记录范围，案例和索引保存在本包的 `docs/incidents/`。
 
 ## 本入口的 Memorix 会话规则
 
