@@ -20,7 +20,7 @@ const toAppRelativePath = (file) => file.replace(/^apps\/app\//, "");
 
 const quotePath = (file) => `"${file.replaceAll("\\", "\\\\").replaceAll('"', '\\"')}"`;
 
-const toFormatCommand = (command, files) => (files.length > 0 ? `${command} ${files.map(quotePath).join(" ")}` : []);
+const toFormatCommand = (command, files) => (files.length > 0 ? `${command} -- ${files.map(quotePath).join(" ")}` : []);
 
 /**
  * 为 App 子项目生成文件级 lint-staged 命令。
@@ -47,12 +47,12 @@ const toAppLintCommands = (files) => {
 
 	if (appOxlintFiles.length > 0) {
 		commands.push(
-			`pnpm --dir ./apps/app exec oxlint --fix --fix-suggestions --fix-dangerously --no-error-on-unmatched-pattern ${appOxlintFiles.map(quotePath).join(" ")}`,
+			`pnpm --dir ./apps/app exec oxlint --fix --fix-suggestions --fix-dangerously --no-error-on-unmatched-pattern -- ${appOxlintFiles.map(quotePath).join(" ")}`,
 		);
 	}
 
 	commands.push(
-		`pnpm --dir ./apps/app exec eslint --fix --no-warn-ignored --ignore-pattern "docs/.vitepress/**" ${appRelativeFiles.map(quotePath).join(" ")}`,
+		`pnpm --dir ./apps/app exec eslint --fix --no-warn-ignored --ignore-pattern "docs/.vitepress/**" -- ${appRelativeFiles.map(quotePath).join(" ")}`,
 	);
 
 	return commands;
