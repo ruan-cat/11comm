@@ -14,5 +14,5 @@ export default {
 	 * @see https://fabric.modyqyw.top/zh-Hans/guide/git/commitlint.html#%E6%95%B4%E5%90%88-simple-git-hooks
 	 */
 	"commit-msg": 'pnpm exec commitlint --edit "${1}"',
-	"pre-commit": "pnpm exec lint-staged --concurrent false --config ./lint-staged.config.js",
+	"pre-commit": "pnpm exec lint-staged --config ./lint-staged.config.js --concurrent false",
 };

@@ -31,7 +31,6 @@
 		"apps/app/src/manifest.json",
 		"apps/app/src/service/app/**",
 		"apps/app/src/service/*.ts",
-		"apps/app/src/utils/systemInfo.ts",
 		"apps/app/src/types/*.d.ts",
 		"apps/api/drizzle/**",
 		"apps/admin/drizzle/**",
