@@ -511,7 +511,7 @@ onMounted(() => {
 
 ### 2025-12-05 页面卡死事故
 
-**事故文件**：`docs/reports/2025-12-05-z-paging-infinite-loop-bug-report.md`
+**事故文件**：`docs/reports/25-1205-z-paging-infinite-loop-bug-report.md`
 
 **影响范围**：选择器模块三个页面（楼栋/单元/房屋选择）完全卡死
 

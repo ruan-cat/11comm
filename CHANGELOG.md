@@ -1092,7 +1092,7 @@ Co-authored-by: Cursor <199161495+cursoragent@users.noreply.github.com>
 
 - **admin:** 设计登录页 vue-bits 动态背景提示词任务 ([6e5f43fb](https://github.com/ruan-cat/11comm/commit/6e5f43fb))
   - 新增 login/index.md：001 任务步骤（PlasmaWaveBackground、接入主题切换与浏览器验证）
-  - 新增 2026-3-27-use-vue-bits-background/from-chatgpt.md：落地方案与组件设计备忘
+  - 新增 26-0327-use-vue-bits-background/from-chatgpt.md：落地方案与组件设计备忘
     Co-authored-by: Cursor <199161495+cursoragent@users.noreply.github.com>
 
 - **type:** 补全 `@01s-11comm/type` README 说明文档 ([01c1eed6](https://github.com/ruan-cat/11comm/commit/01c1eed6))
@@ -1103,7 +1103,7 @@ Co-authored-by: Cursor <199161495+cursoragent@users.noreply.github.com>
 
 - **admin:** 将全栈前端简历文档从 reports 移至 resume 目录 ([891702f2](https://github.com/ruan-cat/11comm/commit/891702f2))
 
-  将 `2026-03-03-frontend-fullstack-resume.md` 归入 `src/docs/resume`，与报告类文档分区存放，便于维护与检索。
+  将 `26-0303-frontend-fullstack-resume.md` 归入 `src/docs/resume`，与报告类文档分区存放，便于维护与检索。
   Co-authored-by: Cursor <199161495+cursoragent@users.noreply.github.com>
 
 ### ❤️ Contributors
@@ -1838,7 +1838,7 @@ No relevant changes for this release
 - **admin:** 生成基于类型项目做全栈改造的报告。并标记报告有参考意义； ([7756bc0e](https://github.com/ruan-cat/11comm/commit/7756bc0e))
 - **prompt,admin:** ⚠️ 之前参考的报告文章错了。需要重新生成报告文档。 ([5aff19a7](https://github.com/ruan-cat/11comm/commit/5aff19a7))
 - **admin:** 标记【2026-02-06 全栈类型统一改造深度评估与实施方案】不予删除 ([2c8bdb07](https://github.com/ruan-cat/11comm/commit/2c8bdb07))
-- **prompt,admin:** 记录【apps\admin\src\docs\reports\2026-02-06-full-stack-type-transformation-assessment.md】为有效产出的参考文档。 ([ea18335e](https://github.com/ruan-cat/11comm/commit/ea18335e))
+- **prompt,admin:** 记录【apps\admin\src\docs\reports\26-0206-full-stack-type-transformation-assessment.md】为有效产出的参考文档。 ([ea18335e](https://github.com/ruan-cat/11comm/commit/ea18335e))
 - **prompt,admin:** 设计任务【检查报告之间的内容潜在冲突校验】 ([8c799f0a](https://github.com/ruan-cat/11comm/commit/8c799f0a))
 - **prompt,admin:** 提供报告类表 ([a3014041](https://github.com/ruan-cat/11comm/commit/a3014041))
 - **prompt,admin:** 要求 AI 重新拓展非常详细清晰的 `full-stack-type-transformation` 任务 ([26f7d3ab](https://github.com/ruan-cat/11comm/commit/26f7d3ab))
@@ -1921,7 +1921,7 @@ No relevant changes for this release
 - **prompt,admin:** 调整制作方向。 ([069871e4](https://github.com/ruan-cat/11comm/commit/069871e4))
 - **prompt,admin:** 完成【制作 claude code 命令】 ([555da221](https://github.com/ruan-cat/11comm/commit/555da221))
 - **prompt,admin:** 完成任务【改写 `本地假数据` 成 nitro 接口，并改写列表页的写法】 ([e004f171](https://github.com/ruan-cat/11comm/commit/e004f171))
-- **prompt,admin:** 完成任务【apps\admin\src\docs\prompts\各种杂项\2025-12-12-migrate-static-data-to-nitro-query\prompts.md】 ([89cba3eb](https://github.com/ruan-cat/11comm/commit/89cba3eb))
+- **prompt,admin:** 完成任务【apps\admin\src\docs\prompts\各种杂项\25-1212-migrate-static-data-to-nitro-query\prompts.md】 ([89cba3eb](https://github.com/ruan-cat/11comm/commit/89cba3eb))
 - **prompt,admin:** 完成任务【按照指定要求来修复类型错误、修改代码】 ([4361f6b8](https://github.com/ruan-cat/11comm/commit/4361f6b8))
 - **openspec:** ⚠️ 归档【migrate-static-data-to-nitro-query】任务 ([ec72d8ed](https://github.com/ruan-cat/11comm/commit/ec72d8ed))
 

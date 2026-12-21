@@ -418,7 +418,7 @@ import { createError } from "h3";
 
 ## 033 全面更新本项目的 i18n 配置
 
-详情在 `apps\admin\src\docs\prompts\各种杂项\2026-3-12-i18n\index.md` 内。
+详情在 `apps\admin\src\docs\prompts\各种杂项\26-0312-i18n\index.md` 内。
 
 ## 034 <!-- 已完成 --> 大批量处理 Drizzle/Nitro 类型错误
 
@@ -464,7 +464,7 @@ RePureTableBar 组件的筛选逻辑，很明显跟不上节奏了。需要你�
 
 阅读：
 
-- docs\superpowers\specs\2026-04-25-11comm-admin-app-support-feature-expansion-design.md
+- docs\superpowers\specs\26-0425-11comm-admin-app-support-feature-expansion-design.md
 
 验证该任务清单是否出现内容上的过时，是否需要大幅度的重构，我们的项目是不是本身就完成大部分功能了？还是说需要尽快补全很多接口？以便确保功能可用？编写报告说明这个计划文档的情况，并给出你的改进建议。
 

@@ -180,7 +180,7 @@ src\pages-sub\repair\handle.vue
 
 ## 023 处理代码报错
 
-1. 阅读 `docs\prompts\migrate-plan\2025-11-17-select-floor-unit-room-migration-plan.md` 迁移报告。
+1. 阅读 `docs\prompts\migrate-plan\25-1117-select-floor-unit-room-migration-plan.md` 迁移报告。
 2. 阅读 `docs\prompts\route-migration-map.yml` `选择器页面 (3个)` 部分的路由迁移映射。
 3. 反向阅读旧项目内对应的代码。
 4. 针对 `src\pages-sub\selector` 目录下的几个选择用途的页面。
@@ -207,7 +207,7 @@ src\pages-sub\repair\handle.vue
 
 ## 025 处理代码的组件使用错误
 
-1. 阅读 `docs\prompts\migrate-plan\2025-11-17-select-floor-unit-room-migration-plan.md` 迁移报告。
+1. 阅读 `docs\prompts\migrate-plan\25-1117-select-floor-unit-room-migration-plan.md` 迁移报告。
 2. 阅读 `docs\prompts\route-migration-map.yml` `选择器页面 (3个)` 部分的路由迁移映射。
 3. 反向阅读旧项目内对应的代码。
 4. 针对 `src\pages-sub\selector` 目录下的几个选择用途的页面。
@@ -230,7 +230,7 @@ src\pages-sub\repair\handle.vue
 1. 请你阅读 `docs\vue2-route-navigation-map.md` 的 `维修工单流程模块` 。
 2. 根据 `docs\prompts\route-migration-map.yml` ，反向的阅读旧代码对应的 vue2 代码，确定在旧代码内，已经有的业务类型。
 3. 检查 `src\pages-sub\repair` 和 `src\pages-sub\selector` 的 vue 组件，确保这些组件内的代码均满足旧代码的业务类型。
-4. 按照 `docs\prompts\migrate-plan\2025-11-17-select-floor-unit-room-migration-plan.md` 文档的要求，修改对应的迁移后的代码。
+4. 按照 `docs\prompts\migrate-plan\25-1117-select-floor-unit-room-migration-plan.md` 文档的要求，修改对应的迁移后的代码。
 5. 修改以下几个接口文件，确保这些接口文件所对应的业务类型都是准确的：
    - src\api\floor.ts
    - src\api\room.ts

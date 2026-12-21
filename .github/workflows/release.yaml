@@ -54,7 +54,7 @@ jobs:
 
       # changelogithub 底层使用 changelogen，在 git log tag1...tag2 时无法解析含 @ 的 scoped tag（如 @01s-11comm/admin@6.1.3），
       # 会产生 fatal: ambiguous argument 错误，因此不兼容 relizy 的 monorepo 子包 tag 格式。
-      # 详见探索报告：apps/admin/src/docs/reports/2026-04-09-monorepo-sub-package-github-release-exploration.md
+      # 详见探索报告：apps/admin/src/docs/reports/26-0409-monorepo-sub-package-github-release-exploration.md
       # - name: 用 changelogithub 生成 github release 发行版日志
       #   run: pnpm dlx changelogithub
       #   continue-on-error: true
@@ -65,7 +65,7 @@ jobs:
       # 支持两种 tag 格式：
       #   - @scope/pkg@version（子包）→ 从 relizy 的根 CHANGELOG.md 提取对应 section
       #   - v*（根包）→ 从 changelogen 生成的根 CHANGELOG.md 提取对应 section
-      # 详见探索报告：apps/admin/src/docs/reports/2026-04-09-monorepo-sub-package-github-release-exploration.md
+      # 详见探索报告：apps/admin/src/docs/reports/26-0409-monorepo-sub-package-github-release-exploration.md
       - name: 从 CHANGELOG.md 提取内容并创建 GitHub Release
         if: github.ref_type == 'tag'
         run: |

@@ -128,7 +128,7 @@
 
 - **admin:** 设计登录页 vue-bits 动态背景提示词任务 ([6e5f43fb](https://github.com/ruan-cat/11comm/commit/6e5f43fb))
   - 新增 login/index.md：001 任务步骤（PlasmaWaveBackground、接入主题切换与浏览器验证）
-  - 新增 2026-3-27-use-vue-bits-background/from-chatgpt.md：落地方案与组件设计备忘
+  - 新增 26-0327-use-vue-bits-background/from-chatgpt.md：落地方案与组件设计备忘
     Co-authored-by: Cursor <199161495+cursoragent@users.noreply.github.com>
 
 - **type:** 补全 `@01s-11comm/type` README 说明文档 ([01c1eed6](https://github.com/ruan-cat/11comm/commit/01c1eed6))
@@ -139,7 +139,7 @@
 
 - **admin:** 将全栈前端简历文档从 reports 移至 resume 目录 ([891702f2](https://github.com/ruan-cat/11comm/commit/891702f2))
 
-  将 `2026-03-03-frontend-fullstack-resume.md` 归入 `src/docs/resume`，与报告类文档分区存放，便于维护与检索。
+  将 `26-0303-frontend-fullstack-resume.md` 归入 `src/docs/resume`，与报告类文档分区存放，便于维护与检索。
   Co-authored-by: Cursor <199161495+cursoragent@users.noreply.github.com>
 
 ### ❤️ Contributors

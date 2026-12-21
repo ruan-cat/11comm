@@ -617,16 +617,16 @@
 
 ## 046 迭代更好接口错误提示能力实施方案
 
-1. 请你阅读 `docs\reports\2025-11-28-api-error-handling-research.md` 报告，我们将重点迭代本报告。
+1. 请你阅读 `docs\reports\25-1128-api-error-handling-research.md` 报告，我们将重点迭代本报告。
 2. 阅读 `.claude\agents\api-migration.md` 子代理文件。了解清楚本项目是如何使用 Alova 提供的 `useRequest` 工具，并在 onSuccess onError onComplete 这三个钩子内完成接口数据回调的。
 3. 请你认真思考，在使用 Alova 的 `useRequest` 工具并使用三个回调函数的情况下，该如何与 `接口错误提示能力` 所提供的工具结合起来，实现在 `useRequest` 回调内实现统一的错误提示处理。
 4. 请你迭代更新 `接口错误提示能力` 报告，使得里面的实例代码，能够完美的符合 `api-migration` 子代理所述的接口请求写法。
 
-阅读文档： `docs\reports\2025-11-28-api-error-handling-research.md` ，考虑让接口请求内部整合好接口报错提示方案。
+阅读文档： `docs\reports\25-1128-api-error-handling-research.md` ，考虑让接口请求内部整合好接口报错提示方案。
 
 ## 047 反哺补全 `api-migration` 子代理文档
 
-刚才我们迭代了 `docs\reports\2025-11-28-api-error-handling-research.md` `接口错误提示能力` 报告，我希望你把这个 `接口错误提示能力` 变成一份 claude code skill 。
+刚才我们迭代了 `docs\reports\25-1128-api-error-handling-research.md` `接口错误提示能力` 报告，我希望你把这个 `接口错误提示能力` 变成一份 claude code skill 。
 
 1. 将 `接口错误提示能力` 报告变成一个本地的 claude code skills。
 2. 适当的迭代更新 `api-migration` 子代理文档，让 `api-migration` 子代理以后在处理接口错误提示能力时，可以使用正确的 `接口错误提示能力`，并主动借助 claude code skill 的能力，确保编写的接口能够正确做出满足标准的错误提示。
@@ -634,15 +634,15 @@
 
 ## 01 彻底消化内化 `接口错误提示能力` 报告
 
-我希望你将 `docs\reports\2025-11-28-api-error-handling-research.md` `接口错误提示能力` 报告彻底的，完整的变成一款 claude code skills 。
+我希望你将 `docs\reports\25-1128-api-error-handling-research.md` `接口错误提示能力` 报告彻底的，完整的变成一款 claude code skills 。
 
 完整的内化，吸收成 `.claude\skills\api-error-handling.md` 文件。
 
 将具体做法和案例保留。
 
-只保留具体的做法，和实施标准，按照方法论，和实际技能的标准来吸收 `docs\reports\2025-11-28-api-error-handling-research.md` 的内容。
+只保留具体的做法，和实施标准，按照方法论，和实际技能的标准来吸收 `docs\reports\25-1128-api-error-handling-research.md` 的内容。
 
-最后我们会永久删除掉 `docs\reports\2025-11-28-api-error-handling-research.md` 文档，只留下能够高强度复用的 `.claude\skills\api-error-handling.md` 技能文件。
+最后我们会永久删除掉 `docs\reports\25-1128-api-error-handling-research.md` 文档，只留下能够高强度复用的 `.claude\skills\api-error-handling.md` 技能文件。
 
 ## 048 调研 `<z-paging>` 组件的使用
 
@@ -656,14 +656,14 @@
 
 ## 049 将调研报告变成 claude code skills 技能文件，让 `api-migration` 和 `component-migration` 子代理明确清楚合适的使用时机
 
-1. 将 `docs\reports\2025-12-05-z-paging-api-migration-research.md` 变成一份可以高强度复用的 claude code skills，成为一份可以执行落地的技能实践文件。
+1. 将 `docs\reports\25-1205-z-paging-api-migration-research.md` 变成一份可以高强度复用的 claude code skills，成为一份可以执行落地的技能实践文件。
 2. 在 `api-migration` 子代理文件内，增加适当的说明，并确保以后在使用 `api-migration` 子代理时，遇到 `<z-paging>` 组件和接口使用时，能正确的使用本技能来正确使用。
 3. 在 `component-migration` 子代理内，针对 `<z-paging>` 组件的使用，也要做引用说明。说明清楚如何恰当使用 `<z-paging>` 组件。
 
 ## 050 迭代 `z-paging-integration` 文档
 
 1. 阅读 `z-paging-integration` 文档。
-2. 阅读 `docs\reports\2025-12-05-z-paging-infinite-loop-bug-report.md` 事故报告。
+2. 阅读 `docs\reports\25-1205-z-paging-infinite-loop-bug-report.md` 事故报告。
 3. 告诉我这两份报告的差异点。我准备以 `z-paging-integration` 为核心，用 `2025-12-05-z-paging-infinite-loop-bug-report` 事故报告作为增量迭代的文件，更新，迭代，细化 `z-paging-integration` 技能文件在以后使用 `z-paging` 组件时的注意事项。
 4. 请你根据事故报告的说明，更新迭代 `z-paging-integration` 文档的内容。
 
@@ -934,7 +934,7 @@
 
 ---
 
-报告地址，docs\reports\2025-12-28-uniapp-dynamic-page-title-research.md
+报告地址，docs\reports\25-1228-uniapp-dynamic-page-title-research.md
 
 经过调研，使用原生的 `uni.setNavigationBarTitle` 和 `onReady` 来完成进入页面更改标题的功能。
 
@@ -1046,12 +1046,12 @@ const showTotalAmount = computed(() => model.feeFlag === "1001");
 
 按照以下报告文档所述，请全面的更新迭代本项目的多款技能文档。按照报告的改进方案来改造。
 
-- docs\reports\2025-12-31-skill-trigger-failure-analysis.md
-- docs\reports\2025-12-31-skill-file-execution-failure-analysis.md
+- docs\reports\25-1231-skill-trigger-failure-analysis.md
+- docs\reports\25-1231-skill-file-execution-failure-analysis.md
 
 ## 064 增加动态设置页面标题的技能 `use-uniapp-dynamic-page-title`
 
-1. 阅读 `src\pages-sub\repair\handle.vue` ，和 `docs\reports\2025-12-28-uniapp-dynamic-page-title-research.md` 报告，学会如何在 uniapp 项目内使用动态标题。
+1. 阅读 `src\pages-sub\repair\handle.vue` ，和 `docs\reports\25-1228-uniapp-dynamic-page-title-research.md` 报告，学会如何在 uniapp 项目内使用动态标题。
 2. 将这个实践经验，转化成可以高度复用的 claude code 技能。命名为 `use-uniapp-dynamic-page-title` 。
 3. 编写技能时，务必遵照 claude code 最佳实践： https://platform.claude.com/docs/zh-CN/agents-and-tools/agent-skills/best-practices
 4. 及时更新 `.claude\skills\check-trigger.md` 触发器说明文件，说明在需要完成动态页面标题设置时，使用该技能文件。
@@ -1297,6 +1297,6 @@ pagingRef.value?.complete(response?.ownerRepairs || []);
 
 ## 080 阅读报告，并完成全体技能的改动
 
-1. 阅读 `docs\reports\2026-02-15-skills-conflict-analysis-report.md` 。
+1. 阅读 `docs\reports\26-0215-skills-conflict-analysis-report.md` 。
 2. 这个文件说明了，我们项目目前出现了很多技能冲突的问题，请你严格按照该报告的说明要求，新建一个 openspec 长任务，完成该内容。
 3. 请你新建一个 agent team 蜂群架构的子代理团队，完成这个 openspec 任务的新建。

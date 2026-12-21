@@ -45,7 +45,7 @@
 
 - 本地仓库可以证明：env、manifest 和当前构建产物使用同一个公开 AppID。
 - 本地仓库不能证明：该 AppID 就是微信公众平台生产目标小程序账号。
-- `apps/app/docs/reports/2026-07-14-wechat-cloud-mini-program-tooling.md` 仍将“微信小程序 AppID 与 `VITE_WX_APPID` 一致性确认”列为微信后台待准备内容，并列出微信后台 AppID/权限/上传密钥/IP 白名单确认仍未完成。
+- `apps/app/docs/reports/26-0714-wechat-cloud-mini-program-tooling.md` 仍将“微信小程序 AppID 与 `VITE_WX_APPID` 一致性确认”列为微信后台待准备内容，并列出微信后台 AppID/权限/上传密钥/IP 白名单确认仍未完成。
 - 结论：`2.1` 当前为 BLOCKED，不满足勾选条件。
 
 ### 下一步
@@ -97,7 +97,7 @@
 
 - 已执行搜索：`rg -n "wxa2abb91f64032a2b|VITE_WX_APPID|AppID|微信公众平台|生产目标|小程序后台|后台截图|导出记录|有权限人员确认" apps openspec`。
 - 结果仍只有本地配置、OpenSpec 任务、既有协作记录和待准备文档；未发现微信公众平台后台截图、导出记录或有权限人员确认。
-- `apps/app/docs/reports/2026-07-14-wechat-cloud-mini-program-tooling.md` 仍将微信后台 AppID/权限/上传密钥/IP 白名单确认为待准备项。
+- `apps/app/docs/reports/26-0714-wechat-cloud-mini-program-tooling.md` 仍将微信后台 AppID/权限/上传密钥/IP 白名单确认为待准备项。
 
 ### 下一步
 

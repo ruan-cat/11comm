@@ -304,8 +304,8 @@ Copyright (c) 2025 菲鸽
 - 可访问 demo 地址： http://property.homecommunity.cn
 - 参考系统的文档： http://www.homecommunity.cn/pages/demo/demo_cn.html
 - Nitro 改造提示文档： `docs/prompts/use-nitro/index.md`
-- Nitro 改造实施计划： `docs/plan/2026-03-28-add-nitro-api-runtime.md`
-- Vercel 双项目部署计划： `docs/plan/2026-03-29-vercel-dual-project-deployment.md`
+- Nitro 改造实施计划： `docs/plan/26-0328-add-nitro-api-runtime.md`
+- Vercel 双项目部署计划： `docs/plan/26-0329-vercel-dual-project-deployment.md`
 
 ### 10.1. 参考 app 的账号与密码
 

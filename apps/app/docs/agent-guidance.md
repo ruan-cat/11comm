@@ -13,7 +13,7 @@
 - 开发前读 [技能触发检查](../.claude/skills/check-trigger.md)，按其中的项目矩阵组合迁移、表单、分页与接口错误处理技能。表单按 `use-wd-form` 和 `beautiful-component-design`，选择字段用 `wd-picker`，分区标题用 `FormSectionTitle`。
 - 页面与分包按 `src/pages/`、`src/pages-sub/` 的约定路由组织。页面注释写业务名和访问地址。业务私有样式不写入 UnoCSS 全局 shortcuts。wot-design-uni 类型从 `wot-design-uni/components/<组件>/types` 导入。
 - Vue 2 迁移保留 H5 mock 入口用于本地开发，Alova 接口使用统一请求基址。历史 mock 迁移里曾省略登录和鉴权，不将该约定扩展到实际生产访问控制。移动端内置 Nitro 双运行时已退役，统一服务端是 [apps/api](../../api/)。旧接口保留原路径，改请求前核对 [runtime-base.ts](../src/http/runtime-base.ts) 和 [README](../README.md)。
-- 涉及仍由原生 Node 直接执行的历史 `server/**` 源文件时，相对导入保留 `.ts`，不使用 `@/`。先确认执行模型再调整导入，旧 Nitro 实现背景见 [设计记录](plan/2026-03-28-add-nitro-api-runtime.md)。
+- 涉及仍由原生 Node 直接执行的历史 `server/**` 源文件时，相对导入保留 `.ts`，不使用 `@/`。先确认执行模型再调整导入，旧 Nitro 实现背景见 [设计记录](plan/26-0328-add-nitro-api-runtime.md)。
 - `build:h5:prod` 通过 `node --import` 加载 [Windows 路径注册脚本](../scripts/register-window-path-loader.js)，该脚本仅在 Windows 注册 loader。不要改回直接运行 uni 构建，也不使用 `--experimental-loader`。改动链路后验证 `pnpm build:h5:prod` 和 `pnpm build:vercel`。
 - 日常修改后禁止主动跑类型检查。保持现有 Oxfmt 配置与引号规则。按需输出的报告放本包 `docs/reports/`，日期加英文短横线命名，标题含日期，日志代码块标记 `log`。发版日志服从仓库根指引。
 

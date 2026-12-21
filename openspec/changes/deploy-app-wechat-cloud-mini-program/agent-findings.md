@@ -34,7 +34,7 @@
 ### 失败索引
 
 - `2.1` 当前缺少微信公众平台后台 AppID、主体/小程序名称、账号归属或管理员确认记录。
-- `apps/app/docs/reports/2026-07-14-wechat-cloud-mini-program-tooling.md` 已明确 AppID 一致性确认属于微信后台仍需准备内容，不能被本地读取替代。
+- `apps/app/docs/reports/26-0714-wechat-cloud-mini-program-tooling.md` 已明确 AppID 一致性确认属于微信后台仍需准备内容，不能被本地读取替代。
 
 ### 不可重复路径
 

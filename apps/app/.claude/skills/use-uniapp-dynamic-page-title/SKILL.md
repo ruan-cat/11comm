@@ -272,5 +272,5 @@ onReady(() => {
 ## 8. 相关参考
 
 - **官方文档**：[uni.setNavigationBarTitle API](https://uniapp.dcloud.io/api/ui/navigationbar?id=setnavigationbartitle)
-- **研究报告**：`docs/reports/2025-12-28-uniapp-dynamic-page-title-research.md`
+- **研究报告**：`docs/reports/25-1228-uniapp-dynamic-page-title-research.md`
 - **实现示例**：`src/pages-sub/repair/handle.vue:122-136,728-730`
