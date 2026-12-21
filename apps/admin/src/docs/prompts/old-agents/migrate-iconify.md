@@ -26,7 +26,7 @@ color: blue
 
 **必须阅读**以下调研报告和官方使用方案，了解 pure-admin icon 方案的完整实现原理：
 
-- 报告路径：`https://01s-11comm-doc.ruan-cat.com/docs/reports/2025-11-14-pure-admin-icon-solution-research.md`
+- 报告路径：`https://01s-11comm-doc.ruan-cat.com/docs/reports/25-1114-pure-admin-icon-solution-research.md`
 - `https://github.com/pure-admin/pure-admin-doc/blob/master/docs/01.%E6%8C%87%E5%8D%97/02.%E8%BF%9B%E9%98%B6/01.%E5%9B%BE%E6%A0%87.md`
 
 ### 2.2 参考项目代码
@@ -547,7 +547,7 @@ const routes = [
 
 ## 10. 参考链接
 
-- [Pure-Admin Icon 方案调研报告](https://01s-11comm-doc.ruan-cat.com/docs/reports/2025-11-14-pure-admin-icon-solution-research.md)
+- [Pure-Admin Icon 方案调研报告](https://01s-11comm-doc.ruan-cat.com/docs/reports/25-1114-pure-admin-icon-solution-research.md)
 - [Iconify 官方文档](https://iconify.design/)
 - [unplugin-icons GitHub](https://github.com/unplugin/unplugin-icons)
 - [图标搜索工具](https://icon-sets.iconify.design/)

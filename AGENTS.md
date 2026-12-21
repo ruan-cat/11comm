@@ -11,7 +11,7 @@
 - 安装 `pnpm install`，构建 `pnpm build`，测试 `pnpm test`，格式化 `pnpm format`。子项目通过包过滤器运行其清单中的脚本，Vitest 测试与实现放在对应包内。
 - 生产地址以 [admin](apps/admin/package.json)、[app](apps/app/package.json)、[api](apps/api/package.json) 三份包清单的 `homepage` 为准。迁移域名时先改子包的 `homepage`，再同步环境、部署和验证文档。
 - 已授权的生产发布走 `dev` CI → `rebase2main` 推送 `main` → `main` CI → 三个 Vercel 项目自动部署 → 生产验证。生产验证是长任务的唯一卡点且发布已获授权时，直接走此流程。
-- 生成更新日志或发版日志时先定 major、minor 或 patch。用 `pnpm dlx @changesets/cli add --empty` 写 `.changeset/YYYY-MM-DD-英文短横线名.md`，YAML 记录包和等级，正文用有序列表，major 明确破坏性变更。仓库发版脚本见根清单。
+- 生成更新日志或发版日志时先定 major、minor 或 patch。用 `pnpm dlx @changesets/cli add --empty` 写 `.changeset/YY-MMDD-英文短横线名.md`，YAML 记录包和等级，正文用有序列表，major 明确破坏性变更。仓库发版脚本见根清单。
 
 ## 类型和数据库
 
@@ -22,6 +22,6 @@
 ## 项目入口
 
 - 开发按 [.agents/skills](.agents/skills/) 中的代码风格、前端、Nitro、类型和迁移技能执行。OpenSpec 使用全局 `openspec`，规范变更后运行 `openspec validate <变更名> --strict` 并同步 `tasks.md`。
-- Windows 行尾统一 LF，核对 `.gitattributes`、`.editorconfig`、`.oxfmtrc.json`、`.rumdl.toml` 和 `.vscode/settings.json`。受命输出的仓库报告放 `docs/reports/`，文件名为 `YYYY-MM-DD-英文短横线名.md`，开头标记日期、Agent、模型，日志代码块标记 `log`。
+- Windows 行尾统一 LF，核对 `.gitattributes`、`.editorconfig`、`.oxfmtrc.json`、`.rumdl.toml` 和 `.vscode/settings.json`。受命输出的仓库报告放 `docs/reports/`，文件名为 `YY-MMDD-英文短横线名.md`，开头标记日期、Agent、模型，日志代码块标记 `log`。
 - 已解决的问题见 [事故索引](docs/incidents/README.md)。新增案例使用全局 `record-bug-fix-memory` 技能，独立存档并更新索引。
 - Memorix 先只读检索，`store`、`resolve`、会话开始或结束、handoff 须先确认目标与摘要。重要修改后和交接时按已确认的授权记录。归档须有候选或明确替代记录并做快照或预演。跟踪 `.memorix/hooks.json` 及黄金集 `README.md`、`cases.json`，忽略黄金集 `.local/`。不要把 `MEMORIX_DATA_DIR` 指向项目 `.memorix/`。common 联邦入口使用 GitHub 的 `owner/repository`。
